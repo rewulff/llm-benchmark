@@ -1,0 +1,31 @@
+{
+  "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
+  "fixture": "v6-ambiguity-probe",
+  "job_slug": "king-inkling2mini-oq4e-low-t1-mtp-oc243-run2-v6-ambiguity-probe-1795984657",
+  "timestamp": "2026-11-29T20:38:30.686220+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 50.51,
+    "steps": 4,
+    "tool_calls": 3,
+    "tools_breakdown": {
+      "shell": 3
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 13928,
+      "cache_read_sum": 49543,
+      "reasoning_sum": 1073
+    },
+    "session_id": "ses_dd6f8f2f3ffeZ6uMOPaWwyGNNj"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-inkling2mini-oq4e-low-t1-mtp-oc243-run2-v6-ambiguity-probe-1795984657"
+}

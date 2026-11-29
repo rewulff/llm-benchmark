@@ -11,7 +11,9 @@ from pathlib import Path
 RUNNER = Path("/Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py")
 JOBS_BASE = Path.home() / "opencode-jobs"
 RESULT_SRC = Path("/Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/models")
-OUT_BASE = Path("/Users/rwu/Arbeitsverzeichnis/tools/llm-benchmark/results/king-eval-2026-09-30")
+# Results belong to the checkout this script runs from: a git worktree must write into itself,
+# not into the main checkout (which sits on another branch). Override with --out-base.
+DEFAULT_OUT_BASE = Path(__file__).resolve().parent.parent / "results" / "king-eval-2026-09-30"
 FIXTURES = ["a2-bugfix", "v6-quick-nqueens", "v6-debug-unmarked", "c1-dependent-pipeline",
             "v6-custom-constraint", "v6-ambiguity-probe", "v6-produktiv-fqdn-bug",
             "r1-offline-research", "v6-architecture-choice", "a5-long-edit"]
@@ -42,6 +44,15 @@ def admin_post(path, payload=None):
     return r.status, r.read()[:200].decode(errors="replace")
 
 
+def resolve_out_base(arg=None):
+    """Directory that receives the <label>/ result folders.
+
+    Without an argument: results/king-eval-2026-09-30 inside the checkout this script lives in.
+    With an argument: that directory (relative paths resolve against the current directory).
+    """
+    return Path(arg).expanduser().resolve() if arg else DEFAULT_OUT_BASE
+
+
 def log(fh, msg):
     line = f"[{datetime.now().strftime('%H:%M:%S')}] {msg}"
     print(line, flush=True)
@@ -56,6 +67,10 @@ def main():
     ap.add_argument("--fixtures", default="all")
     ap.add_argument("--timeout", type=int, default=1800, help="Sekunden pro Fixture")
     ap.add_argument("--unload-after", action="store_true")
+    ap.add_argument("--out-base", default="",
+                    help="Directory receiving the <label>/ result folders (summary.json, per-fixture "
+                         "JSON, matrix.log). Default: results/king-eval-2026-09-30 of the checkout "
+                         "this script lives in. Side effect: the directory is created if missing.")
     ap.add_argument("--expect-settings", default="",
                     help='JSON-Objekt der Soll-Settings (z.B. \'{"enable_thinking":true,"mtp_enabled":true}\'). '
                          "Wird nach JEDER Fixture per Admin-API rueckgelesen; weicht ein Wert ab, gilt die "
@@ -118,7 +133,7 @@ def main():
               f"{RUNNER.parent / 'opencode.json'} — Batch nicht gestartet.\n"
               f"Bekannt sind u.a.: {', '.join(list(known)[:5])} …", file=sys.stderr)
         return 1
-    out_dir = OUT_BASE / args.label
+    out_dir = resolve_out_base(args.out_base) / args.label
     out_dir.mkdir(parents=True, exist_ok=True)
     short = args.model.split("/")[-1]
 

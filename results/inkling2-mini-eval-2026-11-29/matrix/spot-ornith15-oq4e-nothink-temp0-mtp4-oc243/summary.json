@@ -1,0 +1,57 @@
+{
+  "label": "spot-ornith15-oq4e-nothink-temp0-mtp4-oc243",
+  "model": "scottlowry--Ornith-1.5-35B-A3B-oQ4e-mtp",
+  "finished_utc": "2026-11-29T20:23:54.499608+00:00",
+  "runs": [
+    {
+      "fixture": "a2-bugfix",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 20.5,
+      "steps": 3,
+      "tool_calls": 2,
+      "oracle_exit": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "fixture": "v6-custom-constraint",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 6.0,
+      "steps": 2,
+      "tool_calls": 1,
+      "oracle_exit": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "fixture": "v6-produktiv-fqdn-bug",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 37.6,
+      "steps": 6,
+      "tool_calls": 5,
+      "oracle_exit": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "fixture": "r1-offline-research",
+      "status": "FAIL",
+      "rc": 0,
+      "duration_s": 32.5,
+      "steps": 7,
+      "tool_calls": 16,
+      "oracle_exit": 1,
+      "reasoning_tokens": 0
+    },
+    {
+      "fixture": "a5-long-edit",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 35.9,
+      "steps": 11,
+      "tool_calls": 11,
+      "oracle_exit": 0,
+      "reasoning_tokens": 0
+    }
+  ]
+}

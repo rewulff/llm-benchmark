@@ -1,0 +1,32 @@
+{
+  "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
+  "fixture": "v6-custom-constraint",
+  "job_slug": "king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-custom-constraint-1795983149",
+  "timestamp": "2026-11-29T20:13:46.939086+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 73.37,
+    "steps": 6,
+    "tool_calls": 5,
+    "tools_breakdown": {
+      "shell": 3,
+      "write": 2
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 14638,
+      "cache_read_sum": 74910,
+      "reasoning_sum": 1066
+    },
+    "session_id": "ses_dd70ff5b0ffespMaliY4z1PFBl"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-custom-constraint-1795983149"
+}

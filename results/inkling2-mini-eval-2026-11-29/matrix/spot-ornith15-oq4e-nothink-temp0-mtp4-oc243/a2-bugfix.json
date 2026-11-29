@@ -1,0 +1,32 @@
+{
+  "model": "omlx/scottlowry--Ornith-1.5-35B-A3B-oQ4e-mtp",
+  "fixture": "a2-bugfix",
+  "job_slug": "king-spot-ornith15-oq4e-nothink-temp0-mtp4-oc243-a2-bugfix-1795983701",
+  "timestamp": "2026-11-29T20:22:02.083607+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 3.61,
+    "steps": 3,
+    "tool_calls": 2,
+    "tools_breakdown": {
+      "read": 1,
+      "edit": 1
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 11219,
+      "cache_read_sum": 21705,
+      "reasoning_sum": 0
+    },
+    "session_id": "ses_dd7078792ffe7cc1GfxEKQYljj"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-spot-ornith15-oq4e-nothink-temp0-mtp4-oc243-a2-bugfix-1795983701"
+}

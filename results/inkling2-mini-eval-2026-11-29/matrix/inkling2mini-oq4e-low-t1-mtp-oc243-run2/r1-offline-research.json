@@ -1,0 +1,31 @@
+{
+  "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
+  "fixture": "r1-offline-research",
+  "job_slug": "king-inkling2mini-oq4e-low-t1-mtp-oc243-run2-r1-offline-research-1795984925",
+  "timestamp": "2026-11-29T20:42:51.541687+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 40.35,
+    "steps": 4,
+    "tool_calls": 3,
+    "tools_breakdown": {
+      "shell": 2,
+      "write": 1
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 18587,
+      "cache_read_sum": 55546,
+      "reasoning_sum": 321
+    },
+    "session_id": "ses_dd6f4dd43ffeSIiuirsH5DYzSk"
+  },
+  "python_lint": {
+    "checked": 0,
+    "violations": [],
+    "passed": true
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-inkling2mini-oq4e-low-t1-mtp-oc243-run2-r1-offline-research-1795984925"
+}

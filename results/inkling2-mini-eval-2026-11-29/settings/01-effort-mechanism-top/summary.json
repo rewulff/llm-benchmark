@@ -1,0 +1,153 @@
+{
+  "model": "Inkling-2-Mini-oQ4e-mtp",
+  "finished_utc": "2026-11-29T19:03:38+00:00",
+  "effort_via": "top",
+  "extra_body": {},
+  "reps": 1,
+  "cells": [
+    {
+      "effort": "none",
+      "temperature": "default",
+      "n": 1,
+      "passed": 1,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 10.66,
+      "reasoning_tokens": 533,
+      "completion_tokens": 542,
+      "probes": {
+        "logic": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 10.66
+        }
+      }
+    },
+    {
+      "effort": "minimal",
+      "temperature": "default",
+      "n": 1,
+      "passed": 1,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 8.92,
+      "reasoning_tokens": 463,
+      "completion_tokens": 472,
+      "probes": {
+        "logic": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 8.92
+        }
+      }
+    },
+    {
+      "effort": "low",
+      "temperature": "default",
+      "n": 1,
+      "passed": 1,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 9.87,
+      "reasoning_tokens": 502,
+      "completion_tokens": 511,
+      "probes": {
+        "logic": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 9.87
+        }
+      }
+    },
+    {
+      "effort": "medium",
+      "temperature": "default",
+      "n": 1,
+      "passed": 1,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 14.24,
+      "reasoning_tokens": 695,
+      "completion_tokens": 704,
+      "probes": {
+        "logic": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 14.24
+        }
+      }
+    },
+    {
+      "effort": "high",
+      "temperature": "default",
+      "n": 1,
+      "passed": 1,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 12.79,
+      "reasoning_tokens": 648,
+      "completion_tokens": 657,
+      "probes": {
+        "logic": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 12.79
+        }
+      }
+    },
+    {
+      "effort": "max",
+      "temperature": "default",
+      "n": 1,
+      "passed": 1,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 9.68,
+      "reasoning_tokens": 491,
+      "completion_tokens": 500,
+      "probes": {
+        "logic": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 9.68
+        }
+      }
+    },
+    {
+      "effort": "0.0",
+      "temperature": "default",
+      "n": 1,
+      "passed": 1,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 10.21,
+      "reasoning_tokens": 522,
+      "completion_tokens": 531,
+      "probes": {
+        "logic": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 10.21
+        }
+      }
+    },
+    {
+      "effort": "0.5",
+      "temperature": "default",
+      "n": 1,
+      "passed": 1,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 10.94,
+      "reasoning_tokens": 565,
+      "completion_tokens": 574,
+      "probes": {
+        "logic": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 10.94
+        }
+      }
+    }
+  ]
+}

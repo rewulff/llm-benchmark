@@ -1,0 +1,31 @@
+{
+  "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
+  "fixture": "v6-produktiv-fqdn-bug",
+  "job_slug": "king-inkling2mini-oq4e-low-t1-mtp-oc243-run2-v6-produktiv-fqdn-bug-1795984710",
+  "timestamp": "2026-11-29T20:42:04.992235+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 208.64,
+    "steps": 13,
+    "tool_calls": 12,
+    "tools_breakdown": {
+      "shell": 12
+    },
+    "final_text": "DONE\n\nSummary of the fix in `main.py`:\n- Removed the hardcoded LAN IP fallback (`10.0.167.253:3000`) from `push_commits()`.\n- Host resolution now: (1) explicit `FORGEJO_INTERNAL_HOST` override, or (2)",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 26760,
+      "cache_read_sum": 279188,
+      "reasoning_sum": 1985
+    },
+    "session_id": "ses_dd6f822a1fferHDtwE4Ch5ayoH"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-inkling2mini-oq4e-low-t1-mtp-oc243-run2-v6-produktiv-fqdn-bug-1795984710"
+}

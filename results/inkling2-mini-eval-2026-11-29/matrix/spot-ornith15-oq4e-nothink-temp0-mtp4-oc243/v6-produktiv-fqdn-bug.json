@@ -1,0 +1,34 @@
+{
+  "model": "omlx/scottlowry--Ornith-1.5-35B-A3B-oQ4e-mtp",
+  "fixture": "v6-produktiv-fqdn-bug",
+  "job_slug": "king-spot-ornith15-oq4e-nothink-temp0-mtp4-oc243-v6-produktiv-fqdn-bug-1795983728",
+  "timestamp": "2026-11-29T20:22:45.836372+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 34.63,
+    "steps": 6,
+    "tool_calls": 5,
+    "tools_breakdown": {
+      "read": 1,
+      "edit": 1,
+      "shell": 2,
+      "write": 1
+    },
+    "final_text": "The fix is complete and verified.\n\n**What I changed in `main.py`:**\n\n1. **Removed the hardcoded LAN-IP** (`10.0.167.253:3000`) fallback.\n2. **Added `_resolve_forgejo_host()`** which:\n   - Uses `FORGEJ",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 19452,
+      "cache_read_sum": 94715,
+      "reasoning_sum": 0
+    },
+    "session_id": "ses_dd70720a0ffeVqI7tqX2Dba3UI"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-spot-ornith15-oq4e-nothink-temp0-mtp4-oc243-v6-produktiv-fqdn-bug-1795983728"
+}

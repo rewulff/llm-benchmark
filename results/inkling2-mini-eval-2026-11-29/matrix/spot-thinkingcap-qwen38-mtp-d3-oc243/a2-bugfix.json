@@ -1,0 +1,33 @@
+{
+  "model": "omlx/ThinkingCap-Qwen3.8-27B-mlx-nvfp4",
+  "fixture": "a2-bugfix",
+  "job_slug": "king-spot-thinkingcap-qwen38-mtp-d3-oc243-a2-bugfix-1795983877",
+  "timestamp": "2026-11-29T20:26:43.863330+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 28.84,
+    "steps": 4,
+    "tool_calls": 3,
+    "tools_breakdown": {
+      "read": 1,
+      "edit": 1,
+      "shell": 1
+    },
+    "final_text": "\n\nDONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 11273,
+      "cache_read_sum": 32679,
+      "reasoning_sum": 91
+    },
+    "session_id": "ses_dd704d743ffe6EcTNOGJGJJcwp"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-spot-thinkingcap-qwen38-mtp-d3-oc243-a2-bugfix-1795983877"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
+  "fixture": "a5-long-edit",
+  "job_slug": "king-inkling2mini-oq4e-low-t1-mtp-run1-a5-long-edit-1795982705",
+  "timestamp": "2026-11-29T20:05:05.824234+00:00",
+  "status": "INVALID",
+  "parser_output": {
+    "duration_s": 0,
+    "steps": 0,
+    "tool_calls": 0,
+    "tools_breakdown": {},
+    "final_text": "",
+    "stop_reason": "unknown",
+    "tokens": {
+      "total_final_step": 0,
+      "cache_read_sum": 0,
+      "reasoning_sum": 0
+    },
+    "session_id": null
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 1,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-inkling2mini-oq4e-low-t1-mtp-run1-a5-long-edit-1795982705",
+  "invalid_reason": "steps=0 nach 2 Versuchen — Request abgewiesen (omlx 507 memory ceiling o.ä.), kein Modellergebnis"
+}

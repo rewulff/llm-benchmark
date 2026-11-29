@@ -1,0 +1,15 @@
+[21:24:24] === START spot-thinkingcap-qwen38-mtp-d3-oc243 | model=ThinkingCap-Qwen3.8-27B-mlx-nvfp4 | 3 fixtures ===
+[21:24:24] Cache-Reset /admin/api/hot-cache/clear: HTTP 200 {"status":"ok","total_cleared":0,"bytes_reclaimed":0,"distributed_ranks":0}
+[21:24:24] Cache-Reset /admin/api/ssd-cache/clear: HTTP 200 {"status":"ok","total_deleted":72,"distributed_ranks":0}
+[21:24:37] Warmup: HTTP 200 | load=8.46s | wall=12.9s
+[21:24:37] --> a2-bugfix (slug=king-spot-thinkingcap-qwen38-mtp-d3-oc243-a2-bugfix-1795983877, Versuch 1)
+[21:24:37]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/ThinkingCap-Qwen3.8-27B-mlx-nvfp4 --fixture a2-bugfix --job-slug king-spot-thinkingcap-qwen38-mtp-d3-oc243-a2-bugfix-1795983877
+[21:26:43] <-- a2-bugfix: PASS | rc=0 | 126s | steps=4 tools=3 oracle=0
+[21:26:43] --> v6-custom-constraint (slug=king-spot-thinkingcap-qwen38-mtp-d3-oc243-v6-custom-constraint-1795984003, Versuch 1)
+[21:26:43]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/ThinkingCap-Qwen3.8-27B-mlx-nvfp4 --fixture v6-custom-constraint --job-slug king-spot-thinkingcap-qwen38-mtp-d3-oc243-v6-custom-constraint-1795984003
+[21:29:52] <-- v6-custom-constraint: PASS | rc=0 | 188s | steps=2 tools=1 oracle=0
+[21:29:52] --> a5-long-edit (slug=king-spot-thinkingcap-qwen38-mtp-d3-oc243-a5-long-edit-1795984192, Versuch 1)
+[21:29:52]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/ThinkingCap-Qwen3.8-27B-mlx-nvfp4 --fixture a5-long-edit --job-slug king-spot-thinkingcap-qwen38-mtp-d3-oc243-a5-long-edit-1795984192
+[21:33:43] <-- a5-long-edit: FAIL | rc=0 | 231s | steps=5 tools=11 oracle=1
+[21:33:43] === ENDE spot-thinkingcap-qwen38-mtp-d3-oc243: 2/3 PASS ===
+[21:33:43] Unload: HTTP 202

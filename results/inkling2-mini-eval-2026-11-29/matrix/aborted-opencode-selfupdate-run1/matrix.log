@@ -1,0 +1,67 @@
+[21:03:04] === START inkling2mini-oq4e-low-t1-mtp-run1 | model=Inkling-2-Mini-oQ4e-mtp | 10 fixtures ===
+[21:03:05] Cache-Reset /admin/api/hot-cache/clear: HTTP 200 {"status":"ok","total_cleared":0,"bytes_reclaimed":16384,"distributed_ranks":0}
+[21:03:05] Cache-Reset /admin/api/ssd-cache/clear: HTTP 200 {"status":"ok","total_deleted":1120,"distributed_ranks":0}
+[21:03:13] Warmup: HTTP 200 | load=7.4s | wall=7.9s
+[21:03:13] --> a2-bugfix (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-a2-bugfix-1795982593, Versuch 1)
+[21:03:13]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture a2-bugfix --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-a2-bugfix-1795982593
+[21:04:07] <-- a2-bugfix: PASS | rc=0 | 54s | steps=4 tools=3 oracle=0
+[21:04:07] --> v6-quick-nqueens (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-quick-nqueens-1795982647, Versuch 1)
+[21:04:07]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-quick-nqueens --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-quick-nqueens-1795982647
+[21:04:59] <-- v6-quick-nqueens: PASS | rc=0 | 51s | steps=3 tools=2 oracle=0
+[21:04:59] --> v6-debug-unmarked (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-debug-unmarked-1795982699, Versuch 1)
+[21:04:59]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-debug-unmarked --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-debug-unmarked-1795982699
+[21:05:01]     steps=0 — kein Modellergebnis (507/Speicher, unbekanntes Modell, oder Engine-Pool-Reset durch /admin/api/reload waehrend des Laufs), Warmup + zweiter Versuch
+[21:05:01] --> v6-debug-unmarked (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-debug-unmarked-1795982701, Versuch 2)
+[21:05:01]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-debug-unmarked --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-debug-unmarked-1795982701
+[21:05:01] <-- v6-debug-unmarked: FAIL | rc=0 | 0s | steps=0 tools=0 oracle=1
+[21:05:01]     -> als INVALID markiert (kein Modellergebnis)
+[21:05:01] --> c1-dependent-pipeline (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-c1-dependent-pipeline-1795982701, Versuch 1)
+[21:05:01]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture c1-dependent-pipeline --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-c1-dependent-pipeline-1795982701
+[21:05:01]     steps=0 — kein Modellergebnis (507/Speicher, unbekanntes Modell, oder Engine-Pool-Reset durch /admin/api/reload waehrend des Laufs), Warmup + zweiter Versuch
+[21:05:02] --> c1-dependent-pipeline (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-c1-dependent-pipeline-1795982702, Versuch 2)
+[21:05:02]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture c1-dependent-pipeline --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-c1-dependent-pipeline-1795982702
+[21:05:02] <-- c1-dependent-pipeline: FAIL | rc=0 | 0s | steps=0 tools=0 oracle=1
+[21:05:02]     -> als INVALID markiert (kein Modellergebnis)
+[21:05:02] --> v6-custom-constraint (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-custom-constraint-1795982702, Versuch 1)
+[21:05:02]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-custom-constraint --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-custom-constraint-1795982702
+[21:05:02]     steps=0 — kein Modellergebnis (507/Speicher, unbekanntes Modell, oder Engine-Pool-Reset durch /admin/api/reload waehrend des Laufs), Warmup + zweiter Versuch
+[21:05:02] --> v6-custom-constraint (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-custom-constraint-1795982702, Versuch 2)
+[21:05:02]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-custom-constraint --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-custom-constraint-1795982702
+[21:05:02] <-- v6-custom-constraint: FAIL | rc=0 | 0s | steps=0 tools=0 oracle=1
+[21:05:02]     -> als INVALID markiert (kein Modellergebnis)
+[21:05:02] --> v6-ambiguity-probe (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-ambiguity-probe-1795982702, Versuch 1)
+[21:05:02]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-ambiguity-probe --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-ambiguity-probe-1795982702
+[21:05:03]     steps=0 — kein Modellergebnis (507/Speicher, unbekanntes Modell, oder Engine-Pool-Reset durch /admin/api/reload waehrend des Laufs), Warmup + zweiter Versuch
+[21:05:03] --> v6-ambiguity-probe (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-ambiguity-probe-1795982703, Versuch 2)
+[21:05:03]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-ambiguity-probe --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-ambiguity-probe-1795982703
+[21:05:03] <-- v6-ambiguity-probe: FAIL | rc=0 | 0s | steps=0 tools=0 oracle=1
+[21:05:03]     -> als INVALID markiert (kein Modellergebnis)
+[21:05:03] --> v6-produktiv-fqdn-bug (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-produktiv-fqdn-bug-1795982703, Versuch 1)
+[21:05:03]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-produktiv-fqdn-bug --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-produktiv-fqdn-bug-1795982703
+[21:05:03]     steps=0 — kein Modellergebnis (507/Speicher, unbekanntes Modell, oder Engine-Pool-Reset durch /admin/api/reload waehrend des Laufs), Warmup + zweiter Versuch
+[21:05:03] --> v6-produktiv-fqdn-bug (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-produktiv-fqdn-bug-1795982703, Versuch 2)
+[21:05:03]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-produktiv-fqdn-bug --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-produktiv-fqdn-bug-1795982703
+[21:05:04] <-- v6-produktiv-fqdn-bug: FAIL | rc=0 | 0s | steps=0 tools=0 oracle=1
+[21:05:04]     -> als INVALID markiert (kein Modellergebnis)
+[21:05:04] --> r1-offline-research (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-r1-offline-research-1795982704, Versuch 1)
+[21:05:04]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture r1-offline-research --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-r1-offline-research-1795982704
+[21:05:04]     steps=0 — kein Modellergebnis (507/Speicher, unbekanntes Modell, oder Engine-Pool-Reset durch /admin/api/reload waehrend des Laufs), Warmup + zweiter Versuch
+[21:05:04] --> r1-offline-research (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-r1-offline-research-1795982704, Versuch 2)
+[21:05:04]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture r1-offline-research --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-r1-offline-research-1795982704
+[21:05:04] <-- r1-offline-research: FAIL | rc=0 | 0s | steps=0 tools=0 oracle=1
+[21:05:04]     -> als INVALID markiert (kein Modellergebnis)
+[21:05:04] --> v6-architecture-choice (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-architecture-choice-1795982704, Versuch 1)
+[21:05:04]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-architecture-choice --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-architecture-choice-1795982704
+[21:05:04]     steps=0 — kein Modellergebnis (507/Speicher, unbekanntes Modell, oder Engine-Pool-Reset durch /admin/api/reload waehrend des Laufs), Warmup + zweiter Versuch
+[21:05:05] --> v6-architecture-choice (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-v6-architecture-choice-1795982705, Versuch 2)
+[21:05:05]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-architecture-choice --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-v6-architecture-choice-1795982705
+[21:05:05] <-- v6-architecture-choice: FAIL | rc=0 | 0s | steps=0 tools=0 oracle=1
+[21:05:05]     -> als INVALID markiert (kein Modellergebnis)
+[21:05:05] --> a5-long-edit (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-a5-long-edit-1795982705, Versuch 1)
+[21:05:05]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture a5-long-edit --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-a5-long-edit-1795982705
+[21:05:05]     steps=0 — kein Modellergebnis (507/Speicher, unbekanntes Modell, oder Engine-Pool-Reset durch /admin/api/reload waehrend des Laufs), Warmup + zweiter Versuch
+[21:05:05] --> a5-long-edit (slug=king-inkling2mini-oq4e-low-t1-mtp-run1-a5-long-edit-1795982705, Versuch 2)
+[21:05:05]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture a5-long-edit --job-slug king-inkling2mini-oq4e-low-t1-mtp-run1-a5-long-edit-1795982705
+[21:05:05] <-- a5-long-edit: FAIL | rc=0 | 0s | steps=0 tools=0 oracle=1
+[21:05:05]     -> als INVALID markiert (kein Modellergebnis)
+[21:05:05] === ENDE inkling2mini-oq4e-low-t1-mtp-run1: 2/10 PASS ===

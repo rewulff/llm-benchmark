@@ -1,0 +1,32 @@
+{
+  "model": "omlx/scottlowry--Ornith-1.5-35B-A3B-oQ4e-mtp",
+  "fixture": "r1-offline-research",
+  "job_slug": "king-spot-ornith15-oq4e-nothink-temp0-mtp4-oc243-r1-offline-research-1795983765",
+  "timestamp": "2026-11-29T20:23:18.440169+00:00",
+  "status": "FAIL",
+  "parser_output": {
+    "duration_s": 29.28,
+    "steps": 7,
+    "tool_calls": 16,
+    "tools_breakdown": {
+      "read": 14,
+      "write": 1,
+      "skill": 1
+    },
+    "final_text": "The `report` skill isn't relevant here — this is a document-reading research task, not an OpenCode bug report. The answers file is complete and verified against the documents.\n\nDONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 20081,
+      "cache_read_sum": 97643,
+      "reasoning_sum": 0
+    },
+    "session_id": "ses_dd7068d4bffe2a2nL8RUQ1Cs9v"
+  },
+  "python_lint": {
+    "checked": 0,
+    "violations": [],
+    "passed": true
+  },
+  "oracle_exit": 1,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-spot-ornith15-oq4e-nothink-temp0-mtp4-oc243-r1-offline-research-1795983765"
+}

@@ -1,0 +1,37 @@
+{
+  "label": "spot-thinkingcap-qwen38-mtp-d3-oc243",
+  "model": "ThinkingCap-Qwen3.8-27B-mlx-nvfp4",
+  "finished_utc": "2026-11-29T20:33:43.513787+00:00",
+  "runs": [
+    {
+      "fixture": "a2-bugfix",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 126.1,
+      "steps": 4,
+      "tool_calls": 3,
+      "oracle_exit": 0,
+      "reasoning_tokens": 91
+    },
+    {
+      "fixture": "v6-custom-constraint",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 188.1,
+      "steps": 2,
+      "tool_calls": 1,
+      "oracle_exit": 0,
+      "reasoning_tokens": 1809
+    },
+    {
+      "fixture": "a5-long-edit",
+      "status": "FAIL",
+      "rc": 0,
+      "duration_s": 231.3,
+      "steps": 5,
+      "tool_calls": 11,
+      "oracle_exit": 1,
+      "reasoning_tokens": 468
+    }
+  ]
+}

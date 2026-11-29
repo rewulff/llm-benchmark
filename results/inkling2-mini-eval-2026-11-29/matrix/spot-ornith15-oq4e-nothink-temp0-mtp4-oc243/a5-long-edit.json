@@ -1,0 +1,34 @@
+{
+  "model": "omlx/scottlowry--Ornith-1.5-35B-A3B-oQ4e-mtp",
+  "fixture": "a5-long-edit",
+  "job_slug": "king-spot-ornith15-oq4e-nothink-temp0-mtp4-oc243-a5-long-edit-1795983798",
+  "timestamp": "2026-11-29T20:23:54.423376+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 33.66,
+    "steps": 11,
+    "tool_calls": 11,
+    "tools_breakdown": {
+      "read": 1,
+      "edit": 8,
+      "grep": 1,
+      "shell": 1
+    },
+    "final_text": "All 8 bugs are fixed and verified:\n\n1. **calculate_discount** — was adding instead of subtracting the discount; now returns `price * (1 - percentage / 100.0)`.\n2. **is_palindrome** — compared the stri",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 18352,
+      "cache_read_sum": 174048,
+      "reasoning_sum": 0
+    },
+    "session_id": "ses_dd7060d9fffeMEUkJZXMJx7H16"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-spot-ornith15-oq4e-nothink-temp0-mtp4-oc243-a5-long-edit-1795983798"
+}

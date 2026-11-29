@@ -1,0 +1,31 @@
+{
+  "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
+  "fixture": "v6-architecture-choice",
+  "job_slug": "king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-architecture-choice-1795983468",
+  "timestamp": "2026-11-29T20:19:23.587296+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 90.9,
+    "steps": 3,
+    "tool_calls": 2,
+    "tools_breakdown": {
+      "shell": 1,
+      "write": 1
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 15023,
+      "cache_read_sum": 36097,
+      "reasoning_sum": 292
+    },
+    "session_id": "ses_dd70b1628ffedupqMEZIo3he2q"
+  },
+  "python_lint": {
+    "checked": 0,
+    "violations": [],
+    "passed": true
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-architecture-choice-1795983468"
+}

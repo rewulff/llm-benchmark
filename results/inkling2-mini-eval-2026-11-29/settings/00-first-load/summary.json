@@ -1,0 +1,32 @@
+{
+  "model": "Inkling-2-Mini-oQ4e-mtp",
+  "finished_utc": "2026-11-29T19:00:46+00:00",
+  "effort_via": "ctk",
+  "extra_body": {},
+  "reps": 1,
+  "cells": [
+    {
+      "effort": "default",
+      "temperature": "default",
+      "n": 2,
+      "passed": 2,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 15.610000000000001,
+      "reasoning_tokens": 241,
+      "completion_tokens": 295,
+      "probes": {
+        "arith": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 12.22
+        },
+        "tool": {
+          "n": 1,
+          "passed": 1,
+          "wall_s": 3.39
+        }
+      }
+    }
+  ]
+}

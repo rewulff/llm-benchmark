@@ -1,0 +1,35 @@
+[21:10:20] === START inkling2mini-oq4e-low-t1-mtp-oc243-run1 | model=Inkling-2-Mini-oQ4e-mtp | 10 fixtures ===
+[21:10:20] Cache-Reset /admin/api/hot-cache/clear: HTTP 200 {"status":"ok","total_cleared":20,"bytes_reclaimed":0,"distributed_ranks":0}
+[21:10:20] Cache-Reset /admin/api/ssd-cache/clear: HTTP 200 {"status":"ok","total_deleted":41,"distributed_ranks":0}
+[21:10:20] Warmup: HTTP 200 | load=Nones | wall=0.4s
+[21:10:20] --> a2-bugfix (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-a2-bugfix-1795983020, Versuch 1)
+[21:10:20]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture a2-bugfix --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-a2-bugfix-1795983020
+[21:11:02] <-- a2-bugfix: PASS | rc=0 | 41s | steps=3 tools=2 oracle=0
+[21:11:02] --> v6-quick-nqueens (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-quick-nqueens-1795983062, Versuch 1)
+[21:11:02]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-quick-nqueens --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-quick-nqueens-1795983062
+[21:11:36] <-- v6-quick-nqueens: PASS | rc=0 | 35s | steps=3 tools=2 oracle=0
+[21:11:36] --> v6-debug-unmarked (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-debug-unmarked-1795983096, Versuch 1)
+[21:11:36]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-debug-unmarked --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-debug-unmarked-1795983096
+[21:11:56] <-- v6-debug-unmarked: PASS | rc=0 | 19s | steps=3 tools=2 oracle=0
+[21:11:56] --> c1-dependent-pipeline (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-c1-dependent-pipeline-1795983116, Versuch 1)
+[21:11:56]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture c1-dependent-pipeline --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-c1-dependent-pipeline-1795983116
+[21:12:29] <-- c1-dependent-pipeline: PASS | rc=0 | 33s | steps=6 tools=5 oracle=0
+[21:12:29] --> v6-custom-constraint (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-custom-constraint-1795983149, Versuch 1)
+[21:12:29]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-custom-constraint --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-custom-constraint-1795983149
+[21:13:47] <-- v6-custom-constraint: PASS | rc=0 | 78s | steps=6 tools=5 oracle=0
+[21:13:47] --> v6-ambiguity-probe (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-ambiguity-probe-1795983227, Versuch 1)
+[21:13:47]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-ambiguity-probe --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-ambiguity-probe-1795983227
+[21:14:44] <-- v6-ambiguity-probe: PASS | rc=0 | 58s | steps=6 tools=5 oracle=0
+[21:14:44] --> v6-produktiv-fqdn-bug (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-produktiv-fqdn-bug-1795983284, Versuch 1)
+[21:14:44]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-produktiv-fqdn-bug --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-produktiv-fqdn-bug-1795983284
+[21:17:00] <-- v6-produktiv-fqdn-bug: PASS | rc=0 | 136s | steps=7 tools=6 oracle=0
+[21:17:00] --> r1-offline-research (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-r1-offline-research-1795983420, Versuch 1)
+[21:17:00]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture r1-offline-research --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-r1-offline-research-1795983420
+[21:17:48] <-- r1-offline-research: PASS | rc=0 | 48s | steps=6 tools=5 oracle=0
+[21:17:48] --> v6-architecture-choice (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-architecture-choice-1795983468, Versuch 1)
+[21:17:48]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture v6-architecture-choice --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-v6-architecture-choice-1795983468
+[21:19:23] <-- v6-architecture-choice: PASS | rc=0 | 95s | steps=3 tools=2 oracle=0
+[21:19:23] --> a5-long-edit (slug=king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-a5-long-edit-1795983563, Versuch 1)
+[21:19:23]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Inkling-2-Mini-oQ4e-mtp --fixture a5-long-edit --job-slug king-inkling2mini-oq4e-low-t1-mtp-oc243-run1-a5-long-edit-1795983563
+[21:20:20] <-- a5-long-edit: PASS | rc=0 | 57s | steps=5 tools=4 oracle=0
+[21:20:20] === ENDE inkling2mini-oq4e-low-t1-mtp-oc243-run1: 10/10 PASS ===

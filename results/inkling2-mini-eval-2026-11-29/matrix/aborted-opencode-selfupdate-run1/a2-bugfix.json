@@ -1,0 +1,31 @@
+{
+  "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
+  "fixture": "a2-bugfix",
+  "job_slug": "king-inkling2mini-oq4e-low-t1-mtp-run1-a2-bugfix-1795982593",
+  "timestamp": "2026-11-29T20:04:07.486645+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 52.43,
+    "steps": 4,
+    "tool_calls": 3,
+    "tools_breakdown": {
+      "bash": 3
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 19249,
+      "cache_read_sum": 56580,
+      "reasoning_sum": 26
+    },
+    "session_id": "ses_dd7187141ffemsFr3g88kln6Cu"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-inkling2mini-oq4e-low-t1-mtp-run1-a2-bugfix-1795982593"
+}
