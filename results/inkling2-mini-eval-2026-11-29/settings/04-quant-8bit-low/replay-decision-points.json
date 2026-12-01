@@ -1,0 +1,94 @@
+{
+ "what": "Replay of 5 logged n8n decision points (OSA agent, 2026-11-30, cases 08f24255,52e07757,6aa11081,bd1b82ca,000461ce) directly against omlx; per request: does the model call another tool or finalise, and is the final call schema-valid. Aggregates only; request content not committed.",
+ "weights_note": "Vendor ships Inkling-2-Mini as ModelOpt NVFP4 (experts) + FP8 + BF16. All three MLX repos keep the NVFP4 experts unchanged (10.19 GB, 4-bit group 16, u8 scales). oQ4e re-quantizes the FP8 part to 4-bit affine; the ddalcu 8bit repo keeps it at 8-bit and stores the BF16 rest at 8-bit. Derived from HF metadata and tensor shapes, not from a run.",
+ "footprint_loaded_gb": {
+  "oQ4e-mtp": 19.4,
+  "MLX-8bit": 21.38
+ },
+ "cells": {
+  "oQ4e-mtp": {
+   "high@0.2": {
+    "n": 15,
+    "continues": 15,
+    "finalises": 0,
+    "invalid_final": 0,
+    "finish_length": 0,
+    "errors": 0
+   },
+   "high@1.0": {
+    "n": 15,
+    "continues": 15,
+    "finalises": 0,
+    "invalid_final": 0,
+    "finish_length": 0,
+    "errors": 0
+   },
+   "low@0.2": {
+    "n": 15,
+    "continues": 3,
+    "finalises": 12,
+    "invalid_final": 0,
+    "finish_length": 0,
+    "errors": 0
+   },
+   "low@1.0": {
+    "n": 15,
+    "continues": 6,
+    "finalises": 9,
+    "invalid_final": 2,
+    "finish_length": 0,
+    "errors": 0
+   },
+   "medium@0.2": {
+    "n": 15,
+    "continues": 15,
+    "finalises": 0,
+    "invalid_final": 0,
+    "finish_length": 0,
+    "errors": 0
+   },
+   "medium@1.0": {
+    "n": 15,
+    "continues": 15,
+    "finalises": 0,
+    "invalid_final": 0,
+    "finish_length": 0,
+    "errors": 0
+   }
+  },
+  "MLX-8bit": {
+   "low@0.2": {
+    "n": 15,
+    "continues": 8,
+    "finalises": 7,
+    "invalid_final": 0,
+    "finish_length": 0,
+    "errors": 0
+   },
+   "low@1.0": {
+    "n": 15,
+    "continues": 6,
+    "finalises": 9,
+    "invalid_final": 2,
+    "finish_length": 0,
+    "errors": 0
+   },
+   "medium@0.2": {
+    "n": 15,
+    "continues": 15,
+    "finalises": 0,
+    "invalid_final": 0,
+    "finish_length": 0,
+    "errors": 0
+   },
+   "medium@1.0": {
+    "n": 15,
+    "continues": 14,
+    "finalises": 1,
+    "invalid_final": 0,
+    "finish_length": 0,
+    "errors": 0
+   }
+  }
+ }
+}

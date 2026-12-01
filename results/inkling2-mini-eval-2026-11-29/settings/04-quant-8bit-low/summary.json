@@ -1,0 +1,57 @@
+{
+  "model": "Inkling-2-Mini-MLX-8bit",
+  "finished_utc": "2026-12-01T00:40:12+00:00",
+  "effort_via": "ctk",
+  "extra_body": {},
+  "reps": 3,
+  "cells": [
+    {
+      "effort": "default",
+      "temperature": 1.0,
+      "n": 21,
+      "passed": 21,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 199.49000000000004,
+      "reasoning_tokens": 8128,
+      "completion_tokens": 9260,
+      "probes": {
+        "arith": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 5.55
+        },
+        "logic": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 38.0
+        },
+        "code": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 22.23
+        },
+        "debug": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 28.3
+        },
+        "german": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 95.67
+        },
+        "tool": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 5.640000000000001
+        },
+        "tool-answer": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 4.1
+        }
+      }
+    }
+  ]
+}
