@@ -1,0 +1,57 @@
+{
+  "model": "Inkling-2-Mini-oQ4e-mtp",
+  "finished_utc": "2026-12-05T19:00:48+00:00",
+  "effort_via": "ctk",
+  "extra_body": {},
+  "reps": 3,
+  "cells": [
+    {
+      "effort": "default",
+      "temperature": 1.0,
+      "n": 21,
+      "passed": 20,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 173.53,
+      "reasoning_tokens": 6467,
+      "completion_tokens": 7573,
+      "probes": {
+        "arith": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 20.67
+        },
+        "logic": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 27.92
+        },
+        "code": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 25.869999999999997
+        },
+        "debug": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 21.21
+        },
+        "german": {
+          "n": 3,
+          "passed": 2,
+          "wall_s": 68.03999999999999
+        },
+        "tool": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 5.539999999999999
+        },
+        "tool-answer": {
+          "n": 3,
+          "passed": 3,
+          "wall_s": 4.279999999999999
+        }
+      }
+    }
+  ]
+}

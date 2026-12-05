@@ -85,6 +85,21 @@ class ChecksTest(unittest.TestCase):
         self.assertTrue(probe("german")["check"](res(good))[0])
         self.assertFalse(probe("german")["check"](res(sp.GERMAN_SRC))[0])
 
+    def test_german_de_names_germany_and_keeps_the_same_check(self):
+        content = probe("german-de")["messages"][0]["content"]
+        self.assertIn("Deutschland", content)
+        self.assertIn(sp.GERMAN_SRC, content)
+        swiss = ("Ich weiss, dass der Bericht wegen des schlechten Wetters verspätet eintrifft, und "
+                 "bitte deshalb um Geduld. Die Ergebnisse, die wir gestern besprochen haben, sind "
+                 "dem Kunden bereits bekannt.")
+        self.assertFalse(probe("german-de")["check"](res(swiss))[0])
+        self.assertTrue(probe("german-de")["check"](res(swiss.replace("weiss", "weiß")))[0])
+
+    def test_all_keeps_the_original_seven_probes(self):
+        self.assertEqual([p["id"] for p in sp.select_probes("all")],
+                         ["arith", "logic", "code", "debug", "german", "tool", "tool-answer"])
+        self.assertEqual([p["id"] for p in sp.select_probes("german-de")], ["german-de"])
+
     def test_tool_requires_one_call_with_exact_arguments(self):
         good = [{"name": "get_stock", "arguments": '{"sku": "A-1042", "warehouse": "south"}'}]
         self.assertTrue(probe("tool")["check"](res(tool_calls=good))[0])

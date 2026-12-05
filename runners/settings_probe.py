@@ -186,6 +186,14 @@ PROBES = [
         {"role": "user", "content": "Korrigiere alle Rechtschreib-, Grammatik- und Kommafehler im "
          "folgenden Text. Ändere sonst nichts und gib nur den korrigierten Text aus.\n\n"
          + GERMAN_SRC}]},
+    # Same text and check as "german", but the variety is named: without it, Qwen4 kept "weiss"
+    # as valid Swiss spelling under "change nothing else" (2026-12-05). Not part of "all".
+    {"id": "german-de", "kind": "german", "max_tokens": 4096, "check": check_german,
+     "extra_only": True, "messages": [
+        {"role": "user", "content": "Der folgende Text stammt aus Deutschland. Korrigiere alle "
+         "Rechtschreib-, Grammatik- und Kommafehler nach der amtlichen deutschen Rechtschreibung "
+         "(Deutschland, nicht Schweiz). Ändere sonst nichts und gib nur den korrigierten Text "
+         "aus.\n\n" + GERMAN_SRC}]},
     {"id": "tool", "kind": "tool", "max_tokens": 4096, "check": check_tool, "tools": STOCK_TOOL,
      "messages": [{"role": "user", "content": "Wie viele Einheiten von SKU A-1042 liegen im "
                    "Lager Süd?"}]},
@@ -199,6 +207,14 @@ PROBES = [
          {"role": "tool", "tool_call_id": "call_1", "name": "get_stock",
           "content": "{\"sku\": \"A-1042\", \"warehouse\": \"south\", \"units\": 37}"}]},
 ]
+
+
+def select_probes(spec):
+    """'all' = the original probe set (probes marked extra_only are left out); else a comma list."""
+    if spec == "all":
+        return [p for p in PROBES if not p.get("extra_only")]
+    wanted = spec.split(",")
+    return [p for p in PROBES if p["id"] in wanted]
 
 
 # --------------------------------------------------------------------------------------------
@@ -338,7 +354,7 @@ def main(argv=None):
             print(f"{p['id']}\t{p['kind']}")
         return 0
 
-    probes = PROBES if args.probes == "all" else [p for p in PROBES if p["id"] in args.probes.split(",")]
+    probes = select_probes(args.probes)
     unknown = set(args.probes.split(",")) - {p["id"] for p in PROBES} - {"all"}
     if unknown:
         ap.error(f"unknown probes: {sorted(unknown)}")

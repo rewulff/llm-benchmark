@@ -1,0 +1,153 @@
+{
+  "model": "Qwen4-35B-A3B-oQ4e-mtp",
+  "finished_utc": "2026-12-05T19:07:19+00:00",
+  "effort_via": "ctk",
+  "extra_body": {},
+  "reps": 2,
+  "cells": [
+    {
+      "effort": "low",
+      "temperature": 1.0,
+      "n": 14,
+      "passed": 10,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 30.630000000000003,
+      "reasoning_tokens": 1022,
+      "completion_tokens": 2106,
+      "probes": {
+        "arith": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 1.4100000000000001
+        },
+        "logic": {
+          "n": 2,
+          "passed": 1,
+          "wall_s": 4.67
+        },
+        "code": {
+          "n": 2,
+          "passed": 1,
+          "wall_s": 8.53
+        },
+        "debug": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 4.34
+        },
+        "german": {
+          "n": 2,
+          "passed": 0,
+          "wall_s": 8.32
+        },
+        "tool": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 2.3200000000000003
+        },
+        "tool-answer": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 1.04
+        }
+      }
+    },
+    {
+      "effort": "high",
+      "temperature": 1.0,
+      "n": 14,
+      "passed": 12,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 53.74,
+      "reasoning_tokens": 2597,
+      "completion_tokens": 3488,
+      "probes": {
+        "arith": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 1.5899999999999999
+        },
+        "logic": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 6.640000000000001
+        },
+        "code": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 10.129999999999999
+        },
+        "debug": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 8.16
+        },
+        "german": {
+          "n": 2,
+          "passed": 0,
+          "wall_s": 23.75
+        },
+        "tool": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 2.34
+        },
+        "tool-answer": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 1.13
+        }
+      }
+    },
+    {
+      "effort": "default",
+      "temperature": 1.0,
+      "n": 14,
+      "passed": 12,
+      "capped": 0,
+      "errors": 0,
+      "wall_s": 55.76,
+      "reasoning_tokens": 3377,
+      "completion_tokens": 4158,
+      "probes": {
+        "arith": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 1.53
+        },
+        "logic": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 8.49
+        },
+        "code": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 8.36
+        },
+        "debug": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 12.91
+        },
+        "german": {
+          "n": 2,
+          "passed": 0,
+          "wall_s": 21.72
+        },
+        "tool": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 1.89
+        },
+        "tool-answer": {
+          "n": 2,
+          "passed": 2,
+          "wall_s": 0.8600000000000001
+        }
+      }
+    }
+  ]
+}
