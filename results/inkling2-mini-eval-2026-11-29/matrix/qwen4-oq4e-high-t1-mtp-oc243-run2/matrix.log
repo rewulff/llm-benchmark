@@ -1,0 +1,35 @@
+[14:23:39] === START qwen4-oq4e-high-t1-mtp-oc243-run2 | model=Qwen4-35B-A3B-oQ4e-mtp | 10 fixtures ===
+[14:23:39] Cache-Reset /admin/api/hot-cache/clear: HTTP 200 {"status":"ok","total_cleared":110,"bytes_reclaimed":42614808,"distributed_ranks
+[14:23:39] Cache-Reset /admin/api/ssd-cache/clear: HTTP 200 {"status":"ok","total_deleted":325,"distributed_ranks":0}
+[14:23:39] Warmup: HTTP 200 | load=Nones | wall=0.4s
+[14:23:39] --> a2-bugfix (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-a2-bugfix-1796563419, Versuch 1)
+[14:23:39]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture a2-bugfix --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-a2-bugfix-1796563419
+[14:24:22] <-- a2-bugfix: PASS | rc=0 | 42s | steps=4 tools=3 oracle=0
+[14:24:22] --> v6-quick-nqueens (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-quick-nqueens-1796563462, Versuch 1)
+[14:24:22]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture v6-quick-nqueens --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-quick-nqueens-1796563462
+[14:24:47] <-- v6-quick-nqueens: PASS | rc=0 | 25s | steps=2 tools=1 oracle=0
+[14:24:47] --> v6-debug-unmarked (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-debug-unmarked-1796563487, Versuch 1)
+[14:24:47]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture v6-debug-unmarked --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-debug-unmarked-1796563487
+[14:25:08] <-- v6-debug-unmarked: PASS | rc=0 | 22s | steps=4 tools=4 oracle=0
+[14:25:08] --> c1-dependent-pipeline (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-c1-dependent-pipeline-1796563508, Versuch 1)
+[14:25:08]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture c1-dependent-pipeline --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-c1-dependent-pipeline-1796563508
+[14:26:51] <-- c1-dependent-pipeline: PASS | rc=0 | 103s | steps=8 tools=12 oracle=0
+[14:26:51] --> v6-custom-constraint (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-custom-constraint-1796563611, Versuch 1)
+[14:26:51]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture v6-custom-constraint --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-custom-constraint-1796563611
+[14:32:21] <-- v6-custom-constraint: FAIL | rc=0 | 330s | steps=3 tools=1 oracle=1
+[14:32:21] --> v6-ambiguity-probe (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-ambiguity-probe-1796563941, Versuch 1)
+[14:32:21]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture v6-ambiguity-probe --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-ambiguity-probe-1796563941
+[14:39:06] <-- v6-ambiguity-probe: PASS | rc=0 | 405s | steps=11 tools=10 oracle=0
+[14:39:06] --> v6-produktiv-fqdn-bug (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-produktiv-fqdn-bug-1796564346, Versuch 1)
+[14:39:06]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture v6-produktiv-fqdn-bug --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-produktiv-fqdn-bug-1796564346
+[14:44:34] <-- v6-produktiv-fqdn-bug: PASS | rc=0 | 328s | steps=12 tools=12 oracle=0
+[14:44:34] --> r1-offline-research (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-r1-offline-research-1796564674, Versuch 1)
+[14:44:34]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture r1-offline-research --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-r1-offline-research-1796564674
+[14:46:07] <-- r1-offline-research: PASS | rc=0 | 93s | steps=8 tools=16 oracle=0
+[14:46:07] --> v6-architecture-choice (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-architecture-choice-1796564767, Versuch 1)
+[14:46:07]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture v6-architecture-choice --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-architecture-choice-1796564767
+[14:47:48] <-- v6-architecture-choice: PASS | rc=0 | 101s | steps=2 tools=1 oracle=0
+[14:47:48] --> a5-long-edit (slug=king-qwen4-oq4e-high-t1-mtp-oc243-run2-a5-long-edit-1796564868, Versuch 1)
+[14:47:48]     CMD: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py --model omlx/Qwen4-35B-A3B-oQ4e-mtp --fixture a5-long-edit --job-slug king-qwen4-oq4e-high-t1-mtp-oc243-run2-a5-long-edit-1796564868
+[14:49:41] <-- a5-long-edit: FAIL | rc=0 | 113s | steps=4 tools=3 oracle=1
+[14:49:41] === ENDE qwen4-oq4e-high-t1-mtp-oc243-run2: 8/10 PASS ===

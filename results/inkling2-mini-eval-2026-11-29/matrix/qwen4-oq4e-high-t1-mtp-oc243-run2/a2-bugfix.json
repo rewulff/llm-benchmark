@@ -1,0 +1,33 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp",
+  "fixture": "a2-bugfix",
+  "job_slug": "king-qwen4-oq4e-high-t1-mtp-oc243-run2-a2-bugfix-1796563419",
+  "timestamp": "2026-12-06T13:24:22.292578+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 12.77,
+    "steps": 4,
+    "tool_calls": 3,
+    "tools_breakdown": {
+      "read": 1,
+      "edit": 1,
+      "shell": 1
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 11503,
+      "cache_read_sum": 32509,
+      "reasoning_sum": 354
+    },
+    "session_id": "ses_db479bc2affe5kW95oqjXpacgw"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-high-t1-mtp-oc243-run2-a2-bugfix-1796563419"
+}

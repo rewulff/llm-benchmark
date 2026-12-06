@@ -1,0 +1,30 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp",
+  "fixture": "v6-architecture-choice",
+  "job_slug": "king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-architecture-choice-1796564767",
+  "timestamp": "2026-12-06T13:47:48.471422+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 96.87,
+    "steps": 2,
+    "tool_calls": 1,
+    "tools_breakdown": {
+      "write": 1
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 15169,
+      "cache_read_sum": 20656,
+      "reasoning_sum": 1762
+    },
+    "session_id": "ses_db4652abcffeTUYWYqoJVzjmSn"
+  },
+  "python_lint": {
+    "checked": 0,
+    "violations": [],
+    "passed": true
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-high-t1-mtp-oc243-run2-v6-architecture-choice-1796564767"
+}

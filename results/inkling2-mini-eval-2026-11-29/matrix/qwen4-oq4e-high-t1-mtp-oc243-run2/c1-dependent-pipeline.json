@@ -1,0 +1,34 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp",
+  "fixture": "c1-dependent-pipeline",
+  "job_slug": "king-qwen4-oq4e-high-t1-mtp-oc243-run2-c1-dependent-pipeline-1796563508",
+  "timestamp": "2026-12-06T13:26:51.579803+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 99.08,
+    "steps": 8,
+    "tool_calls": 12,
+    "tools_breakdown": {
+      "read": 5,
+      "shell": 4,
+      "grep": 1,
+      "edit": 2
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 20174,
+      "cache_read_sum": 137182,
+      "reasoning_sum": 4642
+    },
+    "session_id": "ses_db4786188ffeN5W8CJURMyXUGR"
+  },
+  "python_lint": {
+    "checked": 4,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-high-t1-mtp-oc243-run2-c1-dependent-pipeline-1796563508"
+}
