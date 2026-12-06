@@ -1,0 +1,33 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp",
+  "fixture": "a5-long-edit",
+  "job_slug": "king-qwen4-oq4e-high-t1-mtp-oc243-run1-a5-long-edit-1796561285",
+  "timestamp": "2026-12-06T12:49:18.854849+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 70.44,
+    "steps": 4,
+    "tool_calls": 10,
+    "tools_breakdown": {
+      "read": 1,
+      "edit": 8,
+      "shell": 1
+    },
+    "final_text": "Verification passed: 0 remaining `# BUG:` markers, and all assertions succeed against the real functions.\n\n**Fixes applied:**\n1. `calculate_discount` — now subtracts: `price * (1 - percentage / 100)` ",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 19444,
+      "cache_read_sum": 57846,
+      "reasoning_sum": 1653
+    },
+    "session_id": "ses_db49a4e43ffeQ9wXjbY4W1ILki"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-high-t1-mtp-oc243-run1-a5-long-edit-1796561285"
+}

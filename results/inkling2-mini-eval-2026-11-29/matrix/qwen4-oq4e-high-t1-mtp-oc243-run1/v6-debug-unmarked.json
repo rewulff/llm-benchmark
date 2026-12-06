@@ -1,0 +1,33 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp",
+  "fixture": "v6-debug-unmarked",
+  "job_slug": "king-qwen4-oq4e-high-t1-mtp-oc243-run1-v6-debug-unmarked-1796558599",
+  "timestamp": "2026-12-06T12:03:42.926498+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 20.2,
+    "steps": 4,
+    "tool_calls": 4,
+    "tools_breakdown": {
+      "read": 2,
+      "edit": 1,
+      "shell": 1
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 13022,
+      "cache_read_sum": 45792,
+      "reasoning_sum": 129
+    },
+    "session_id": "ses_db4c34a58ffejROW7FxAWEkb0M"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-high-t1-mtp-oc243-run1-v6-debug-unmarked-1796558599"
+}
