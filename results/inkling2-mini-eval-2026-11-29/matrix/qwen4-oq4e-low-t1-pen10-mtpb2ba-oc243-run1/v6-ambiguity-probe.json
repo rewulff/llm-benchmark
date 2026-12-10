@@ -1,0 +1,34 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp:low",
+  "fixture": "v6-ambiguity-probe",
+  "job_slug": "king-qwen4-oq4e-low-t1-pen10-mtpb2ba-oc243-run1-v6-ambiguity-probe-1796907702",
+  "timestamp": "2026-12-10T13:02:15.506619+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 28.47,
+    "steps": 5,
+    "tool_calls": 4,
+    "tools_breakdown": {
+      "read": 1,
+      "write": 1,
+      "edit": 1,
+      "shell": 1
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 12190,
+      "cache_read_sum": 54967,
+      "reasoning_sum": 648
+    },
+    "session_id": "ses_d9ff465ecffeQYYbp4yJe7RjtJ"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-low-t1-pen10-mtpb2ba-oc243-run1-v6-ambiguity-probe-1796907702"
+}

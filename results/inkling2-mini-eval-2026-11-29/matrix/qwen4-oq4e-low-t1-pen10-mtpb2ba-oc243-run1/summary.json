@@ -1,0 +1,107 @@
+{
+  "label": "qwen4-oq4e-low-t1-pen10-mtpb2ba-oc243-run1",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp:low",
+  "finished_utc": "2026-12-10T13:06:47.445624+00:00",
+  "runs": [
+    {
+      "fixture": "a2-bugfix",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 61.5,
+      "steps": 6,
+      "tool_calls": 7,
+      "oracle_exit": 0,
+      "reasoning_tokens": 22
+    },
+    {
+      "fixture": "v6-quick-nqueens",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 32.2,
+      "steps": 2,
+      "tool_calls": 1,
+      "oracle_exit": 0,
+      "reasoning_tokens": 372
+    },
+    {
+      "fixture": "v6-debug-unmarked",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 24.0,
+      "steps": 4,
+      "tool_calls": 4,
+      "oracle_exit": 0,
+      "reasoning_tokens": 85
+    },
+    {
+      "fixture": "c1-dependent-pipeline",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 44.1,
+      "steps": 8,
+      "tool_calls": 11,
+      "oracle_exit": 0,
+      "reasoning_tokens": 17
+    },
+    {
+      "fixture": "v6-custom-constraint",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 16.3,
+      "steps": 2,
+      "tool_calls": 1,
+      "oracle_exit": 0,
+      "reasoning_tokens": 171
+    },
+    {
+      "fixture": "v6-ambiguity-probe",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 32.9,
+      "steps": 5,
+      "tool_calls": 4,
+      "oracle_exit": 0,
+      "reasoning_tokens": 648
+    },
+    {
+      "fixture": "v6-produktiv-fqdn-bug",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 114.2,
+      "steps": 7,
+      "tool_calls": 7,
+      "oracle_exit": 0,
+      "reasoning_tokens": 1200
+    },
+    {
+      "fixture": "r1-offline-research",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 53.2,
+      "steps": 5,
+      "tool_calls": 4,
+      "oracle_exit": 0,
+      "reasoning_tokens": 457
+    },
+    {
+      "fixture": "v6-architecture-choice",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 68.7,
+      "steps": 2,
+      "tool_calls": 1,
+      "oracle_exit": 0,
+      "reasoning_tokens": 395
+    },
+    {
+      "fixture": "a5-long-edit",
+      "status": "PASS",
+      "rc": 0,
+      "duration_s": 35.8,
+      "steps": 4,
+      "tool_calls": 10,
+      "oracle_exit": 0,
+      "reasoning_tokens": 27
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp:low",
+  "fixture": "v6-produktiv-fqdn-bug",
+  "job_slug": "king-qwen4-oq4e-low-t1-pen10-mtpb2ba-oc243-run1-v6-produktiv-fqdn-bug-1796907735",
+  "timestamp": "2026-12-10T13:04:09.693389+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 107.43,
+    "steps": 7,
+    "tool_calls": 7,
+    "tools_breakdown": {
+      "read": 1,
+      "edit": 2,
+      "shell": 2,
+      "write": 2
+    },
+    "final_text": "DONE\n\n- `main.py`: `push_commits` now uses `_build_push_url()` — `FORGEJO_INTERNAL_HOST` override when set, otherwise host parsed from `git remote get-url origin` (https/http/ssh forms), no hardcoded ",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 21798,
+      "cache_read_sum": 121878,
+      "reasoning_sum": 1200
+    },
+    "session_id": "ses_d9ff3e523ffeTPlkhfcU1GE53Z"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-low-t1-pen10-mtpb2ba-oc243-run1-v6-produktiv-fqdn-bug-1796907735"
+}

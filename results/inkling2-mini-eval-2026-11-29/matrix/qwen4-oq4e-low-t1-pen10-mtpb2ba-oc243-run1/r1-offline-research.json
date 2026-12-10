@@ -1,0 +1,31 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp:low",
+  "fixture": "r1-offline-research",
+  "job_slug": "king-qwen4-oq4e-low-t1-pen10-mtpb2ba-oc243-run1-r1-offline-research-1796907849",
+  "timestamp": "2026-12-10T13:05:02.933068+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 41.89,
+    "steps": 5,
+    "tool_calls": 4,
+    "tools_breakdown": {
+      "shell": 3,
+      "write": 1
+    },
+    "final_text": "DONE",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 17480,
+      "cache_read_sum": 63618,
+      "reasoning_sum": 457
+    },
+    "session_id": "ses_d9ff226ebffevWsFpi4xgePbOS"
+  },
+  "python_lint": {
+    "checked": 0,
+    "violations": [],
+    "passed": true
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-low-t1-pen10-mtpb2ba-oc243-run1-r1-offline-research-1796907849"
+}

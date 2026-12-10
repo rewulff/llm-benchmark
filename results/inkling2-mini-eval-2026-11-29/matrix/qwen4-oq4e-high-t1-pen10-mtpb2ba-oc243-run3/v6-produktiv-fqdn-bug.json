@@ -1,0 +1,34 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp",
+  "fixture": "v6-produktiv-fqdn-bug",
+  "job_slug": "king-qwen4-oq4e-high-t1-pen10-mtpb2ba-oc243-run3-v6-produktiv-fqdn-bug-1796906392",
+  "timestamp": "2026-12-10T12:48:14.161221+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 493.93,
+    "steps": 13,
+    "tool_calls": 11,
+    "tools_breakdown": {
+      "read": 2,
+      "edit": 3,
+      "shell": 5,
+      "write": 1
+    },
+    "final_text": "Fix complete and verified:\n\n- **`main.py`**: `push_commits` no longer hardcodes `10.0.167.253:3000` (grep count: 0). New `_resolve_push_host()` uses `FORGEJO_INTERNAL_HOST` when explicitly set (bare `",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 42256,
+      "cache_read_sum": 397649,
+      "reasoning_sum": 19551
+    },
+    "session_id": "ses_da00861b1fferjKygXaw62NG7G"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-high-t1-pen10-mtpb2ba-oc243-run3-v6-produktiv-fqdn-bug-1796906392"
+}

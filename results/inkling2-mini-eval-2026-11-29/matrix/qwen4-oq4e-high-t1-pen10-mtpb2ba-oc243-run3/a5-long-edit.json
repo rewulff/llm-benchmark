@@ -1,0 +1,33 @@
+{
+  "model": "omlx/Qwen4-35B-A3B-oQ4e-mtp",
+  "fixture": "a5-long-edit",
+  "job_slug": "king-qwen4-oq4e-high-t1-pen10-mtpb2ba-oc243-run3-a5-long-edit-1796907347",
+  "timestamp": "2026-12-10T12:58:27.391239+00:00",
+  "status": "PASS",
+  "parser_output": {
+    "duration_s": 154.93,
+    "steps": 7,
+    "tool_calls": 13,
+    "tools_breakdown": {
+      "read": 1,
+      "edit": 8,
+      "shell": 4
+    },
+    "final_text": "All 8 bugs are fixed and verified in `large_module.py`:\n\n| # | Function | Fix |\n|---|----------|-----|\n| 1 | `calculate_discount` | `price + percentage` → `price - price * percentage / 100.0` |\n| 2 | ",
+    "stop_reason": "stop",
+    "tokens": {
+      "total_final_step": 23179,
+      "cache_read_sum": 119720,
+      "reasoning_sum": 2850
+    },
+    "session_id": "ses_d9ff9d11affeLOLzVygVX16KM4"
+  },
+  "python_lint": {
+    "checked": 1,
+    "violations": [],
+    "passed": true,
+    "ruff_exit": 0
+  },
+  "oracle_exit": 0,
+  "scratch_path": "/Users/rwu/opencode-jobs/king-qwen4-oq4e-high-t1-pen10-mtpb2ba-oc243-run3-a5-long-edit-1796907347"
+}
