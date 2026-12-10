@@ -1,0 +1,12 @@
+Qwen4 MTP weights swap -- final verification record (2026-12-10 ~03:00)
+=====================================================================
+Shards in model dir re-hashed post-swap: all == new upstream OIDs
+  00003: 0fda9faa...d001  OK
+  00004: 6463c22d...86e2  OK
+  00007: 29afb6d6...112d  OK
+Metadata: all three .metadata on rev b2ba2a33
+Settings: repetition_penalty=1.0, qwen4_ple_ssd_offload=true (mmap pinned)
+Engine: PLE mode mmap, actual 21.23 GB, long-context probe 92,834 tokens -> HTTP 200
+MTP d2 acceptance 68.8% / d3 72.2% (old: 48.3% / 34.0%), tok/cycle 2.01 (old 1.90)
+Report from the swap run itself: /tmp/mtp_swap_report.txt (verdict FAILED-ERROR was a
+smoke-vs-load race, swap itself succeeded; see docs section 10)
