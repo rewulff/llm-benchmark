@@ -1,0 +1,27 @@
+[02:14:11] mtp_weights_swap start (check=False)
+[02:14:11] model state: loaded, 0 active requests
+[02:14:11] model-00003-of-00007.safetensors: staged=5014005763 expected=5014005763 local_old=5014005763
+[02:14:11]   metadata revision: 1818a053e7a7 (OLD)
+[02:14:11] model-00004-of-00007.safetensors: staged=5101663561 expected=5101663561 local_old=5101663561
+[02:14:11]   metadata revision: 1818a053e7a7 (OLD)
+[02:14:11] model-00007-of-00007.safetensors: staged=4831851600 expected=4831851600 local_old=4831851600
+[02:14:11]   metadata revision: 1818a053e7a7 (OLD)
+[02:14:11] admin cookie login: OK
+[02:14:11] waiting for quiet window (90s idle, max 30 min)
+[02:16:02] quiet since 02:16:02, confirming for 90s...
+[02:16:17] quiet window reached, proceeding
+[02:16:17] sha256 model-00003-of-00007.safetensors ...
+[02:16:19]   OK
+[02:16:19] sha256 model-00004-of-00007.safetensors ...
+[02:16:21]   OK
+[02:16:21] sha256 model-00007-of-00007.safetensors ...
+[02:16:24]   OK
+[02:16:24] settings PUT repetition_penalty=1.0: success=True requires_reload=False auto_unloaded=False
+[02:16:24] shards swapped, metadata updated to new revision
+[02:16:24] log_offset marker for MTP parsing
+[02:16:24] unload: unloading Aborting active requests before unloading Qwen4-35B-A3B-oQ4e-mtp
+[02:18:21] engine unloaded after 117.0s
+[02:18:31] load requested: {"status": "ok", "model_id": "Qwen4-35B-A3B-oQ4e-mtp", "message": "Loaded Qwen4-35B-A3B-oQ4e-mtp"}
+[02:18:31] engine loaded again after 0.0s
+[02:18:31] anchor line for parsing: 2026-12-10 02:14:32,350 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - [-] - MTP[15] finish=stop tokens=577 cycles=3
+[02:18:31] UNEXPECTED ERROR: <HTTPError 400: 'Bad Request'>
