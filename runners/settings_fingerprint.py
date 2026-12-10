@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Print a stable identifier for the server-side state of an omlx model.
 
-Usage: settings_fingerprint.py <model-id> [--models-root DIR]
+Usage: settings_fingerprint.py <model-id> [--models-root DIR] [--osa-declaration FILE]
 
 The id covers what a client cannot see in its own request: the model-level settings in
 ~/.omlx/model_settings.json (sampling, forced effort, context, offload, KV quantisation), the
 global sampling fallback in ~/.omlx/settings.json (applies to every field a model leaves unset)
 and the weights revision recorded in the Hugging Face download metadata of each shard.
 Output (JSON): {"model", "fingerprint" (12 hex chars), "weights_revisions", "effective_sampling"}.
-Read-only: reads the files above, changes nothing, needs no server.
+"effective_sampling" is the server-side value used when a request omits the field.
+Read-only by default: reads the files above, changes nothing, needs no server. Only
+--osa-declaration FILE writes (FILE, mode 0600).
 """
 import argparse
+import datetime
 import hashlib
 import json
+import os
 import pathlib
 
 HOME = pathlib.Path.home()
@@ -20,13 +24,49 @@ SAMPLING_KEYS = ("temperature", "top_p", "top_k", "min_p", "repetition_penalty",
                  "presence_penalty", "frequency_penalty")
 
 
+# omlx 0.8.5 server.py (_resolve_sampling_params): temperature, top_p, top_k and repetition_penalty
+# fall back to the global sampling settings; min_p, presence_penalty and frequency_penalty fall back
+# to a fixed 0.0 and never read the global settings. A value in the request wins over all of these
+# unless force_sampling is set.
+GLOBAL_FALLBACK_KEYS = ("temperature", "top_p", "top_k", "repetition_penalty")
+ZERO_DEFAULT_KEYS = ("min_p", "presence_penalty", "frequency_penalty")
+DECLARATION_FORMAT = "osa-server-declaration/1"
+
+
 def effective_sampling(model_settings, global_sampling):
-    """Model value if set, else the global fallback, else None (omlx behaviour)."""
+    """Server-side value when the request omits the field (omlx 0.8.5 resolution order)."""
     out = {}
     for k in SAMPLING_KEYS:
         v = model_settings.get(k)
-        out[k] = v if v is not None else global_sampling.get(k)
+        if v is None:
+            v = global_sampling.get(k) if k in GLOBAL_FALLBACK_KEYS else 0.0
+        out[k] = v
     return out
+
+
+def reasoning_effort(model_settings):
+    """Effort the server sets, e.g. 'high (forced)'; 'not set' when the model has none."""
+    effort = (model_settings.get("chat_template_kwargs") or {}).get("reasoning_effort")
+    if effort is None:
+        return "not set"
+    forced = "reasoning_effort" in (model_settings.get("forced_ct_kwargs") or [])
+    return f"{effort} (forced)" if forced else f"{effort} (default, request may override)"
+
+
+def declaration(model, model_settings, global_sampling, weights_revisions, computed_at):
+    """Document in the OSA format osa-server-declaration/1 (declared, not measured)."""
+    eff = effective_sampling(model_settings, global_sampling)
+    missing = [k for k, v in eff.items() if not isinstance(v, (int, float))]
+    if missing:
+        raise ValueError(f"no numeric value for {missing}")
+    revs = sorted(set(weights_revisions))
+    if not 1 <= len(revs) <= 4:
+        raise ValueError(f"expected 1 to 4 weights revisions, got {len(revs)}")
+    eff["reasoning_effort"] = reasoning_effort(model_settings)
+    return {"format": DECLARATION_FORMAT, "model": model,
+            "settings_fingerprint": fingerprint(model_settings, global_sampling, revs),
+            "computed_at": computed_at, "declared_by": "model-server session",
+            "weights": revs, "effective": eff}
 
 
 def fingerprint(model_settings, global_sampling, weights_revisions):
@@ -51,6 +91,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("model")
     ap.add_argument("--models-root", default=str(HOME / "omlx-test-models"))
+    ap.add_argument("--osa-declaration", metavar="FILE",
+                    help="also write the osa-server-declaration/1 document to FILE "
+                         "(side effect: creates or replaces FILE with mode 0600)")
     args = ap.parse_args(argv)
     ms = json.loads((HOME / ".omlx" / "model_settings.json").read_text())
     ms = ms.get("models", ms)
@@ -58,6 +101,15 @@ def main(argv=None):
     glob = json.loads((HOME / ".omlx" / "settings.json").read_text()).get("sampling", {})
     dirs = [d for d in pathlib.Path(args.models_root).glob(f"*/{args.model.split(':')[0]}")]
     revs = weights_revisions(dirs[0]) if dirs else []
+    if args.osa_declaration:
+        now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        doc = declaration(args.model, model, glob, revs, now)
+        out = pathlib.Path(args.osa_declaration)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as f:
+            json.dump(doc, f, indent=1)
+        os.chmod(out, 0o600)
     print(json.dumps({"model": args.model, "fingerprint": fingerprint(model, glob, revs),
                       "weights_revisions": sorted(set(revs)),
                       "effective_sampling": effective_sampling(model, glob)}, indent=1))

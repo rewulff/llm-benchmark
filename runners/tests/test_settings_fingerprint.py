@@ -2,12 +2,21 @@
 
 - The same server state gives the same id, whatever the key order.
 - Any change a client cannot see (a sampling value, the global fallback, the weights) gives a new id.
-- A field the model leaves unset takes the global fallback value.
+- A field the model leaves unset takes the global fallback value (temperature, top_p, top_k,
+  repetition_penalty) or 0.0 (min_p, presence and frequency penalty), as omlx 0.8.5 does.
+- --osa-declaration writes a private file in the documented OSA format.
 """
+import json
+import os
 import pathlib
+import re
+import stat
+import subprocess
 import sys
+import tempfile
 import unittest
 
+SCRIPT = pathlib.Path(__file__).resolve().parent.parent / "settings_fingerprint.py"
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from settings_fingerprint import effective_sampling, fingerprint  # noqa: E402
 
@@ -34,7 +43,57 @@ class Fingerprint(unittest.TestCase):
         self.assertEqual(eff["temperature"], 1.0)
         self.assertEqual(eff["repetition_penalty"], 1.15)
         self.assertEqual(eff["top_k"], 40)
-        self.assertIsNone(eff["min_p"])
+
+    def test_min_p_and_penalties_default_to_zero_not_to_the_global_value(self):
+        eff = effective_sampling({}, dict(GLOBAL, min_p=0.1, presence_penalty=1.5))
+        self.assertEqual((eff["min_p"], eff["presence_penalty"], eff["frequency_penalty"]),
+                         (0.0, 0.0, 0.0))
+
+
+class OsaDeclaration(unittest.TestCase):
+    """Format osa-server-declaration/1 as documented in the OSA production README."""
+    KEYS = {"format", "model", "settings_fingerprint", "computed_at", "declared_by", "weights", "effective"}
+    EFFECTIVE = {"temperature", "top_p", "top_k", "min_p", "repetition_penalty", "presence_penalty",
+                 "frequency_penalty", "reasoning_effort"}
+
+    def run_cli(self, tmp):
+        home = pathlib.Path(tmp)
+        (home / ".omlx").mkdir()
+        (home / ".omlx" / "model_settings.json").write_text(json.dumps(
+            {"models": {"M": dict(MODEL, forced_ct_kwargs=["reasoning_effort"])}}))
+        (home / ".omlx" / "settings.json").write_text(json.dumps({"sampling": GLOBAL}))
+        meta = home / "models" / "org" / "M" / ".cache" / "huggingface" / "download"
+        meta.mkdir(parents=True)
+        for i, r in enumerate(REVS):
+            (meta / f"s{i}.safetensors.metadata").write_text(r + "\nx\n")
+        out = home / "decl" / "m.json"
+        env = dict(os.environ, HOME=str(home))
+        r = subprocess.run([sys.executable, "-I", str(SCRIPT), "M", "--models-root", str(home / "models"),
+                            "--osa-declaration", str(out)], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return out, json.loads(r.stdout)
+
+    def test_file_has_exactly_the_documented_keys_and_types(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out, printed = self.run_cli(tmp)
+            doc = json.loads(out.read_text())
+            self.assertEqual(set(doc), self.KEYS)
+            self.assertEqual(doc["format"], "osa-server-declaration/1")
+            self.assertEqual(doc["model"], "M")
+            self.assertEqual(doc["settings_fingerprint"], printed["fingerprint"])
+            self.assertRegex(doc["settings_fingerprint"], r"^[0-9a-f]{12}$")
+            self.assertRegex(doc["computed_at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z$")
+            self.assertTrue(1 <= len(doc["weights"]) <= 4)
+            self.assertTrue(all(re.fullmatch(r"[0-9a-f]+", w) for w in doc["weights"]))
+            self.assertEqual(set(doc["effective"]), self.EFFECTIVE)
+            for k in self.EFFECTIVE - {"reasoning_effort"}:
+                self.assertIsInstance(doc["effective"][k], (int, float), k)
+            self.assertEqual(doc["effective"]["reasoning_effort"], "high (forced)")
+
+    def test_file_is_private(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _ = self.run_cli(tmp)
+            self.assertEqual(stat.S_IMODE(out.stat().st_mode), 0o600)
 
 
 if __name__ == "__main__":
