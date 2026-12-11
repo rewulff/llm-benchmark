@@ -9,9 +9,13 @@ Usage:
   settings_probe.py --model Inkling-2-Mini-oQ4e-mtp --efforts low,medium,high --temps 1.0 \
       --reps 3 --out results/inkling2-mini-eval-2026-11-29/settings/effort-dial
 
+  settings_probe.py --engine splash --model mlx-community/Qwen4-35B-A3B-4bit ...
+
 Side effects:
-  - Sends chat completions to omlx on 127.0.0.1:1235. The first request LOADS the model if it
-    is not loaded; in the shared pool that can evict another model or be rejected with 507.
+  - Sends chat completions to the chosen engine (--engine, default omlx on 127.0.0.1:1235;
+    splash on 127.0.0.1:8010; --base-url overrides). On omlx the first request LOADS the model
+    if it is not loaded; in the shared pool that can evict another model or be rejected with 507.
+    The API key goes only into the Authorization header, never into calls.jsonl or summary.json.
   - Runs model-written Python from the code probes in a throwaway temp directory
     (python -I, 10 s timeout). The code is not sandboxed beyond that.
   - Writes <out>/calls.jsonl (one line per request, appended) and <out>/summary.json.
@@ -30,14 +34,14 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-BASE = "http://127.0.0.1:1235"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import engines  # noqa: E402
+
+BASE = engines.ENGINES["omlx"]["base_url"]
 
 
-def api_key():
-    key = os.environ.get("OMLX_API_KEY")
-    if key:
-        return key
-    return (Path.home() / ".config/omlx/api-key").read_text().strip()
+def api_key(engine="omlx"):
+    return engines.api_key(engine)
 
 
 # --------------------------------------------------------------------------------------------
@@ -221,8 +225,12 @@ def select_probes(spec):
 # One streamed request
 # --------------------------------------------------------------------------------------------
 
-def request(model, probe, effort, temperature, effort_via="ctk", extra_body=None, timeout=1800):
-    """Streams one chat completion. Returns a dict with content, reasoning, tool calls, timings."""
+def request(model, probe, effort, temperature, effort_via="ctk", extra_body=None, timeout=1800,
+            endpoint=None):
+    """Streams one chat completion. Returns a dict with content, reasoning, tool calls, timings.
+
+    endpoint: engines.endpoint(...) dict; None means omlx on its default address."""
+    endpoint = endpoint or engines.endpoint("omlx")
     body = {"model": model, "messages": probe["messages"], "max_tokens": probe["max_tokens"],
             "stream": True, "stream_options": {"include_usage": True}}
     if temperature is not None:
@@ -236,8 +244,9 @@ def request(model, probe, effort, temperature, effort_via="ctk", extra_body=None
             body["reasoning_effort"] = effort
     body.update(extra_body or {})
     req = urllib.request.Request(
-        BASE + "/v1/chat/completions", data=json.dumps(body).encode(), method="POST",
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key()}"})
+        endpoint["base_url"] + "/v1/chat/completions", data=json.dumps(body).encode(), method="POST",
+        headers={"Content-Type": "application/json",
+                 "Authorization": f"Bearer {engines.api_key(endpoint['engine'])}"})
     res = {"content": "", "reasoning": "", "tool_calls": [], "finish_reason": None, "usage": {},
            "t_first_reasoning": None, "t_first_content": None, "error": None}
     calls = {}
@@ -329,12 +338,16 @@ def print_table(cells, probe_ids):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Probe one omlx model across reasoning effort and temperature with "
-                    "mechanically checked tasks.",
-        epilog="Side effects: loads the model on first request (shared pool: may evict or get "
-               "507), runs model-written Python in a temp dir (python -I, 10 s timeout), appends "
-               "to <out>/calls.jsonl and rewrites <out>/summary.json. Changes no server settings.")
-    ap.add_argument("--model", required=True, help="omlx model id")
+        description="Probe one model (omlx or splash) across reasoning effort and temperature "
+                    "with mechanically checked tasks.",
+        epilog="Side effects: sends requests to the chosen engine; on omlx the first request loads "
+               "the model (shared pool: may evict or get 507). Runs model-written Python in a temp "
+               "dir (python -I, 10 s timeout), appends to <out>/calls.jsonl and rewrites "
+               "<out>/summary.json. Changes no server settings. The API key is never written.")
+    ap.add_argument("--model", required=True, help="model id as the engine names it")
+    ap.add_argument("--engine", choices=sorted(engines.ENGINES), default="omlx",
+                    help="omlx (127.0.0.1:1235) or splash (127.0.0.1:8010)")
+    ap.add_argument("--base-url", default=None, help="override the engine's default base URL")
     ap.add_argument("--efforts", default="default",
                     help="Comma list of reasoning_effort values; 'default' sends none. "
                          "Numbers are sent as floats (template accepts 0.0-0.99).")
@@ -370,6 +383,7 @@ def main(argv=None):
     efforts = [parse(e) for e in args.efforts.split(",")]
     temps = [parse(t) for t in args.temps.split(",")]
     extra = json.loads(args.extra_body) if args.extra_body else {}
+    ep = engines.endpoint(args.engine, args.base_url)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -378,11 +392,14 @@ def main(argv=None):
             for temp in temps:
                 for rep in range(1, args.reps + 1):
                     for probe in probes:
-                        res = request(args.model, probe, effort, temp, args.effort_via, extra)
+                        res = request(args.model, probe, effort, temp, args.effort_via, extra,
+                                      endpoint=ep)
                         ok, detail = (False, res["error"]) if res["error"] else probe["check"](res)
                         rtok, rsrc = reasoning_tokens(res)
                         row = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                               "model": args.model, "probe": probe["id"], "kind": probe["kind"],
+                               "model": args.model, "engine": ep["engine"],
+                               "base_url": ep["base_url"],
+                               "probe": probe["id"], "kind": probe["kind"],
                                "effort": "default" if effort is None else effort,
                                "temperature": "default" if temp is None else temp, "rep": rep,
                                "ok": ok, "detail": detail, "error": res["error"],
@@ -404,7 +421,8 @@ def main(argv=None):
                               f"| {str(detail)[:90]}", flush=True)
     cells = summarize(rows)
     (out / "summary.json").write_text(json.dumps(
-        {"model": args.model, "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        {"model": args.model, "engine": ep["engine"], "base_url": ep["base_url"],
+         "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
          "effort_via": args.effort_via, "extra_body": extra, "reps": args.reps,
          "cells": [{"effort": k[0], "temperature": k[1], **v} for k, v in cells.items()]}, indent=2))
     print()

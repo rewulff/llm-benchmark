@@ -1,27 +1,44 @@
 #!/usr/bin/env python3
-"""King-Eval-Matrix: fährt alle opencode-Fixtures seriell gegen EIN omlx-Modell.
+"""King-Eval-Matrix: fährt alle opencode-Fixtures seriell gegen EIN Modell auf omlx oder Splash.
 
 Ausgabe: results/king-eval-2026-09-30/<label>/<fixture>.json + matrix.log
 Betriebsregeln (MODELLWAHL.md): Warmup vor Batch, serieller Betrieb, Unload am Ende.
+
+Engines (--engine, see engines.py): omlx (default) uses its admin API for cache reset, settings
+drift check and unload. splash has no admin API: those steps are skipped and logged, so a cold
+start needs Splash started without persistent cache. The opencode provider of the same name must
+list the model in opencode.json next to the runner.
+
+Side effects: sends a warmup request (omlx: loads the model), runs opencode per fixture in
+~/opencode-jobs/<slug>, writes <out-base>/<label>/ (matrix.log, per-fixture JSON, summary.json);
+on omlx clears hot and SSD prefix caches unless --keep-cache, and unloads with --unload-after.
+The API key is passed in headers only and never logged.
+KING_OPENCODE_RUNNER (env) replaces the path of run_opencode_test.py (used by the tests).
 """
 import argparse, json, os, shutil, subprocess, sys, time, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-RUNNER = Path("/Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import engines  # noqa: E402
+
+RUNNER = Path(os.environ.get(
+    "KING_OPENCODE_RUNNER",
+    "/Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/run_opencode_test.py"))
 JOBS_BASE = Path.home() / "opencode-jobs"
-RESULT_SRC = Path("/Users/rwu/Arbeitsverzeichnis/lib/local-llm/benchmark/opencode/models")
+RESULT_SRC = RUNNER.parent / "models"
 # Results belong to the checkout this script runs from: a git worktree must write into itself,
 # not into the main checkout (which sits on another branch). Override with --out-base.
 DEFAULT_OUT_BASE = Path(__file__).resolve().parent.parent / "results" / "king-eval-2026-09-30"
 FIXTURES = ["a2-bugfix", "v6-quick-nqueens", "v6-debug-unmarked", "c1-dependent-pipeline",
             "v6-custom-constraint", "v6-ambiguity-probe", "v6-produktiv-fqdn-bug",
             "r1-offline-research", "v6-architecture-choice", "a5-long-edit"]
-API = "http://127.0.0.1:1235"
+API = engines.ENGINES["omlx"]["base_url"]
+ENGINE = "omlx"  # set from --engine in main()
 
 
 def api_call(path, payload=None, method="GET"):
-    key = os.environ["OMLX_API_KEY"]
+    key = engines.api_key(ENGINE)
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(f"{API}{path}", data=data, method=method,
                                  headers={"Content-Type": "application/json",
@@ -33,7 +50,7 @@ def api_call(path, payload=None, method="GET"):
 def admin_post(path, payload=None):
     """Admin-Endpoint mit Cookie-Login (Bearer reicht dort nicht)."""
     import http.cookiejar
-    key = os.environ["OMLX_API_KEY"]
+    key = engines.api_key(ENGINE)
     cj = http.cookiejar.CookieJar()
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
     op.open(urllib.request.Request(f"{API}/admin/api/login",
@@ -61,8 +78,17 @@ def log(fh, msg):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True, help="omlx-Modell-ID (ohne Provider-Präfix)")
+    global API, ENGINE
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0],
+                                 epilog="Side effects: see the module docstring (warmup loads the "
+                                        "model on omlx; opencode jobs in ~/opencode-jobs; omlx cache "
+                                        "reset unless --keep-cache). The API key is never logged.")
+    ap.add_argument("--model", required=True, help="Modell-ID der Engine (ohne Provider-Präfix)")
+    ap.add_argument("--engine", choices=sorted(engines.ENGINES), default="omlx",
+                    help="omlx (admin API: cache reset, drift check, unload) or splash (none of these)")
+    ap.add_argument("--base-url", default=None, help="override the engine's default base URL")
+    ap.add_argument("--provider", default=None,
+                    help="opencode provider name in opencode.json (default: same as --engine)")
     ap.add_argument("--label", required=True, help="Ordnername, z.B. ornith15-mxfp4-think")
     ap.add_argument("--fixtures", default="all")
     ap.add_argument("--timeout", type=int, default=1800, help="Sekunden pro Fixture")
@@ -95,6 +121,9 @@ def main():
     args = ap.parse_args()
     if args.one_session:
         args.keep_cache = True
+    ep = engines.endpoint(args.engine, args.base_url)
+    API, ENGINE = ep["base_url"], args.engine
+    provider = args.provider or args.engine
 
     fixtures = FIXTURES if args.fixtures == "all" else args.fixtures.split(",")
     prefix_map = {}
@@ -107,8 +136,10 @@ def main():
         """Liest die Modell-Settings per Admin-API und meldet Abweichungen vom Soll."""
         if not expect:
             return []
+        if not ep["admin_api"]:
+            return [f"(Drift-Check uebersprungen: {args.engine} hat keine Admin-API)"]
         try:
-            key = os.environ["OMLX_API_KEY"]
+            key = engines.api_key(ENGINE)
             cj = __import__("http.cookiejar").cookiejar.CookieJar()
             op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
             op.open(urllib.request.Request(f"{API}/admin/api/login",
@@ -127,24 +158,29 @@ def main():
     # Vorab-Gate: opencode bricht bei unbekanntem Modell pro Fixture in ~1s ab
     # ("Model not found") — ohne diesen Check verbrennt ein Tippfehler den ganzen Batch.
     cfg = json.loads((RUNNER.parent / "opencode.json").read_text())
-    known = cfg.get("provider", {}).get("omlx", {}).get("models", {})
+    known = cfg.get("provider", {}).get(provider, {}).get("models", {})
     if args.model not in known:
-        print(f"FEHLER: '{args.model}' steht nicht im omlx-Provider von "
+        print(f"FEHLER: '{args.model}' steht nicht im {provider}-Provider von "
               f"{RUNNER.parent / 'opencode.json'} — Batch nicht gestartet.\n"
               f"Bekannt sind u.a.: {', '.join(list(known)[:5])} …", file=sys.stderr)
         return 1
     out_dir = resolve_out_base(args.out_base) / args.label
     out_dir.mkdir(parents=True, exist_ok=True)
-    short = args.model.split("/")[-1]
+    short = args.model  # same rule as run_opencode_test.model_short("<provider>/<model>")
+    child_env = dict(os.environ, OPENCODE_TEST_HEALTH_URL=ep["base_url"] + "/v1/models")
 
     with open(out_dir / "matrix.log", "a") as fh:
-        log(fh, f"=== START {args.label} | model={args.model} | {len(fixtures)} fixtures ===")
+        log(fh, f"=== START {args.label} | engine={args.engine} ({ep['base_url']}) | "
+                f"model={args.model} | {len(fixtures)} fixtures ===")
 
         # Prefix-Cache leeren: ein zweiter Lauf derselben Fixtures ist sonst bis zu 3x
         # schneller als der erste, allein durch Cache-Treffer (Vorfall 30.09.:
         # v6-debug-unmarked 86s -> 29s bei identischen Settings). Ohne das sind
         # Zeitvergleiche zwischen Laeufen wertlos.
-        if args.keep_cache:
+        if not ep["admin_api"]:
+            log(fh, f"Cache-Reset UEBERSPRUNGEN: {args.engine} hat keine Admin-API — Kaltstart nur, "
+                    "wenn die Engine ohne persistenten Cache frisch gestartet wurde")
+        elif args.keep_cache:
             log(fh, "Cache-Reset UEBERSPRUNGEN (--keep-cache): Zeiten sind Steady-State mit warmem "
                     "Prefix-Cache, nicht mit Kaltstart-Laeufen vergleichbar")
         else:
@@ -191,14 +227,14 @@ def main():
                     pf.write_text(prefix_map[fx] + "\n\n" + orig)
                     extra = ["--prompt-file", str(pf)]
                     log(fh, f"    Prompt-Praefix: {prefix_map[fx]!r}")
-                cmd = [sys.executable, str(RUNNER), "--model", f"omlx/{args.model}",
+                cmd = [sys.executable, str(RUNNER), "--model", f"{provider}/{args.model}",
                        "--fixture", fx, "--job-slug", slug, *extra]
                 log(fh, f"    CMD: {' '.join(cmd)}")
                 try:
                     proc = subprocess.run(
                         cmd, stdin=subprocess.DEVNULL,  # s. run_opencode_test.py: opencode liest offenes stdin
                         cwd=str(RUNNER.parent), capture_output=True, text=True,
-                        timeout=args.timeout)
+                        timeout=args.timeout, env=child_env)
                     tail = (proc.stdout or "")[-600:]
                     rc = proc.returncode
                 except subprocess.TimeoutExpired:
@@ -273,13 +309,16 @@ def main():
                             "reasoning_tokens": rec.get("parser_output", {}).get("tokens", {}).get("reasoning_sum")})
 
         (out_dir / "summary.json").write_text(json.dumps(
-            {"label": args.label, "model": args.model,
+            {"label": args.label, "engine": args.engine, "base_url": ep["base_url"],
+             "provider": provider, "model": args.model,
              "finished_utc": datetime.now(timezone.utc).isoformat(),
              "runs": summary}, indent=2))
         passed = sum(1 for s in summary if s["status"] == "PASS")
         log(fh, f"=== ENDE {args.label}: {passed}/{len(summary)} PASS ===")
 
-        if args.unload_after:
+        if args.unload_after and not ep["admin_api"]:
+            log(fh, f"Unload uebersprungen: {args.engine} hat keinen Unload-Endpunkt")
+        elif args.unload_after:
             try:
                 st, _ = api_call(f"/v1/models/{args.model}/unload", {}, "POST")
                 log(fh, f"Unload: HTTP {st}")

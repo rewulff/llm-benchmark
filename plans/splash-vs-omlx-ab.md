@@ -88,15 +88,22 @@ temperature-0 vs temperature-1 diversity check); if a field is ignored, record i
    length hits. Optional later: one OSA measurement column through Splash, only after rwu and
    the OSA session agree (needs a Bifrost provider; confidential data stays local).
 
-## Runner work needed before the test
+## Runner work (done 2026-12-11, tests against a fake engine)
 
-- `settings_probe.py`, `run_070_throughput.py` / `run_inkling_throughput.py` and
-  `run_king_matrix.py` assume omlx (base URL 127.0.0.1:1235, `/admin/api/*` for settings readback,
-  cache clear, unload). Add `--base-url` and an engine switch; for Splash skip the admin calls
-  and use `POST /v1/memory/release` where a cache clear is needed. opencode harness: a Splash
-  provider entry with the key from the env file.
-- Tests (stdlib unittest, against requirements): `--help` names the side effects per engine;
-  a Splash run never calls `/admin/api/*`; the key never appears in argv or result files.
+- `runners/engines.py`: omlx (127.0.0.1:1235, admin API) and splash (127.0.0.1:8010, none);
+  key from `OMLX_API_KEY` / `SPLASH_API_KEY` or the key file.
+- `settings_probe.py --engine/--base-url`; rows and summary name the engine.
+- `run_engine_ab.py` (new): client-side TTFT, prefill, decode and combined tok/s plus peak
+  footprint, identical for both engines; unique run line per request (cold prefill); vendor
+  sampling sent with every request. Used for the throughput suite instead of the omlx-only
+  `run_070_throughput.py` / `run_inkling_throughput.py`.
+- `run_king_matrix.py --engine/--base-url/--provider`: on splash, cache reset, drift check and
+  unload are skipped and logged. Cold start on Splash = fresh start without persistent cache.
+- Arbeitsverzeichnis `run_opencode_test.py`: health URL from `OPENCODE_TEST_HEALTH_URL`
+  (401 counts as up).
+- Still to do at test time: the Splash model id as Splash reports it (`/v1/models`), then a
+  `splash` provider in the benchmark opencode.json (key via `{env:SPLASH_API_KEY}`); one live
+  smoke of every runner against omlx before E1.
 
 ## Gates and decision
 
