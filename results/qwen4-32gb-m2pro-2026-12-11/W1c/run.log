@@ -1,0 +1,4 @@
+[W1c-tq-off] footprint: idle 0.44 GB -> loaded 23.54 GB
+[W1c-tq-off] ~8000: prompt=11064 prefill=222.93 tok/s ttft=49.63s gen=65.37 tok/s footprint peak=29.6 GB after=24.97 GB 
+[W1c-tq-off] ~32000: prompt=44115 prefill=190.29 tok/s ttft=231.84s gen=46.6 tok/s footprint peak=30.08 GB after=26.97 GB 
+[W1c-tq-off] settings restored: ok

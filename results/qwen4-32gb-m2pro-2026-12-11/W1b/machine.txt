@@ -1,0 +1,7 @@
+Fri Dec 11 15:33:03 CET 2026
+iogpu.wired_limit_mb: 31129
+    "memory_guard_tier": "custom",
+    "memory_guard_custom_ceiling_gb": 29.0,
+    "soft_threshold": 0.85,
+    "hard_threshold": 0.95,
+{"status":"healthy","default_model":"Qwen4-35B-A3B-oQ4e-mtp","engine_pool":{"model_count":1,"loaded_count":0,"final_ceiling":31138512896,"current_model_memory":0},"mcp":null,"pid":13574}

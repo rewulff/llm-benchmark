@@ -1,0 +1,2 @@
+[W1-wired-31129] footprint: idle 0.89 GB -> loaded 23.6 GB
+[W1-wired-31129] ~8000: prompt=None prefill=None tok/s ttft=Nones gen=None tok/s footprint peak=26.68 GB after=27.33 GB stream error: oMLX memory guard aborted this request mid-prefill: Request aborted: process memory limit exceeded (usage 25.7 GB, abort threshold (hard watermark) 25.4 GB, dynamic ceiling 25.9 GB). Close other apps to free RAM (macOS and other apps leave oMLX 25.92 GB of the 30.50 GB static cap, and oMLX itself us

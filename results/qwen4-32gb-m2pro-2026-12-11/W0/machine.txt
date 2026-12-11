@@ -1,0 +1,5 @@
+Fri Dec 11 15:25:06 CET 2026
+iogpu.wired_limit_mb: 0
+System-wide memory free percentage: 94%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+0.8.6rc1

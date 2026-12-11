@@ -1,0 +1,4 @@
+[W1d-dflash] footprint: idle 0.44 GB -> loaded 23.6 GB
+[W1d-dflash] ~8000: prompt=11064 prefill=235.87 tok/s ttft=46.91s gen=60.45 tok/s footprint peak=29.7 GB after=25.06 GB 
+[W1d-dflash] ~32000: prompt=44115 prefill=198.93 tok/s ttft=221.76s gen=46.54 tok/s footprint peak=29.8 GB after=26.4 GB 
+[W1d-dflash] settings restored: ok

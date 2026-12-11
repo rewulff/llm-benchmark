@@ -1,0 +1,18 @@
+16:05:28 Loading · local/qwen4-35b-a3b-splash-4bit
+16:05:33 Table language_model.model.layers.1.ple.ple_embedding.ngram_embedding.shards.0 streams from its file: 10376 MiB stay on the SSD; row cache of 2097152 rows in 190 MiB, the most --ple-memory auto takes: the rows of every id a 128K-token prompt stages; 32 readers.
+16:05:33 Routed experts load with their layers: memory holds their 16321 MiB (--expert-memory auto).
+16:05:33 Long requests keep their KV on the SSD cache: 1048576 tokens of context (bound: model; window 1048576, resident 647153, spilled 1048576, disk 1048576); hot block cache 1462 MiB (floor 487 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+16:05:57 Runtime precision on GPU family 8 with 16 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+16:05:58 Ready · local/qwen4-35b-a3b-splash-4bit · context 1024K · http://0.0.0.0:8010
+16:06:34 Started · request 1 · input 83 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:06:34 TTFT of request 1: 322.033 ms: own prefill 318.5, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 3.53375
+16:06:53 Done · request 1 · input 83 · cached 0 · output 1,024 · TTFT 0.3s · 52.6 tok/s · 2.5 tok/cycle
+16:06:53 Started · request 2 · input 11,109 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:07:16 TTFT of request 2: 22828.6 ms: own prefill 22827, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.5395
+16:07:37 Done · request 2 · input 11,109 · cached 0 · output 1,024 · TTFT 22.8s · 49.9 tok/s · 2.7 tok/cycle
+16:07:37 Started · request 3 · input 44,165 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:09:19 TTFT of request 3: 102580 ms: own prefill 102571, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 8.14596
+16:09:44 Done · request 3 · input 44,165 · cached 0 · output 1,024 · TTFT 102.6s · 42.4 tok/s · 2.3 tok/cycle
+16:09:44 Started · request 4 · input 88,286 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:13:19 TTFT of request 4: 215765 ms: own prefill 215754, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 10.9814
+16:13:49 Done · request 4 · input 88,286 · cached 0 · output 1,024 · TTFT 215.8s · 34.7 tok/s · 2.4 tok/cycle

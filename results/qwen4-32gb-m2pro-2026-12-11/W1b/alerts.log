@@ -1,0 +1,2 @@
+15:33:54 ALERT system free 4% < 10 for 10 s
+15:48:30 ALERT system free 9% < 10 for 10 s

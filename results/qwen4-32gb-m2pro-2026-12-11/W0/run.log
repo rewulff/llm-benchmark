@@ -1,0 +1,4 @@
+[W0-wired-default] footprint: idle 0.46 GB -> loaded 23.54 GB
+[W0-wired-default] ~8000: prompt=None prefill=None tok/s ttft=Nones gen=None tok/s footprint peak=26.61 GB after=27.26 GB 
+[W0-wired-default] ~32000: prompt=None prefill=None tok/s ttft=Nones gen=None tok/s footprint peak=26.88 GB after=25.36 GB 
+[W0-wired-default] ~64000: prompt=None prefill=None tok/s ttft=Nones gen=None tok/s footprint peak=24.43 GB after=23.59 GB HTTP 400: {"error":{"message":"oMLX prefill memory guard rejected this prompt: Prefill would require ~25.16 GB peak (current 21.97 GB + KV+SDPA 3.19 GB) but the prefill limit is 24.95 GB (dynamic ceiling 25.72 GB - safety margin 790.07 MB). Close other apps to free RAM (macOS and other apps leave oMLX 25.72 G
