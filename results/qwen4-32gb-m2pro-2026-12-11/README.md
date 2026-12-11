@@ -20,7 +20,6 @@ Splash cell: Splash M1/M2 backport 1.8.0-m1 (paperniuk/splash, unofficial), weig
 | W1c | as W1b, TurboQuant off | 223 / 65.4, peak 29.6 GB | 190 / 46.6, peak 30.1 GB | not run |
 | W1d | as W1b, DFlash2 (incoai) instead of MTP | 236 / 60.5, peak 29.7 GB | 199 / 46.5, peak 29.8 GB | not run |
 | S1 | Splash backport, MXFP4 | ~487 / 50.0, TTFT 22.8 s, peak 22.7 GB | ~430 / 42.4, TTFT 103 s, peak 23.3 GB | ~409 / 34.7, TTFT 216 s, peak 24.4 GB, min free 23 % |
-
 | S2 | Splash backport, unsloth UD-Q4_K_M @3260a77d (8-bit attention/routers), `--max-memory 26G`, 1 lane, `--strict-thinking`, thinking budget 8192, `--idle-release off`; 90-91 % of experts resident, rest streamed from SSD | ~469 / 45.6, TTFT 23.7 s, peak 24.8 GB | ~370 / 37.3, TTFT 119 s, peak 25.4 GB | ~384 / 35.5, TTFT 230 s, peak 26.3 GB |
 
 S2c (as S2, 3 lanes; combined = all completion tokens / wall time of the batch incl. prefill):
