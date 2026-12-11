@@ -33,9 +33,11 @@ alone: roughly 0.7x the M4 Pro decode - an inference, to be measured.
 ## Rules
 
 - Synthetic prompts only (runner filler and probes). No OSA, JEB or customer data on the machine.
-- Same server state as production: omlx 0.8.5, the Qwen4 entry of `model_settings.json` and the
-  global sampling copied 1:1; `settings_fingerprint.py` on the test Mac must print the production
-  id `8e435824c757` (same weights revisions) before any cell counts.
+- Server: omlx **0.8.6rc1** ("edge", rwu 2026-12-11; production stays 0.8.5). 0.8.6rc1 has
+  Qwen4 fixes relevant here: PLE pread batching and eviction probing via mincore (#6021), host-side
+  PLE row hashing (#6065), reasoning framing in structured output (#5964). omlx#5986 (TurboQuant on
+  QSA) is not in it. Model settings and global sampling copied 1:1 from production, weights at the
+  production revisions (etags verified), so only the server version differs.
 - omlx API key generated with `openssl rand -hex 32` on the test Mac, stored there in
   `~/.config/omlx/api-key` (0600); a copy for the runners on the production Mac in
   `~/.config/llmtest-omlx-api-key` (0600). omlx listens on the LAN only if needed; runners run on
@@ -61,6 +63,22 @@ alone: roughly 0.7x the M4 Pro decode - an inference, to be measured.
    - P1 (optional): W-best with simulated pressure (`memory_pressure -l warn`) to mimic a work Mac.
 5. Results to `results/qwen4-32gb-m2pro-<date>/` (cells, footprint logs, omlx log excerpts,
    machine record). Summary with a clear "measured / inferred" split.
+
+## Phase 2 (rwu, 2026-12-11): second backend behind Bifrost, load balancing
+
+If Qwen4 runs cleanly on the M2 Pro: attach it to Bifrost (CT109) as a second omlx backend and
+test whether Bifrost is usable as a load balancer across the two Macs. To check first, not assume:
+- Reachability CT109 -> test Mac (LAN 10.0.67.126 is RFC1918: route from lab02 or NetBird on the
+  test Mac; `allow_private_network` per backend, bifrost-gateway skill workflow 1).
+- omlx on the test Mac must listen beyond 127.0.0.1 with its own API key (env var in bifrost.env).
+- How Bifrost v2.6 balances: base_url is per provider, so two backends = two providers with VK
+  weights (weighted random) plus fallbacks - verify whether a bare model name is routed across
+  both, and whether any load-aware mode exists. Weighted random does not respect "one in flight
+  per machine".
+- Both backends must serve the same model id; server versions differ (production 0.8.5, test
+  0.8.6rc1), so measurement columns that need one declared server state must not use the pool.
+- Gate tests after every change (T0 401, provider_blocked, positive control); VK assignment is
+  rwu's decision.
 
 ## Cleanup
 
