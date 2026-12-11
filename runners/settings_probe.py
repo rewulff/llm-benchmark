@@ -261,6 +261,10 @@ def request(model, probe, effort, temperature, effort_via="ctk", extra_body=None
                 if data == "[DONE]":
                     break
                 ev = json.loads(data)
+                if ev.get("error"):  # in-stream error (e.g. omlx Metal OOM mid-prefill)
+                    err = ev["error"]
+                    res["error"] = "stream error: " + str(err.get("message") if isinstance(err, dict) else err)[:300]
+                    break
                 if ev.get("usage"):
                     res["usage"] = ev["usage"]
                 for ch in ev.get("choices") or []:
@@ -285,6 +289,8 @@ def request(model, probe, effort, temperature, effort_via="ctk", extra_body=None
         res["error"] = f"HTTP {exc.code}: {exc.read()[:300].decode('utf-8', 'replace')}"
     except Exception as exc:  # a broken stream is a result, not a crash of the whole matrix
         res["error"] = f"{type(exc).__name__}: {exc}"
+    if res["error"] is None and res["finish_reason"] is None:
+        res["error"] = "stream ended without finish_reason (server aborted the request?)"
     res["wall_s"] = round(time.monotonic() - t0, 2)
     res["tool_calls"] = [calls[i] for i in sorted(calls)]
     return res

@@ -122,3 +122,45 @@ class Endpoints(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StreamErrors(unittest.TestCase):
+    """Requirement: a request that fails inside the stream is reported as an error, never as a
+    silent success (2026-12-11: two Metal OOM aborts were recorded with error=None)."""
+
+    def serve(self, events):
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                for ev in events:
+                    self.wfile.write(f"data: {json.dumps(ev)}\n\n".encode())
+
+            def log_message(self, *a):
+                pass
+
+        srv = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.shutdown)
+        return engines.endpoint("splash", f"http://127.0.0.1:{srv.server_port}")
+
+    def call(self, ep):
+        import settings_probe as sp
+        os.environ["SPLASH_API_KEY"] = KEY
+        return sp.request("M", {"messages": [{"role": "user", "content": "x"}], "max_tokens": 5},
+                          None, None, endpoint=ep)
+
+    def test_error_event_in_stream_is_an_error(self):
+        ep = self.serve([{"choices": [{"delta": {"content": "par"}}]},
+                         {"error": {"message": "Insufficient Memory"}}])
+        self.assertIn("Insufficient Memory", self.call(ep)["error"])
+
+    def test_stream_without_finish_reason_is_an_error(self):
+        ep = self.serve([{"choices": [{"delta": {"content": "partial"}}]}])
+        self.assertIn("without finish_reason", self.call(ep)["error"])
+
+    def test_normal_stream_has_no_error(self):
+        ep = self.serve([{"choices": [{"delta": {"content": "ok"}, "finish_reason": "stop"}]}])
+        self.assertIsNone(self.call(ep)["error"])
