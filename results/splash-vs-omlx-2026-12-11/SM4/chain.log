@@ -1,0 +1,7 @@
+21:51:08 download done
+{"status":"ok","model_id":"Qwen4-35B-A3B-oQ4e-mtp"}
+{"error":{"message":"Model not found: Qwen4-35B-A3B-oQ4e-mtp:low","type":"not_found_error","param":null,"code":null}}
+21:53:29 splash ready
+21:57:22 ab rc=0
+/Users/rwu/.cache/omlx-eval-scratch/splash-ab/sm4-chain.sh: line 24: 30606 Terminated: 15          cd $S && GUARD_PROC=splash nohup rt-tools/memguard.sh $R/footprint.log $R/alerts.log > /dev/null 2>&1
+21:57:27 chain done

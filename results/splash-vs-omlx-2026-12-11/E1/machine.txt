@@ -1,0 +1,9 @@
+Fri Dec 11 21:42:02 CET 2026
+Apple M4 Pro
+System-wide memory free percentage: 27%
+vm.swapusage: total = 12288.00M  used = 10916.44M  free = 1371.56M  (encrypted)
+0.8.5
+/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/rwu/.cache/omlx-eval-scratch/runners/settings_fingerprint.py': [Errno 2] No such file or directory
+{
+ "model": "Qwen4-35B-A3B-oQ4e-mtp",
+ "fingerprint": "8e435824c757",

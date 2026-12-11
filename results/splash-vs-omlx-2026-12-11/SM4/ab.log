@@ -1,0 +1,4 @@
+[21:53:41] SM4 prose ctx=     0 conc=1 rep=1 decode=[88.5] combined=87.1 ttft=[0.18] peak=25.72 GB err=[]
+[21:54:06] SM4 prose ctx=  8000 conc=1 rep=1 decode=[78.6] combined=40.6 ttft=[12.15] peak=25.88 GB err=[]
+[21:55:13] SM4 prose ctx= 32000 conc=1 rep=1 decode=[78.0] combined=15.5 ttft=[53.12] peak=26.49 GB err=[]
+[21:57:22] SM4 prose ctx= 64000 conc=1 rep=1 decode=[67.9] combined=7.9 ttft=[113.9] peak=27.55 GB err=[]

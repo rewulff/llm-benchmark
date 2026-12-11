@@ -1,0 +1,4 @@
+[21:42:24] E1 prose ctx=     0 conc=1 rep=1 decode=[65.4] combined=62.8 ttft=[0.63] peak=31.06 GB err=[]
+[21:43:11] E1 prose ctx=  8000 conc=1 rep=1 decode=[63.1] combined=22.1 ttft=[30.11] peak=31.97 GB err=[]
+[21:45:34] E1 prose ctx= 32000 conc=1 rep=1 decode=[59.4] combined=7.2 ttft=[125.8] peak=39.94 GB err=[]
+[21:49:29] E1 prose ctx= 64000 conc=1 rep=1 decode=[None] combined=0.0 ttft=[235.11] peak=38.6 GB err=['stream error: oMLX memory guard aborted this request mid-prefill: Request aborted: process memory limit exceeded (usage 34.7 GB, abort threshold (hard watermark) 31.5 GB, dynamic ceiling 32.1 GB). Close other apps to free RAM (macOS and other apps leave oMLX 35.40 GB of the 46.50 GB static cap, and oMLX itself us']
