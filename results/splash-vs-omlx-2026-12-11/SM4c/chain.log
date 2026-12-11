@@ -1,0 +1,5 @@
+22:07:35 download done
+22:08:00 splash ready
+22:17:09 ab rc=0
+/Users/rwu/.cache/omlx-eval-scratch/splash-ab/sm4c-chain.sh: line 22: 42788 Terminated: 15          cd $S && GUARD_PROC=splash nohup rt-tools/memguard.sh $R/footprint.log $R/alerts.log > /dev/null 2>&1
+22:17:10 chain done

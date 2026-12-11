@@ -1,0 +1,72 @@
+Splash model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M is already installed in /Users/rwu/Library/Application Support/Splash/models/.selections/3af45fb49415307a79a513a519df8bcc7ce14a28bd2a3807e61ea7b607c46eff
+22:07:46 Loading · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+22:07:48 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 4-5 tokens
+22:07:51 Weights loaded in 4.62 s.
+22:07:51 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+22:07:51 SSD cache: up to 32.0 GiB of temporary files in /var/folders/_c/56bfskds3gs7j842426rxff00000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 352 KiB and states of 19 MiB, a state's write staging through 19 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+22:07:51 Table per_layer_token_embd.weight streams from its file: 10986 MiB stay on the SSD; row cache of 2097152 rows in 199 MiB, the most --ple-memory auto takes: the rows of every id a 128K-token prompt stages; 32 readers.
+22:07:51 Routed experts load with their layers: memory holds their 19233 MiB (--expert-memory auto).
+22:07:51 Long requests keep their KV on the SSD cache: 1048576 tokens of context (bound: model; window 1048576, resident 917489, spilled 1048576, disk 1048576); hot block cache 1137 MiB (floor 487 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+22:07:51 Decode step costs of 1 lane as an earlier start measured them: 1:8:20.084417 2:8:21.945459 3:8:24.996708 8:8:29.20475 9:16:32.750166 16:16:36.87075
+22:07:51 Warming up · 0 of 15 steps
+22:07:53 Warming up · 1 of 15 steps
+22:07:53 Warming up · 2 of 15 steps
+22:07:53 Warming up · 3 of 15 steps
+22:07:53 Warming up · 4 of 15 steps
+22:07:53 Warming up · 5 of 15 steps
+22:07:53 Warming up · 6 of 15 steps
+22:07:53 Warming up · 7 of 15 steps
+22:07:53 Warming up · 8 of 15 steps
+22:07:53 Warming up · 9 of 15 steps
+22:07:53 Warming up · 10 of 15 steps
+22:07:54 Warming up · 11 of 15 steps
+22:07:54 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 42.02 39.27 37.85 ms, the table's 36.87 ms
+22:07:54 Warming up · 12 of 15 steps
+22:07:55 Decode step costs of 1 lane measured: 1:8:20.072417 2:8:23.854458 3:8:25.567916 8:8:28.7715 9:16:33.59725 16:16:38.209959
+22:07:56 Decode step costs of 2 lanes measured: 3:8:27.544334 8:8:31.378917 9:8:35.71675 16:8:42.455917 16:16:39.824209 17:16:48.537958 24:16:51.723375 25:16:60.52925 32:16:63.048458
+22:07:56 Warming up · 13 of 15 steps
+22:07:59 Decode step costs of 3 lanes measured: 3:8:31.133084 8:8:34.120208 9:8:39.822666 16:8:45.630041 17:8:51.245791 24:8:56.008208 24:16:54.067333 25:16:65.170625 32:16:67.917625 33:16:87.039292 48:16:95.79
+22:07:59 Warming up · 14 of 15 steps
+22:07:59 Warming up · 15 of 15 steps
+22:07:59 Runtime precision on GPU family 9 with 20 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+22:07:59 Ready · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M · context 1024K · text only · http://127.0.0.1:8010
+22:08:00 Started · request 1 · input 11,110 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:08:12 TTFT of request 1: 12199.1 ms: own prefill 12197.5, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.57346
+22:08:25 Done · request 1 · input 11,110 · cached 0 · output 1,024 · TTFT 12.2s · 79.7 tok/s · 2.5 tok/cycle
+22:08:25 Started · request 2 · input 11,103 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:08:36 Started · request 3 · input 11,104 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:08:38 TTFT of request 2: 12979.5 ms: own prefill 12978.3, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.19121
+22:08:58 TTFT of request 3: 33666.9 ms: own prefill 15099.5, claim wait 0, decode 7524.75, other prefill 11025.7, unit wait 0, rest 16.9895
+22:09:06 Done · request 2 · input 11,103 · cached 0 · output 1,024 · TTFT 13.0s · 36.9 tok/s · 2.4 tok/cycle
+22:09:13 Done · request 3 · input 11,104 · cached 0 · output 1,024 · TTFT 33.7s · 68.1 tok/s · 2.4 tok/cycle
+22:09:14 Started · request 4 · input 11,108 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:09:25 Started · request 6 · input 11,107 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:09:27 TTFT of request 4: 13789.7 ms: own prefill 13787.8, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.88571
+22:09:29 Started · request 5 · input 11,112 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:09:57 TTFT of request 6: 43449 ms: own prefill 14937.8, claim wait 0, decode 10638.4, other prefill 17812.2, unit wait 0, rest 60.6238
+22:10:09 TTFT of request 5: 55233.5 ms: own prefill 13951.9, claim wait 0, decode 14543.8, other prefill 26654.6, unit wait 0, rest 83.2395
+22:10:09 Done · request 4 · input 11,108 · cached 0 · output 1,024 · TTFT 13.8s · 24.6 tok/s · 2.4 tok/cycle
+22:10:23 Done · request 6 · input 11,107 · cached 0 · output 1,024 · TTFT 43.4s · 39.3 tok/s · 2.2 tok/cycle
+22:10:26 Done · request 5 · input 11,112 · cached 0 · output 1,024 · TTFT 55.2s · 60.1 tok/s · 2.3 tok/cycle
+22:10:26 Started · request 7 · input 44,173 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:10:52 Thermal state: nominal → fair
+22:11:20 TTFT of request 7: 54562.9 ms: own prefill 54557.2, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 5.72291
+22:11:34 Done · request 7 · input 44,173 · cached 0 · output 1,024 · TTFT 54.6s · 72.8 tok/s · 2.4 tok/cycle
+22:11:34 Started · request 8 · input 44,146 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:12:28 TTFT of request 8: 53827.8 ms: own prefill 53822.4, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 5.41296
+22:12:28 Started · request 9 · input 44,166 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:13:09 Done · request 8 · input 44,146 · cached 0 · output 1,024 · TTFT 53.8s · 25.2 tok/s · 2.4 tok/cycle
+22:13:38 TTFT of request 9: 123415 ms: own prefill 55230.8, claim wait 0, decode 14324.4, other prefill 53815.3, unit wait 0, rest 44.4443
+22:13:51 Done · request 9 · input 44,166 · cached 0 · output 1,024 · TTFT 123.4s · 78.3 tok/s · 2.5 tok/cycle
+22:13:51 Started · request 10 · input 44,171 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:14:42 TTFT of request 10: 51024.7 ms: own prefill 51019.3, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 5.46983
+22:14:42 Started · request 11 · input 44,169 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:15:19 Done · request 10 · input 44,171 · cached 0 · output 1,024 · TTFT 51.0s · 27.7 tok/s · 2.5 tok/cycle
+22:15:21 Thermal state: fair → nominal
+22:15:48 Started · request 12 · input 44,186 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+22:15:50 TTFT of request 11: 119224 ms: own prefill 55156.1, claim wait 0, decode 13013.1, other prefill 51013, unit wait 0, rest 41.8072
+22:16:26 Done · request 11 · input 44,169 · cached 0 · output 1,024 · TTFT 119.2s · 28.5 tok/s · 2.5 tok/cycle
+22:16:56 TTFT of request 12: 185033 ms: own prefill 54783.7, claim wait 0, decode 26007.8, other prefill 104164, unit wait 0, rest 78.2425
+22:17:09 Done · request 12 · input 44,186 · cached 0 · output 1,024 · TTFT 185.0s · 79.4 tok/s · 2.5 tok/cycle
+22:17:09 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+22:17:09 Stopping · releasing engine resources

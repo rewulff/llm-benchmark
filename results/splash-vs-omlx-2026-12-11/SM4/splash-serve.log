@@ -50,3 +50,6 @@ Installing unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M as Qwen4-35B-A3B (gguf); draft i
 21:55:17 Thermal state: nominal → fair
 21:57:07 TTFT of request 4: 113827 ms: own prefill 113814, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 12.7788
 21:57:22 Done · request 4 · input 88,297 · cached 0 · output 1,024 · TTFT 113.8s · 67.8 tok/s · 2.1 tok/cycle
+21:58:21 Thermal state: fair → nominal
+22:07:25 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+22:07:25 Stopping · releasing engine resources

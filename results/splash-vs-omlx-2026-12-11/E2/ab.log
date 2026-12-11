@@ -1,0 +1,4 @@
+[22:21:30] E2 prose ctx=     0 conc=1 rep=1 decode=[69.2] combined=49.4 ttft=[5.93] peak=24.68 GB err=[]
+[22:22:09] E2 prose ctx=  8000 conc=1 rep=1 decode=[72.7] combined=26.6 ttft=[24.4] peak=30.28 GB err=[]
+[22:24:15] E2 prose ctx= 32000 conc=1 rep=1 decode=[61.7] combined=8.1 ttft=[110.19] peak=35.28 GB err=[]
+[22:28:28] E2 prose ctx= 64000 conc=1 rep=1 decode=[58.5] combined=4.1 ttft=[234.75] peak=35.54 GB err=[]

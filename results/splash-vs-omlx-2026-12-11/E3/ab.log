@@ -1,0 +1,4 @@
+[22:32:45] E3 prose ctx=     0 conc=1 rep=1 decode=[66.0] combined=47.4 ttft=[6.09] peak=24.46 GB err=[]
+[22:33:24] E3 prose ctx=  8000 conc=1 rep=1 decode=[62.5] combined=26.2 ttft=[22.71] peak=30.32 GB err=[]
+[22:35:27] E3 prose ctx= 32000 conc=1 rep=1 decode=[56.1] combined=7.8 ttft=[105.75] peak=35.15 GB err=[]
+[22:39:32] E3 prose ctx= 64000 conc=1 rep=1 decode=[58.0] combined=4.2 ttft=[227.04] peak=35.75 GB err=[]

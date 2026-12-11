@@ -1,0 +1,6 @@
+[22:08:25] SM4c prose ctx=  8000 conc=1 rep=1 decode=[79.7] combined=40.9 ttft=[12.22] peak=26.01 GB err=[]
+[22:09:14] SM4c prose ctx=  8000 conc=2 rep=1 decode=[36.9, 68.1] combined=42.0 ttft=[13.0, 33.7] peak=26.57 GB err=[]
+[22:10:26] SM4c prose ctx=  8000 conc=3 rep=1 decode=[39.4, 60.1, 24.6] combined=42.5 ttft=[43.48, 55.26, 13.8] peak=27.26 GB err=[]
+[22:11:34] SM4c prose ctx= 32000 conc=1 rep=1 decode=[72.9] combined=14.9 ttft=[54.6] peak=27.85 GB err=[]
+[22:13:51] SM4c prose ctx= 32000 conc=2 rep=1 decode=[25.3, 78.3] combined=15.0 ttft=[53.88, 123.48] peak=28.97 GB err=[]
+[22:17:09] SM4c prose ctx= 32000 conc=3 rep=1 decode=[79.5, 28.5, 27.7] combined=15.5 ttft=[185.11, 119.3, 51.09] peak=30.61 GB err=[]

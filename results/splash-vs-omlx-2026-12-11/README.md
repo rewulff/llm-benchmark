@@ -18,5 +18,21 @@ per cell, cold prefix (unique first line). E1 and SM4 ran back to back (21:42-21
 | 44,166 | 125.8 s / 59.4 / 39.9 GB | 53.1 s / 78.0 / 26.5 GB | prefill 2.4x, decode 1.31x |
 | 88,297 | aborted by the omlx memory guard after 235 s (34.7 GB > hard watermark) | 113.9 s / 67.9 / 27.6 GB | omlx fails |
 
+Later the same evening (omlx upgraded to 0.8.6rc1 by rwu's decision, 22:20-22:40):
+
+| Prompt | E2 omlx rc1 MTP | E3 omlx rc1 DFlash2 (incoai) |
+|---|---|---|
+| ~85 | 5.9 s / 69.2 | 6.1 s / 66.0 |
+| 11k | 24.4 s / 72.7, peak 30.3 GB | 22.7 s / 62.5, peak 30.3 GB |
+| 44k | 110.2 s / 61.7, peak 35.3 GB | 105.8 s / 56.1, peak 35.2 GB |
+| 88k | 234.8 s / 58.5, peak 35.5 GB (no abort) | 227.0 s / 58.0, peak 35.8 GB |
+
+omlx rc1 is 10-20 % faster than 0.8.5 and completes 88k; DFlash2 in omlx gives no gain over MTP
+here (1.7 tokens per cycle on prose). Splash stays ~2.2x faster in prefill and 1.2-1.3x in decode.
+
+SM4c (Splash, 3 lanes): combined tok/s at ~11k 40.9 / 42.0 / 42.5 for 1 / 2 / 3 parallel
+requests, at ~44k 14.9 / 15.0 / 15.5 - prefills run one after another, so extra lanes add waiting,
+not throughput. Peak 30.6 GB with 3 x 44k.
+
 Not measured yet: output quality (different weights: UD-Q4_K_M vs oQ4e), tool calling and JSON
 schema behaviour, long agent sessions (reasoning loop), several reps. Single measurements.
