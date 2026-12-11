@@ -1,0 +1,6 @@
+[16:53:18] S2c prose ctx=  8000 conc=1 rep=1 decode=[45.9] combined=22.2 ttft=[23.8] peak=24.78 GB err=[]
+[16:54:46] S2c prose ctx=  8000 conc=2 rep=1 decode=[19.2, 38.4] combined=23.2 ttft=[23.52, 61.61] peak=25.34 GB err=[]
+[16:56:53] S2c prose ctx=  8000 conc=3 rep=1 decode=[18.5, 13.6, 38.3] combined=24.2 ttft=[61.45, 23.5, 100.2] peak=26.04 GB err=[]
+[16:59:10] S2c prose ctx= 32000 conc=1 rep=1 decode=[35.5] combined=7.5 ttft=[107.79] peak=26.19 GB err=[]
+[17:03:29] S2c prose ctx= 32000 conc=2 rep=1 decode=[44.6, 15.3] combined=7.9 ttft=[236.12, 106.81] peak=26.43 GB err=[]
+[17:10:01] S2c prose ctx= 32000 conc=3 rep=1 decode=[15.3, 43.8, 14.9] combined=7.8 ttft=[245.58, 368.48, 114.17] peak=26.97 GB err=[]

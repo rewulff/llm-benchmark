@@ -21,6 +21,18 @@ Splash cell: Splash M1/M2 backport 1.8.0-m1 (paperniuk/splash, unofficial), weig
 | W1d | as W1b, DFlash2 (incoai) instead of MTP | 236 / 60.5, peak 29.7 GB | 199 / 46.5, peak 29.8 GB | not run |
 | S1 | Splash backport, MXFP4 | ~487 / 50.0, TTFT 22.8 s, peak 22.7 GB | ~430 / 42.4, TTFT 103 s, peak 23.3 GB | ~409 / 34.7, TTFT 216 s, peak 24.4 GB, min free 23 % |
 
+| S2 | Splash backport, unsloth UD-Q4_K_M @3260a77d (8-bit attention/routers), `--max-memory 26G`, 1 lane, `--strict-thinking`, thinking budget 8192, `--idle-release off`; 90-91 % of experts resident, rest streamed from SSD | ~469 / 45.6, TTFT 23.7 s, peak 24.8 GB | ~370 / 37.3, TTFT 119 s, peak 25.4 GB | ~384 / 35.5, TTFT 230 s, peak 26.3 GB |
+
+S2c (as S2, 3 lanes; combined = all completion tokens / wall time of the batch incl. prefill):
+
+| Prompt | 1 request | 2 parallel | 3 parallel |
+|---|---|---|---|
+| ~11k | 22.2 tok/s combined | 23.2 (TTFT 24 / 62 s) | 24.2 (TTFT 24 / 61 / 100 s) |
+| ~44k | 7.5 | 7.9 (TTFT 107 / 236 s) | 7.8 (TTFT 114 / 246 / 368 s) |
+
+Parallel requests add almost nothing on this machine: prefills run one after another (TTFTs
+stack up) and decode per request drops to 14-19 tok/s while others decode. Peak 27.0 GB, min free 14 %.
+
 Columns: prefill tok/s / decode tok/s. Splash prefill = prompt tokens / TTFT (client side).
 
 Findings (measured unless marked):
@@ -33,5 +45,7 @@ Findings (measured unless marked):
   is the same as with the built-in MTP head on this machine.
 - Splash backport: 2x faster prefill, ~6 GB less memory, 88k without pressure (KV and PLE table
   streamed from SSD); decode 10-20 % slower than omlx (2.3-2.7 tokens per cycle).
+- Splash with UD-Q4_K_M (recommended against the reasoning loop) is 10-13 % slower in decode than
+  MXFP4 at a 26 GB cap; 9-10 % of the experts stream from SSD.
 - Not compared yet: output quality (different weights: MXFP4 vs oQ4e) - needs the DS suite and
   king-eval on both.

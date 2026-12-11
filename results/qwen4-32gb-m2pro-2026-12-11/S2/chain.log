@@ -1,0 +1,10 @@
+16:38:07 waiting for download
+16:43:07 download done; stopping omlx
+Stopping `omlx`... (might take a while)
+==> Successfully stopped `omlx` (label: sh.brew.omlx)
+16:43:45 splash ready
+16:51:40 ab finished rc=0
+{"object":"list","data":[{"id":"unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M","object":"model","created":0,"owned_by":"splash","max_model_len":1048576,"context_length":1048576,"vision":false,"input_modalities":["text"],"limits":{"request_bytes":134217728,"images":64,"image_bytes":33554432,"image_aspect":200
+/Users/llm-test/llmtest/s2-chain.sh: line 19: 34370 Terminated: 15          GUARD_PROC=splash nohup ./memguard.sh $HOME/llmtest/$R/footprint.log $HOME/llmtest/$R/alerts.log > /dev/null 2>&1
+==> Successfully started `omlx` (label: sh.brew.omlx)
+16:51:51 chain done

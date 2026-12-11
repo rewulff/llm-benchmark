@@ -1,0 +1,89 @@
+Selected 2 split files UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf ... from unsloth/Qwen4-35B-A3B-GGUF.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 1 file(s), 0.79 GB, from incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa; cached files are reused.
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.00 of 0.79 GB (0%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.09 of 0.79 GB (10%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.17 of 0.79 GB (20%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.25 of 0.79 GB (31%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.32 of 0.79 GB (40%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.42 of 0.79 GB (52%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.48 of 0.79 GB (61%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.56 of 0.79 GB (70%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.64 of 0.79 GB (81%)
+Downloading incoai/Qwen4-35B-A3B-DFlash2: 0.79 of 0.79 GB (100%)
+Installing unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M as Qwen4-35B-A3B (gguf); draft incoai/Qwen4-35B-A3B-DFlash2; vision disabled.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1124.93it/s]
+16:43:29 Loading · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+16:43:30 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 4-5 tokens
+16:43:31 Weights loaded in 1.32 s.
+16:43:31 Warming up · 0 of 9 steps
+16:43:31 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+16:43:31 SSD cache: up to 32.0 GiB of temporary files in /var/folders/fz/5ly9kzf114v41jx_czsv6hkc0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 352 KiB and states of 19 MiB, a state's write staging through 19 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+16:43:31 Table per_layer_token_embd.weight streams from its file: 10986 MiB stay on the SSD; row cache of 2097152 rows in 199 MiB, the most --ple-memory auto takes: the rows of every id a 128K-token prompt stages; 32 readers.
+16:43:31 Routed experts stream from their files: 9395 slots for 10240 experts (91%) in 17644 MiB, a store of 18221 MiB in 19 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it gives none back, its floor, 18221 MiB, 100% of its slots, being all of it.
+16:43:31 Long requests keep their KV on the SSD cache: 1048576 tokens of context (bound: model; window 1048576, resident 253937, spilled 1048576, disk 1048576); hot block cache 487 MiB (floor 487 MiB); history staging in 1 buffers; SSD room for active KV 32.0 GiB.
+16:43:36 Warming up · 1 of 9 steps
+16:43:37 Warming up · 2 of 9 steps
+16:43:37 Warming up · 3 of 9 steps
+16:43:37 Warming up · 4 of 9 steps
+16:43:37 Warming up · 5 of 9 steps
+16:43:37 Warming up · 6 of 9 steps
+16:43:37 Warming up · 7 of 9 steps
+16:43:38 Warming up · 8 of 9 steps
+16:43:38 Warming up · 9 of 9 steps
+16:43:38 Runtime precision on GPU family 8 with 16 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+16:43:38 Ready · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M · context 1024K · text only · http://0.0.0.0:8010
+16:43:45 Started · request 1 · input 87 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:43:46 TTFT of request 1: 1280.69 ms: own prefill 1279.1, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.59271
+16:44:09 Done · request 1 · input 87 · cached 0 · output 1,024 · TTFT 1.3s · 45.6 tok/s · 2.3 tok/cycle
+16:44:09 Started · request 2 · input 11,103 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:44:32 TTFT of request 2: 23653.8 ms: own prefill 23648.5, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 5.28021
+16:44:55 Done · request 2 · input 11,103 · cached 0 · output 1,024 · TTFT 23.7s · 45.6 tok/s · 2.4 tok/cycle
+16:44:55 Started · request 3 · input 44,166 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:46:30 Memory: growth paused; waiting=0; suspended=0
+16:46:34 Memory: growth available; resource wait cleared
+16:46:49 Memory: growth paused; waiting=0; suspended=0
+16:46:51 Memory: growth available; resource wait cleared
+16:46:54 TTFT of request 3: 119278 ms: own prefill 119255, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 23.4888
+16:46:54 Memory: growth paused; waiting=0; suspended=0
+16:46:58 Memory: growth available; resource wait cleared
+16:47:22 Done · request 3 · input 44,166 · cached 0 · output 1,024 · TTFT 119.3s · 37.3 tok/s · 2.4 tok/cycle
+16:47:22 Started · request 4 · input 88,287 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:49:44 Memory: growth paused; waiting=0; suspended=0
+16:49:48 Memory: growth available; resource wait cleared
+16:50:31 Memory: host claim needs 27.3 MiB: met, took cache 0.0 (39.5 MiB now, 0.0 later)
+16:50:31 Memory: growth paused; waiting=0; suspended=0
+16:50:32 Memory: host claim needs 20.5 MiB: met, took cache 0.0 cache 0.0 (39.5 MiB now, 0.0 later)
+16:50:35 Memory: growth available; resource wait cleared
+16:50:36 Memory: host claim needs 8.1 MiB: met, took cache 0.0 (19.8 MiB now, 0.0 later)
+16:50:36 Memory: growth paused; waiting=0; suspended=0
+16:50:37 Memory: growth available; resource wait cleared
+16:50:38 Memory: host claim needs 6.5 MiB: met, took cache 0.0 (19.8 MiB now, 0.0 later)
+16:50:38 Memory: growth paused; waiting=0; suspended=0
+16:50:39 Memory: growth available; resource wait cleared
+16:51:11 TTFT of request 4: 229669 ms: own prefill 229512, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 157.332
+16:51:17 Memory: host claim needs 73.7 MiB: pending, took cache 0.0 cache 0.0 (39.5 MiB now, 0.0 later)
+16:51:17 Memory: growth paused; waiting=0; suspended=0
+16:51:17 Memory: optional claim of request 4 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+16:51:18 Memory: optional claim of request 4: granted
+16:51:20 Memory: host claim needs 26.0 MiB: pending, took cache 0.0 (19.8 MiB now, 0.0 later)
+16:51:20 Memory: optional claim of request 4 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+16:51:21 Memory: host claim needs 57.6 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+16:51:22 Memory: host claim needs 31.8 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+16:51:24 Memory: host claim needs 105.2 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:25 Memory: host claim needs 92.8 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:26 Memory: host claim needs 65.4 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:28 Memory: host claim needs 70.7 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:29 Memory: host claim needs 44.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:30 Memory: host claim needs 50.8 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:31 Memory: host claim needs 1.1 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:33 Memory: host claim needs 60.3 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:34 Memory: host claim needs 22.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:35 Memory: host claim needs 22.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:36 Memory: host claim needs 54.7 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:37 Memory: host claim needs 54.7 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:39 Memory: host claim needs 20.2 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:40 Memory: host claim needs 19.9 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+16:51:40 Done · request 4 · input 88,287 · cached 0 · output 1,024 · TTFT 229.7s · 35.5 tok/s · 2.4 tok/cycle
+16:51:40 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+16:51:40 Stopping · releasing engine resources

@@ -1,0 +1,143 @@
+Splash model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M is already installed in /Users/llm-test/Library/Application Support/Splash/models/.selections/3af45fb49415307a79a513a519df8bcc7ce14a28bd2a3807e61ea7b607c46eff
+16:52:17 Loading · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+16:52:19 Warming up · 0 of 11 steps
+16:52:19 Weights loaded in 1.43 s.
+16:52:19 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+16:52:19 SSD cache: up to 32.0 GiB of temporary files in /var/folders/fz/5ly9kzf114v41jx_czsv6hkc0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 352 KiB and states of 19 MiB, a state's write staging through 19 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+16:52:19 Table per_layer_token_embd.weight streams from its file: 10986 MiB stay on the SSD; row cache of 2097152 rows in 199 MiB, the most --ple-memory auto takes: the rows of every id a 128K-token prompt stages; 32 readers.
+16:52:19 Routed experts stream from their files: 9292 slots for 10240 experts (90%) in 17451 MiB, a store of 18027 MiB in 19 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it gives none back, its floor, 18027 MiB, 100% of its slots, being all of it.
+16:52:19 Long requests keep their KV on the SSD cache: 1048576 tokens of context (bound: model; window 1048576, resident 253937, spilled 1048576, disk 1048576); hot block cache 1056 MiB (floor 487 MiB); history staging in 1 buffers; SSD room for active KV 32.0 GiB.
+16:52:19 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 4-5 tokens
+16:52:23 Warming up · 1 of 11 steps
+16:52:23 Warming up · 2 of 11 steps
+16:52:23 Warming up · 3 of 11 steps
+16:52:23 Warming up · 4 of 11 steps
+16:52:23 Warming up · 5 of 11 steps
+16:52:23 Warming up · 6 of 11 steps
+16:52:23 Warming up · 7 of 11 steps
+16:52:24 Warming up · 8 of 11 steps
+16:52:24 Warming up · 9 of 11 steps
+16:52:24 Warming up · 10 of 11 steps
+16:52:25 Warming up · 11 of 11 steps
+16:52:25 Runtime precision on GPU family 8 with 16 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+16:52:25 Ready · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M · context 1024K · text only · http://0.0.0.0:8010
+16:52:32 Started · request 1 · input 11,099 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:52:56 TTFT of request 1: 23785.2 ms: own prefill 23779.6, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 5.53342
+16:53:18 Done · request 1 · input 11,099 · cached 0 · output 1,024 · TTFT 23.8s · 45.9 tok/s · 2.4 tok/cycle
+16:53:18 Started · request 2 · input 11,101 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:53:30 Started · request 3 · input 11,103 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:53:42 TTFT of request 2: 23508.2 ms: own prefill 23502.3, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 5.89021
+16:54:20 TTFT of request 3: 61532.6 ms: own prefill 23902.9, claim wait 0, decode 14153.8, other prefill 23442.2, unit wait 0, rest 33.7657
+16:54:35 Done · request 2 · input 11,101 · cached 0 · output 1,024 · TTFT 23.5s · 19.2 tok/s · 2.1 tok/cycle
+16:54:46 Done · request 3 · input 11,103 · cached 0 · output 1,024 · TTFT 61.5s · 38.4 tok/s · 2.3 tok/cycle
+16:54:46 Started · request 4 · input 11,113 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:54:59 Started · request 5 · input 11,104 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:55:10 TTFT of request 4: 23483.9 ms: own prefill 23478, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 5.85979
+16:55:30 Started · request 6 · input 11,114 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:55:48 TTFT of request 5: 61396.7 ms: own prefill 23810.6, claim wait 0, decode 14109.1, other prefill 23440.9, unit wait 0, rest 36.1148
+16:56:25 Done · request 4 · input 11,113 · cached 0 · output 1,024 · TTFT 23.5s · 13.6 tok/s · 2.2 tok/cycle
+16:56:26 TTFT of request 6: 100143 ms: own prefill 24066, claim wait 0, decode 28762.5, other prefill 47251.5, unit wait 0, rest 63.2732
+16:56:43 Done · request 5 · input 11,104 · cached 0 · output 1,024 · TTFT 61.4s · 18.4 tok/s · 2.2 tok/cycle
+16:56:53 Done · request 6 · input 11,114 · cached 0 · output 1,024 · TTFT 100.1s · 38.3 tok/s · 2.4 tok/cycle
+16:56:53 Started · request 7 · input 44,158 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:57:29 Memory: growth paused; waiting=0; suspended=0
+16:57:30 Memory: optional claim of request 7 needs 86.2 MiB, 128 pages: met past the host (59.2 MiB now, 0.0 later)
+16:57:30 Memory: growth available; resource wait cleared
+16:58:41 TTFT of request 7: 107738 ms: own prefill 107701, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 37.1929
+16:59:00 Memory: growth paused; waiting=0; suspended=0
+16:59:01 Memory: growth available; resource wait cleared
+16:59:10 Done · request 7 · input 44,158 · cached 0 · output 1,024 · TTFT 107.7s · 35.4 tok/s · 2.4 tok/cycle
+16:59:10 Started · request 8 · input 44,125 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+16:59:10 Memory: host claim needs 169.8 MiB: pending, took cache 0.0 cache 0.0 cache 0.0 (98.8 MiB now, 0.0 later)
+16:59:10 Memory: growth paused; waiting=0; suspended=0
+16:59:12 Memory: growth available; resource wait cleared
+17:00:11 Memory: host claim needs 310.2 MiB: pending, took cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:11 Memory: growth paused; waiting=0; suspended=0
+17:00:12 Memory: host claim needs 259.5 MiB: pending, took cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:14 Memory: host claim needs 195.0 MiB: pending, took cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:15 Memory: host claim needs 211.0 MiB: pending, took cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:17 Memory: host claim needs 187.6 MiB: pending, took cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:18 Memory: host claim needs 157.4 MiB: pending, took cache 0.0 cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:19 Memory: host claim needs 91.3 MiB: pending, took cache 0.0 cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:21 Memory: host claim needs 86.8 MiB: pending, took cache 0.0 cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:22 Memory: host claim needs 66.9 MiB: pending, took cache 0.0 cache 0.0 (19.8 MiB now, 0.0 later)
+17:00:24 Memory: growth available; resource wait cleared
+17:00:44 Started · request 9 · input 44,189 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+17:00:57 TTFT of request 8: 106750 ms: own prefill 106580, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 170.266
+17:01:01 Memory: host claim needs 107.0 MiB: met, took cache 172.5 (192.2 MiB now, 0.0 later)
+17:01:01 Memory: growth paused; waiting=0; suspended=0
+17:01:01 Memory: growth available; resource wait cleared
+17:01:28 Memory: host claim needs 80.1 MiB: met, took cache 86.2 (106.0 MiB now, 0.0 later)
+17:01:28 Memory: growth paused; waiting=0; suspended=0
+17:01:28 Memory: growth available; resource wait cleared
+17:01:55 Memory: growth paused; waiting=0; suspended=0
+17:01:55 Memory: growth available; resource wait cleared
+17:01:56 Memory: host claim needs 39.6 MiB: pending, took cache 0.0 cache 86.2 (39.5 MiB now, 86.2 later)
+17:01:56 Memory: growth paused; waiting=0; suspended=0
+17:01:57 Memory: optional claim of request 8 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+17:01:57 Memory: optional claim of request 8: granted
+17:01:57 Memory: growth available; resource wait cleared
+17:01:58 Memory: growth paused; waiting=0; suspended=0
+17:01:58 Memory: optional claim of request 8 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+17:01:59 Memory: growth available; resource wait cleared
+17:02:01 Memory: optional claim of request 8: granted
+17:02:04 Done · request 8 · input 44,125 · cached 0 · output 1,024 · TTFT 106.8s · 15.3 tok/s · 2.3 tok/cycle
+17:02:04 Memory: growth paused; waiting=0; suspended=0
+17:02:05 Memory: growth available; resource wait cleared
+17:03:06 TTFT of request 9: 236032 ms: own prefill 105047, claim wait 0, decode 24154.1, other prefill 106551, unit wait 0, rest 279.667
+17:03:29 Done · request 9 · input 44,189 · cached 0 · output 1,024 · TTFT 236.0s · 44.5 tok/s · 2.3 tok/cycle
+17:03:29 Started · request 10 · input 44,165 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+17:05:00 Started · request 11 · input 44,161 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+17:05:17 Memory: host claim needs 394.2 MiB: met, took cache 345.0 (404.2 MiB now, 0.0 later)
+17:05:17 Memory: growth paused; waiting=0; suspended=0
+17:05:18 Memory: growth available; resource wait cleared
+17:05:20 Memory: host claim needs 11.4 MiB: met, took cache 86.2 (86.2 MiB now, 0.0 later)
+17:05:20 Memory: growth paused; waiting=0; suspended=0
+17:05:21 Memory: growth available; resource wait cleared
+17:05:23 TTFT of request 10: 114127 ms: own prefill 114040, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 87.389
+17:05:24 Memory: host claim needs 140.6 MiB: pending, took cache 86.2 cache 0.0 cache 0.0 (106.0 MiB now, 0.0 later)
+17:05:24 Memory: growth paused; waiting=0; suspended=0
+17:05:24 Memory: optional claim of request 11 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+17:05:25 Memory: growth available; resource wait cleared
+17:05:26 Memory: host claim needs 100.3 MiB: met, took cache 86.2 (106.0 MiB now, 0.0 later)
+17:05:26 Memory: growth paused; waiting=0; suspended=0
+17:05:26 Memory: growth available; resource wait cleared
+17:05:30 Memory: host claim needs 86.0 MiB: met, took cache 86.2 (106.0 MiB now, 0.0 later)
+17:05:30 Memory: growth paused; waiting=0; suspended=0
+17:05:30 Memory: growth available; resource wait cleared
+17:05:35 Memory: host claim needs 69.2 MiB: met, took cache 86.2 (106.0 MiB now, 0.0 later)
+17:05:35 Memory: growth paused; waiting=0; suspended=0
+17:05:35 Memory: growth available; resource wait cleared
+17:05:42 Memory: optional claim of request 11: granted
+17:05:44 Memory: host claim needs 29.9 MiB: met, took cache 86.2 (106.0 MiB now, 0.0 later)
+17:05:44 Memory: growth paused; waiting=0; suspended=0
+17:05:45 Memory: growth available; resource wait cleared
+17:06:15 Memory: host claim needs 23.5 MiB: met, took cache 86.2 (106.0 MiB now, 0.0 later)
+17:06:15 Memory: growth paused; waiting=0; suspended=0
+17:06:15 Memory: optional claim of request 10 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+17:06:16 Memory: growth available; resource wait cleared
+17:06:16 Memory: optional claim of request 10: granted
+17:06:32 Done · request 10 · input 44,165 · cached 0 · output 1,024 · TTFT 114.1s · 14.9 tok/s · 2.2 tok/cycle
+17:07:15 Started · request 12 · input 44,164 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+17:07:35 TTFT of request 11: 245510 ms: own prefill 115572, claim wait 0, decode 25553.8, other prefill 104149, unit wait 0, rest 235.703
+17:07:36 Memory: host claim needs 39.7 MiB: met, took cache 86.2 (125.8 MiB now, 0.0 later)
+17:07:36 Memory: growth paused; waiting=0; suspended=0
+17:07:37 Memory: growth available; resource wait cleared
+17:07:37 Memory: host claim needs 21.6 MiB: met, took cache 86.2 (86.2 MiB now, 0.0 later)
+17:07:37 Memory: growth paused; waiting=0; suspended=0
+17:07:38 Memory: growth available; resource wait cleared
+17:08:06 Memory: host claim needs 77.3 MiB: met, took cache 86.2 (106.0 MiB now, 0.0 later)
+17:08:06 Memory: growth paused; waiting=0; suspended=0
+17:08:06 Memory: optional claim of request 11 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+17:08:07 Memory: growth available; resource wait cleared
+17:08:08 Memory: optional claim of request 11: granted
+17:08:36 Memory: host claim needs 78.5 MiB: met, took cache 86.2 (106.0 MiB now, 0.0 later)
+17:08:36 Memory: growth paused; waiting=0; suspended=0
+17:08:36 Memory: optional claim of request 11 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+17:08:37 Memory: growth available; resource wait cleared
+17:08:37 Memory: optional claim of request 11: granted
+17:08:41 Done · request 11 · input 44,161 · cached 0 · output 1,024 · TTFT 245.5s · 15.3 tok/s · 2.3 tok/cycle
+17:09:37 TTFT of request 12: 368410 ms: own prefill 105036, claim wait 0, decode 49572.2, other prefill 213460, unit wait 0, rest 341.468
+17:10:01 Done · request 12 · input 44,164 · cached 0 · output 1,024 · TTFT 368.4s · 43.8 tok/s · 2.3 tok/cycle
+17:10:01 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+17:10:01 Stopping · releasing engine resources

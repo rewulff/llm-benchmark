@@ -1,0 +1,8 @@
+16:49:50 waiting for S2
+Stopping `omlx`... (might take a while)
+==> Successfully stopped `omlx` (label: sh.brew.omlx)
+16:52:32 splash ready (3 lanes)
+17:10:01 ab finished rc=0
+/Users/llm-test/llmtest/s2c-chain.sh: line 17: 47046 Terminated: 15          GUARD_PROC=splash nohup ./memguard.sh $HOME/llmtest/$R/footprint.log $HOME/llmtest/$R/alerts.log > /dev/null 2>&1
+==> Successfully started `omlx` (label: sh.brew.omlx)
+17:10:11 chain done

@@ -1,0 +1,4 @@
+[16:44:09] S2 prose ctx=     0 conc=1 rep=1 decode=[45.7] combined=43.2 ttft=[1.29] peak=24.67 GB err=[]
+[16:44:55] S2 prose ctx=  8000 conc=1 rep=1 decode=[45.7] combined=22.2 ttft=[23.67] peak=24.83 GB err=[]
+[16:47:22] S2 prose ctx= 32000 conc=1 rep=1 decode=[37.3] combined=7.0 ttft=[119.33] peak=25.43 GB err=[]
+[16:51:40] S2 prose ctx= 64000 conc=1 rep=1 decode=[35.5] combined=4.0 ttft=[229.75] peak=26.33 GB err=[]
