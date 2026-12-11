@@ -4,7 +4,9 @@
 Requirement: the filler prompt is reproducible (same size and seed -> same text, so two models
 get the identical prompt) and grows with the requested size.
 """
+import subprocess
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -23,6 +25,26 @@ class FillerTest(unittest.TestCase):
     def test_text_grows_with_requested_size(self):
         small, large = rcm.filler(2000, seed=1), rcm.filler(20000, seed=1)
         self.assertGreater(len(large), 8 * len(small))
+
+
+class OmlxPidTest(unittest.TestCase):
+    """Requirement: the footprint is read from the omlx server, never from a process that only
+    mentions 'omlx-server' in its command line."""
+
+    def test_pid_is_the_process_named_omlx_server_not_a_decoy(self):
+        decoy = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)", "omlx-server"])
+        try:
+            time.sleep(0.3)
+            try:
+                pid = rcm.omlx_pid()
+            except IndexError:
+                return  # no omlx-server running: nothing may be picked, the decoy was not
+            self.assertNotEqual(pid, decoy.pid)
+            name = subprocess.run(["ps", "-o", "comm=", "-p", str(pid)], capture_output=True,
+                                  text=True).stdout.strip()
+            self.assertTrue(name.endswith("omlx-server"), name)
+        finally:
+            decoy.kill()
 
 
 if __name__ == "__main__":

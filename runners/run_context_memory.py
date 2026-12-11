@@ -51,7 +51,9 @@ def footprint_gb(pid):
 
 
 def omlx_pid():
-    return int(subprocess.run(["pgrep", "-f", "omlx-server"], capture_output=True, text=True).stdout.split()[0])
+    """PID of the process NAMED omlx-server. Not `pgrep -f`: that also matches any shell whose
+    command line merely contains the string (2026-12-11: a monitor shell was measured instead)."""
+    return int(subprocess.run(["pgrep", "-x", "omlx-server"], capture_output=True, text=True).stdout.split()[0])
 
 
 def models(adm):
