@@ -1,0 +1,66 @@
+Splash model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M is already installed in /Users/llm-test/Library/Application Support/Splash/models/.selections/3af45fb49415307a79a513a519df8bcc7ce14a28bd2a3807e61ea7b607c46eff
+21:43:12 Loading · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+21:43:14 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 4-5 tokens
+21:43:20 Weights loaded in 7.18 s.
+21:43:20 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+21:43:20 SSD cache: up to 32.0 GiB of temporary files in /var/folders/fz/5ly9kzf114v41jx_czsv6hkc0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 352 KiB and states of 19 MiB, a state's write staging through 19 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+21:43:20 Table per_layer_token_embd.weight streams from its file: 10986 MiB stay on the SSD; row cache of 2097152 rows in 199 MiB, the most --ple-memory auto takes: the rows of every id a 128K-token prompt stages; 32 readers.
+21:43:20 Routed experts load with their layers: memory holds their 19233 MiB (--expert-memory auto).
+21:43:20 Long requests keep their KV on the SSD cache: 1048576 tokens of context (bound: model; window 1048576, resident 352241, spilled 1048576, disk 1048576); hot block cache 487 MiB (floor 487 MiB); history staging in 1 buffers; SSD room for active KV 32.0 GiB.
+21:43:20 Warming up · 0 of 9 steps
+21:43:46 Warming up · 1 of 9 steps
+21:44:06 Warming up · 2 of 9 steps
+21:45:07 Warming up · 3 of 9 steps
+21:46:07 Warming up · 4 of 9 steps
+21:46:55 Warming up · 5 of 9 steps
+21:47:51 Warming up · 6 of 9 steps
+21:48:51 Warming up · 7 of 9 steps
+21:50:01 Warming up · 8 of 9 steps
+21:50:01 Decode step costs of 1 lane measured: 1:8:33.080292 2:8:38.901875 3:8:41.113042 8:8:48.459375 9:16:59.880459 16:16:67.708791
+21:50:01 Warming up · 9 of 9 steps
+21:50:01 Runtime precision on GPU family 8 with 16 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+21:50:02 Ready · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M · context 1024K · text only · http://0.0.0.0:8010
+21:50:12 Started · request 1 · input 82 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+21:50:12 TTFT of request 1: 316.466 ms: own prefill 314.937, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.5295
+21:50:32 Done · request 1 · input 82 · cached 0 · output 1,024 · TTFT 0.3s · 50.5 tok/s · 2.5 tok/cycle
+21:50:33 Started · request 2 · input 11,104 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+21:50:56 TTFT of request 2: 23227.9 ms: own prefill 23226.2, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.63267
+21:51:18 Done · request 2 · input 11,104 · cached 0 · output 1,024 · TTFT 23.2s · 46.9 tok/s · 2.6 tok/cycle
+21:51:18 Started · request 3 · input 44,165 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+21:53:01 TTFT of request 3: 103589 ms: own prefill 103582, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.38046
+21:53:31 Done · request 3 · input 44,165 · cached 0 · output 1,024 · TTFT 103.6s · 34.1 tok/s · 2.4 tok/cycle
+21:53:31 Started · request 4 · input 88,242 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+21:57:08 TTFT of request 4: 216772 ms: own prefill 216760, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 11.8927
+21:57:08 Memory: host claim needs 177.8 MiB: pending, took cache 0.0 cache 0.0 (98.8 MiB now, 0.0 later)
+21:57:08 Memory: growth paused; waiting=0; suspended=0
+21:57:09 Memory: host claim needs 79.0 MiB: pending, took cache 0.0 cache 0.0 (39.5 MiB now, 0.0 later)
+21:57:09 Memory: optional claim of request 4 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+21:57:10 Memory: optional claim of request 4: granted
+21:57:10 Memory: host claim needs 39.5 MiB: met, took cache 0.0 (39.5 MiB now, 0.0 later)
+21:57:10 Memory: optional claim of request 4 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+21:57:11 Memory: optional claim of request 4: granted
+21:57:12 Memory: host claim needs 279.4 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+21:57:12 Memory: optional claim of request 4 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+21:57:13 Memory: host claim needs 296.7 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+21:57:14 Memory: host claim needs 297.0 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+21:57:16 Memory: host claim needs 296.7 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+21:57:17 Memory: host claim needs 318.8 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:18 Memory: host claim needs 318.8 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:20 Memory: host claim needs 319.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:21 Memory: host claim needs 327.1 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:22 Memory: host claim needs 319.3 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:24 Memory: host claim needs 340.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:25 Memory: host claim needs 319.3 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:26 Memory: host claim needs 319.2 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:27 Memory: host claim needs 322.7 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:29 Memory: host claim needs 235.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:30 Memory: host claim needs 319.9 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:32 Memory: host claim needs 317.7 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:33 Memory: host claim needs 317.9 MiB: pending, took cache 86.2 cache 0.0 (86.2 MiB now, 0.0 later)
+21:57:34 Memory: host claim needs 253.9 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+21:57:35 Memory: host claim needs 247.2 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+21:57:36 Memory: host claim needs 263.0 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+21:57:38 Memory: host claim needs 248.1 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+21:57:39 Done · request 4 · input 88,242 · cached 0 · output 1,024 · TTFT 216.8s · 33.4 tok/s · 2.3 tok/cycle
+21:57:39 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+21:57:39 Stopping · releasing engine resources

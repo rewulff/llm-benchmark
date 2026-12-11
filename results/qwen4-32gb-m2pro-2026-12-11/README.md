@@ -20,6 +20,8 @@ Splash cell: Splash M1/M2 backport 1.8.0-m1 (paperniuk/splash, unofficial), weig
 | W1c | as W1b, TurboQuant off | 223 / 65.4, peak 29.6 GB | 190 / 46.6, peak 30.1 GB | not run |
 | W1d | as W1b, DFlash2 (incoai) instead of MTP | 236 / 60.5, peak 29.7 GB | 199 / 46.5, peak 29.8 GB | not run |
 | S1 | Splash backport, MXFP4 | ~487 / 50.0, TTFT 22.8 s, peak 22.7 GB | ~430 / 42.4, TTFT 103 s, peak 23.3 GB | ~409 / 34.7, TTFT 216 s, peak 24.4 GB, min free 23 % |
+| S2b | as S2 but `--max-memory 28G`: all experts resident (19.2 GB) | 23.2 s / 47.0, peak 25.8 GB | 103.6 s / 34.2, peak 26.4 GB | 216.8 s / 33.4, peak 27.3 GB, min free 16 % |
+| S3 | as S2 with unsloth UD-IQ4_XS @3260a77d, 26G: all experts resident (16.6 GB) | 23.2 s / 46.3, peak 22.7 GB | 102.7 s / 43.2, peak 23.3 GB | 215.6 s / 42.5, peak 24.3 GB, min free 24 % |
 | S2 | Splash backport, unsloth UD-Q4_K_M @3260a77d (8-bit attention/routers), `--max-memory 26G`, 1 lane, `--strict-thinking`, thinking budget 8192, `--idle-release off`; 90-91 % of experts resident, rest streamed from SSD | ~469 / 45.6, TTFT 23.7 s, peak 24.8 GB | ~370 / 37.3, TTFT 119 s, peak 25.4 GB | ~384 / 35.5, TTFT 230 s, peak 26.3 GB |
 
 S2c (as S2, 3 lanes; combined = all completion tokens / wall time of the batch incl. prefill):
@@ -46,5 +48,7 @@ Findings (measured unless marked):
   streamed from SSD); decode 10-20 % slower than omlx (2.3-2.7 tokens per cycle).
 - Splash with UD-Q4_K_M (recommended against the reasoning loop) is 10-13 % slower in decode than
   MXFP4 at a 26 GB cap; 9-10 % of the experts stream from SSD.
+- S3 (UD-IQ4_XS) is the best fit for 32 GB on speed and memory: all experts resident at 26 GB,
+  decode 42-46 tok/s even at 44-88k (Q4_K_M: 33-37), peak 24.3 GB. Quality of IQ4_XS not measured.
 - Not compared yet: output quality (different weights: MXFP4 vs oQ4e) - needs the DS suite and
   king-eval on both.

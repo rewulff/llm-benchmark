@@ -1,0 +1,4 @@
+[21:58:24] S3 prose ctx=     0 conc=1 rep=1 decode=[51.4] combined=50.6 ttft=[0.31] peak=22.5 GB err=[]
+[21:59:09] S3 prose ctx=  8000 conc=1 rep=1 decode=[46.3] combined=22.6 ttft=[23.17] peak=22.66 GB err=[]
+[22:01:16] S3 prose ctx= 32000 conc=1 rep=1 decode=[43.2] combined=8.1 ttft=[102.74] peak=23.27 GB err=[]
+[22:05:16] S3 prose ctx= 64000 conc=1 rep=1 decode=[42.5] combined=4.3 ttft=[215.57] peak=24.33 GB err=[]

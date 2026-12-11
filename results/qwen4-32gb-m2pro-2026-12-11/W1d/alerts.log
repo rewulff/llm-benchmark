@@ -1,2 +1,4 @@
 16:15:49 ALERT system free 6% < 10 for 10 s
 16:39:08 ALERT system free 3% < 10 for 10 s
+21:43:57 ALERT swap-out > 2000 pages/5 s for 30 s (last 83824)
+21:49:01 ALERT swap-out > 2000 pages/5 s for 30 s (last 90268)

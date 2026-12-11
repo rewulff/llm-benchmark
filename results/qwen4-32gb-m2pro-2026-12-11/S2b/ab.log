@@ -1,0 +1,4 @@
+[21:50:32] S2b prose ctx=     0 conc=1 rep=1 decode=[50.5] combined=49.6 ttft=[0.37] peak=25.64 GB err=[]
+[21:51:18] S2b prose ctx=  8000 conc=1 rep=1 decode=[47.0] combined=22.7 ttft=[23.24] peak=25.8 GB err=[]
+[21:53:31] S2b prose ctx= 32000 conc=1 rep=1 decode=[34.2] combined=7.7 ttft=[103.64] peak=26.41 GB err=[]
+[21:57:39] S2b prose ctx= 64000 conc=1 rep=1 decode=[33.4] combined=4.1 ttft=[216.85] peak=27.34 GB err=[]
