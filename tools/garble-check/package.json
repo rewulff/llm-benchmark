@@ -1,0 +1,15 @@
+{
+  "name": "garble-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find garbled German words and leaked field names in model-written text (draft for an n8n Code node / agent tool)",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "dictionary-de": "3.0.0",
+    "dictionary-en": "4.0.0",
+    "nspell": "2.1.5"
+  }
+}
