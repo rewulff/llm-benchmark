@@ -108,11 +108,16 @@ test('verb-stem and adjective first parts, -ierung nouns and adjective ends pass
   assert.deepStrictEqual(words(plain.checkText(text)), [])
 })
 
-test('flags split compounds', () => {
-  assert.deepStrictEqual(words(plain.checkText('Eine Forschungs institution und der Mutter träger.'), 'split_compound'),
-    ['Forschungs institution', 'träger'])
-  assert.deepStrictEqual(words(plain.checkText('Beschichtungs- und Renovierungsarbeiten; Planer schreiben aus.')), [])
-  assert.deepStrictEqual(words(plain.checkText('Die Leiterin des Vertriebs Anna Berg ist erreichbar.'), 'split_compound'), [])
+test('split compounds: opt-in, abstract Fugen-s head before a capitalised noun only', () => {
+  const split = createChecker({ nspell, dictionary, splitCompounds: true })
+  const text = 'Eine Forschungs Institution, die Muster Vertriebs GmbH und Thomas Berg; laut Website zentrale Lage.'
+  assert.deepStrictEqual(words(split.checkText(text), 'split_compound'), ['Forschungs Institution'])
+  assert.deepStrictEqual(words(plain.checkText(text), 'split_compound'), [])
+  assert.deepStrictEqual(words(split.checkText('Beschichtungs- und Renovierungsarbeiten; Planer schreiben aus.')), [])
+})
+
+test('repeated parts are flagged before a hyphen too', () => {
+  assert.deepStrictEqual(words(plain.checkText('Siehe die Vorstandsvorstand-Seite.')), ['Vorstandsvorstand'])
 })
 
 test('schema leak words are not reported inside English quote fields', () => {

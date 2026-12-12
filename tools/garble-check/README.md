@@ -1,4 +1,4 @@
-# garble-check (draft 3)
+# garble-check (draft 4)
 
 Finds garbled German words ("Keramikhsteller", "Vertriebsshinweise"), English function words in
 German text ("Currently", "own"), German compounds with an English part ("productseitig"),
@@ -32,7 +32,9 @@ and on Splash alike - a property of Qwen4 at these settings.
 - **explain(word):** why a word passes - 'dictionary', 'extra' or its compound split.
 
 Reasons: `unknown_word`, `mixed_compound`, `english_word`, `field_name`, `non_latin`,
-`split_compound` ("Forschungs institution", lowercase noun "Mutter träger"). `suggestion` is
+`split_compound` (opt-in `splitCompounds: true`: abstract-noun Fugen-s head before a capitalised
+noun, "Forschungs Institution"; the broader draft-3 rule was 221 of 228 false in the OSA replay -
+"laut", "zentrale", names, "... Vertriebs GmbH"). `suggestion` is
 always null: in the replay suggestions changed more correct words than they fixed.
 
 ## Measured (word lists from OSA's blind hand classification, 2026-12-12)
@@ -50,7 +52,11 @@ stems of -ieren verbs (Markier-technik), verb stems on -e (Hebe-technik), uninfl
 Fugen-n only after -e, no repeated parts. Remaining false positives are mostly particle-verb
 nouns and adjectives igerman98 lacks (Abhängungen, Ausklinkungen, textilen, solare) - use the
 source text and extraWords. The 12 missed garbles are valid-looking compounds or real words
-(Gewerbereich, Handelsamts, Vertreib) - spelling cannot catch them. Caveat: the examples OSA named
+(Gewerbereich, Handelsamts, Vertreib) - spelling cannot catch them. Known regression: "personengenannten"
+passes via the participle end (narrowing it would reject familiengeführte too). Draft 4 only
+adds the repeat check before hyphens (Vorstandsvorstand-Seite) and makes split_compound opt-in;
+OSA's draft-3 row replay therefore stands: with page text 17 rows flagged, 14 with a real error,
+75 % of candidates real, reference recall 12/14; fresh blind sample 45/47. Caveat: the examples OSA named
 from the hold-out list guided draft 3, so the hold-out number is optimistic; OSA's row-level
 replay is the reference. Speed: ~0.5 s to build the checker, well under 1 ms per sentence.
 
@@ -85,5 +91,5 @@ checker.checkFields({ products_summary: '...', gaps: '...' },
 
 ## Tests
 
-`npm ci && npm test` - 19 tests on the real dictionaries, including recall/false-positive
+`npm ci && npm test` - 20 tests on the real dictionaries, including recall/false-positive
 thresholds on OSA's word lists (`test/fixtures/`, words only, no row text).

@@ -30,7 +30,7 @@ const MIN_WORD = 4
 const ADJ_END_RE = /(?:[^aeiouäöü]t|ig|lich|isch|bar|los|voll|weit|reich|frei|fest|gerecht|al|ell|iv|ant|ent|är|ös|end|haft|sam|mäßig)$/
 // Words after which a lone first part is a hyphen-less ellipsis, not a split compound.
 const SERIES = new Set(['und', 'oder', 'bzw', 'sowie', 'als', 'wie'])
-const GENITIVE_ART = new Set(['des', 'eines', 'dieses', 'jenes', 'ihres', 'seines', 'unseres', 'eures', 'meines', 'keines', 'jedes'])
+const LEGAL_FORMS = new Set(['GmbH', 'AG', 'KG', 'OHG', 'SE', 'eG', 'Co', 'mbH', 'UG', 'GbR', 'eK', 'Ltd', 'Inc', 'Sarl', 'SA', 'BV', 'Sp'])
 // A chunk of 5+ letters repeated, optionally with a linking element between (Vorstandsvorstand).
 const REPEAT_RE = /(\p{L}{5,})(?:e?s|e?n)?\1/u
 const MIN_PART = 2 // igerman98 COMPOUNDMIN
@@ -89,10 +89,13 @@ function cap (w) { return w.charAt(0).toUpperCase() + w.slice(1) }
  * @param {{aff: string, dic: string}} [o.english]  English dictionary: English words that are not
  *   German are reported as 'english_word' only if they are function words or frequent verbs
  * @param {string[]} [o.extraWords]  domain terms (also used as compound parts)
+ * @param {boolean} [o.splitCompounds]  also report compounds written apart ('split_compound'):
+ *   an abstract-noun Fugen-s head before a capitalised noun (Forschungs Institution). Off by
+ *   default: in the OSA replay the broader rule was mostly false alarms (names, legal forms).
  * @param {string[]} [o.leakWords]  schema field names and enum values (likely, direct, mixed)
  *   reported as 'field_name' when they stand alone in German prose
  */
-function createChecker ({ nspell, dictionary, english = null, extraWords = [], leakWords = [] }) {
+function createChecker ({ nspell, dictionary, english = null, extraWords = [], leakWords = [], splitCompounds = false }) {
   const spell = nspell({ aff: dictionary.aff, dic: dictionary.dic })
   const { begin, middle, nouns, verbs, endDic } = parseDic(dictionary.dic)
   const endSpell = nspell({ aff: dictionary.aff, dic: endDic })
@@ -204,6 +207,7 @@ function createChecker ({ nspell, dictionary, english = null, extraWords = [], l
   function beginOk (w) {
     const lw = w.toLowerCase()
     const asPart = x => begin.has(x) || middle.has(x) || nounPart(x) || extra.has(x)
+    if (REPEAT_RE.test(lw)) return simple(w)
     return known(w) || asPart(lw) || compound(lw, [], 0, asPart) !== null
   }
 
@@ -285,20 +289,11 @@ function createChecker ({ nspell, dictionary, english = null, extraWords = [], l
         if (!beforeHyphen && k === 0 && parts.length === 1) {
           const next = masked.slice(m.index + token.length).match(/^ +(\p{L}+)/u)
           // A compound's first part standing alone before a space: "Forschungs institution".
-          const prev = masked.slice(0, m.index).match(/(\p{L}+)\s+$/u)
-          const nounNext = next && (/^\p{Lu}/u.test(next[1]) || (!spell.correct(next[1]) && spell.correct(cap(next[1]))))
-          // nspell accepts bare compound-begin forms (Forschungs), so look at the shape: a capitalised
-          // Fugen-s form, not a genitive after an article, followed by a noun.
-          if (nounNext && !SERIES.has(next[1]) && /^\p{Lu}.*s$/u.test(part) && (begin.has(lp) || nounPart(lp)) &&
-              (/(?:ung|heit|keit|schaft|ion|tät)s$/.test(lp) || !(prev && GENITIVE_ART.has(prev[1].toLowerCase())))) {
+          // Only abstract nouns (-ungs, -heits, -keits, -schafts, -ions, -täts): never names or genitives.
+          if (splitCompounds && next && /^\p{Lu}/u.test(next[1]) && !LEGAL_FORMS.has(next[1]) &&
+              /^\p{Lu}.*(?:ung|heit|keit|schaft|ion|tät)s$/u.test(part) && nounPart(lp)) {
             out.push({ word: part + ' ' + next[1], reason: 'split_compound', index: idx, context: ctx(idx, part.length + 1 + next[1].length), suggestion: null })
             skipAt = m.index + token.length + next[0].length - next[1].length
-            return
-          }
-          // A noun written in lower case, typically the second half of a split compound ("Mutter träger").
-          if (lp === part && !spell.correct(part) && !verbs.has(lp) && spell.correct(cap(part)) && !extraForm(lp) && !ierung(lp) &&
-              compound(lp, [], 0) === null) {
-            out.push({ word: part, reason: 'split_compound', index: idx, context: ctx(idx, part.length), suggestion: null })
             return
           }
         }
