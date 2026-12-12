@@ -1,0 +1,353 @@
+{
+ "source": "OSA blind hand classification 2026-12-12 (columns bau-dach-g24, pq4, pq5); words only, no row text",
+ "garbled": [
+  {
+   "word": "Ansprechparttern",
+   "intended": "Ansprechpartnern"
+  },
+  {
+   "word": "Aquisiteur",
+   "intended": "Akquisiteur"
+  },
+  {
+   "word": "Arbeitschutzprämien",
+   "intended": "Arbeitsschutzprämien"
+  },
+  {
+   "word": "Auslisting",
+   "intended": "Ausstellerliste"
+  },
+  {
+   "word": "Aussreibungsgeschäft",
+   "intended": "Ausschreibungsgeschäft"
+  },
+  {
+   "word": "Außendiansprechpartner",
+   "intended": "Außendienstansprechpartner"
+  },
+  {
+   "word": "Außenendienst",
+   "intended": "Außendienst"
+  },
+  {
+   "word": "Beitragsumschriebe",
+   "intended": "Beitragsumschreibungen (?)"
+  },
+  {
+   "word": "Contradiktor",
+   "intended": "Widerspruch"
+  },
+  {
+   "word": "Dauerp",
+   "intended": "Dauerpartner"
+  },
+  {
+   "word": "Erwerbar",
+   "intended": "Erwerbbar"
+  },
+  {
+   "word": "Fassadelemente",
+   "intended": "Fassadenelemente"
+  },
+  {
+   "word": "Fertiggerippanzer",
+   "intended": "Fertigpanzer (?)"
+  },
+  {
+   "word": "Gasfederntechnik",
+   "intended": "Gasfedertechnik"
+  },
+  {
+   "word": "Gebietsverkaufsletern",
+   "intended": "Gebietsverkaufsleitern"
+  },
+  {
+   "word": "Gebäudehübelelemente",
+   "intended": "Gebäudehüllelemente"
+  },
+  {
+   "word": "Geelen",
+   "intended": "Gelen"
+  },
+  {
+   "word": "Geschäftsführerstanden",
+   "intended": "Geschäftsführerangaben"
+  },
+  {
+   "word": "Gesellschaf",
+   "intended": "Gesellschaft (split 'Gesellschaf t')"
+  },
+  {
+   "word": "Gewerbereich",
+   "intended": "Gewerbebereich"
+  },
+  {
+   "word": "Handelsamts",
+   "intended": "Handelsanteils"
+  },
+  {
+   "word": "Herstellervon",
+   "intended": "Hersteller von"
+  },
+  {
+   "word": "Keineciret",
+   "intended": "Keine Ciret-"
+  },
+  {
+   "word": "Keramikhsteller",
+   "intended": "Keramikhersteller"
+  },
+  {
+   "word": "Klebebander",
+   "intended": "Klebebänder"
+  },
+  {
+   "word": "Kraftformerern",
+   "intended": "Kraftformern"
+  },
+  {
+   "word": "Leveln",
+   "intended": "Partner-Levels"
+  },
+  {
+   "word": "Listeder",
+   "intended": "Liste der"
+  },
+  {
+   "word": "Ländernliste",
+   "intended": "Länderliste"
+  },
+  {
+   "word": "Messenseite",
+   "intended": "Messeseite"
+  },
+  {
+   "word": "Messteilnahme",
+   "intended": "Messeteilnahme"
+  },
+  {
+   "word": "Montagenbänder",
+   "intended": "Montagebänder"
+  },
+  {
+   "word": "Objektkgeschäft",
+   "intended": "Objektgeschäft"
+  },
+  {
+   "word": "Personenefotos",
+   "intended": "Personenfotos"
+  },
+  {
+   "word": "Produkteangebot",
+   "intended": "Produktangebot"
+  },
+  {
+   "word": "Registersnummer",
+   "intended": "Registernummer"
+  },
+  {
+   "word": "Rollung",
+   "intended": "? (mangled)"
+  },
+  {
+   "word": "Sammlungse",
+   "intended": "Sammel-E(-Mail)"
+  },
+  {
+   "word": "Seedetailseite",
+   "intended": "Detailseite (?)"
+  },
+  {
+   "word": "Separateite",
+   "intended": "Separatseite (?)"
+  },
+  {
+   "word": "Sortimetyp",
+   "intended": "Sortimentstyp"
+  },
+  {
+   "word": "Sozialsialen",
+   "intended": "Social-Media"
+  },
+  {
+   "word": "Spezifikbereich",
+   "intended": "Spezifikationsbereich"
+  },
+  {
+   "word": "Standortal",
+   "intended": "Standortangabe (?)"
+  },
+  {
+   "word": "Stehhildedach",
+   "intended": "Stehfalzdach"
+  },
+  {
+   "word": "Trapesbblech",
+   "intended": "Trapezblech"
+  },
+  {
+   "word": "Türofirmen",
+   "intended": "Türenfirmen"
+  },
+  {
+   "word": "Verarbeitungswerzeuge",
+   "intended": "Verarbeitungswerkzeuge"
+  },
+  {
+   "word": "Vertreib",
+   "intended": "Vertrieb"
+  },
+  {
+   "word": "Vertriebermannschaft",
+   "intended": "Vertriebsmannschaft"
+  },
+  {
+   "word": "Vertriebkontakten",
+   "intended": "Vertriebskontakten"
+  },
+  {
+   "word": "Vertriebsaustritt",
+   "intended": "Vertriebsauftritt"
+  },
+  {
+   "word": "Vertriebsministern",
+   "intended": "Vertriebsmitarbeitern"
+  },
+  {
+   "word": "Vertriebsshinweise",
+   "intended": "Vertriebshinweise"
+  },
+  {
+   "word": "Vertriebssniederlassungen",
+   "intended": "Vertriebsniederlassungen"
+  },
+  {
+   "word": "Vertriebstandort",
+   "intended": "Vertriebsstandort"
+  },
+  {
+   "word": "Vorstandsvorstand",
+   "intended": "Vorstand"
+  },
+  {
+   "word": "Werksvertretungnetz",
+   "intended": "Werksvertretungsnetz"
+  },
+  {
+   "word": "abrufrbar",
+   "intended": "abrufbar"
+  },
+  {
+   "word": "batteriergeführt",
+   "intended": "batteriebetrieben"
+  },
+  {
+   "word": "eigenener",
+   "intended": "eigener"
+  },
+  {
+   "word": "enthaltbar",
+   "intended": "erhältlich/entnehmbar"
+  },
+  {
+   "word": "geladerter",
+   "intended": "geladener"
+  },
+  {
+   "word": "kohlendioxgesteuerte",
+   "intended": "kohlendioxidgesteuerte"
+  },
+  {
+   "word": "manufacturierern",
+   "intended": "Herstellern"
+  },
+  {
+   "word": "namedigen",
+   "intended": "namentlichen"
+  },
+  {
+   "word": "negativeem",
+   "intended": "(carbon-)negativen"
+  },
+  {
+   "word": "nurfunktionär",
+   "intended": "nur funktional"
+  },
+  {
+   "word": "personenauen",
+   "intended": "namentlichen (?)"
+  },
+  {
+   "word": "personengenannten",
+   "intended": "namentlich genannten"
+  },
+  {
+   "word": "plantaubernische",
+   "intended": "? (mangled)"
+  },
+  {
+   "word": "productseitig",
+   "intended": "produktseitig"
+  },
+  {
+   "word": "produtosvertrieb",
+   "intended": "Produktvertrieb"
+  },
+  {
+   "word": "regioaler",
+   "intended": "regionaler"
+  },
+  {
+   "word": "renderete",
+   "intended": "renderte"
+  },
+  {
+   "word": "representativespezifisches",
+   "intended": "vertreterspezifisches (?)"
+  }
+ ],
+ "english": [
+  "Additionally",
+  "Bauprofessional",
+  "Firmendirectory",
+  "Produced",
+  "Registernumber",
+  "appear",
+  "appeared",
+  "beyond",
+  "detailed",
+  "listed",
+  "mentioned",
+  "named",
+  "own",
+  "presentations",
+  "productsignal",
+  "supportet",
+  "therefore",
+  "unknown",
+  "were"
+ ],
+ "leak": [
+  "company_type",
+  "contacts",
+  "dach_presence",
+  "email_general",
+  "explanation_need",
+  "field_sales_hints",
+  "found_on",
+  "group_affiliation",
+  "leadership",
+  "legal_form",
+  "locking_technology",
+  "postal_code",
+  "products_summary",
+  "project_business",
+  "register_court",
+  "sales_model",
+  "signals",
+  "size",
+  "social_profiles",
+  "street",
+  "vat_id"
+ ]
+}
