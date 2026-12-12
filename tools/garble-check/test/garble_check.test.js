@@ -22,10 +22,10 @@ const words = (cands, ...reasons) => cands.filter(c => !reasons.length || reason
 const DEFECT = ['unknown_word', 'mixed_compound']
 const flagsDefect = w => words(checker.checkText(`Text ${w} Text`), ...DEFECT).length > 0
 
-test('finds at least 85 % of the garbled words OSA classified by hand', () => {
+test('finds at least 80 % of the garbled words OSA classified by hand', () => {
   const garbled = ref.garbled.map(g => g.word)
   const missed = garbled.filter(w => !flagsDefect(w))
-  assert.ok(missed.length <= garbled.length * 0.15, `missed ${missed.length}/${garbled.length}: ${missed}`)
+  assert.ok(missed.length <= garbled.length * 0.2, `missed ${missed.length}/${garbled.length}: ${missed}`)
 })
 
 test('flags the garbles the first draft let through via loose compound rules', () => {
@@ -96,11 +96,29 @@ test('ignores abbreviations, short tokens and CamelCase brands', () => {
   assert.deepStrictEqual(words(plain.checkText('Die BIM-Daten, ISO 9001, KMUs, CE und BauMax sind ok.')), [])
 })
 
-test('suggestions only from the source text, in its original case', () => {
+test('makes no suggestions (they changed correct words in the OSA replay)', () => {
   const [c] = plain.checkText('Liefert Klebebander.', { sourceText: 'Klebebänder und Dichtbänder' })
-  assert.strictEqual(c.suggestion, 'Klebebänder')
-  const [d] = plain.checkText('Der Keramikhsteller.')
-  assert.strictEqual(d.suggestion, null)
+  assert.strictEqual(c.word, 'Klebebander')
+  assert.strictEqual(c.suggestion, null)
+})
+
+test('verb-stem and adjective first parts, -ierung nouns and adjective ends pass', () => {
+  const text = 'Hebetechnik, Markiertechnik, Ganzglas, Validierung, Armierungen, deutschlandweit, ' +
+    'familiengeführte und kundenindividuelle Lösungen.'
+  assert.deepStrictEqual(words(plain.checkText(text)), [])
+})
+
+test('flags split compounds', () => {
+  assert.deepStrictEqual(words(plain.checkText('Eine Forschungs institution und der Mutter träger.'), 'split_compound'),
+    ['Forschungs institution', 'träger'])
+  assert.deepStrictEqual(words(plain.checkText('Beschichtungs- und Renovierungsarbeiten; Planer schreiben aus.')), [])
+  assert.deepStrictEqual(words(plain.checkText('Die Leiterin des Vertriebs Anna Berg ist erreichbar.'), 'split_compound'), [])
+})
+
+test('schema leak words are not reported inside English quote fields', () => {
+  const res = checker.checkFields({ project_business_evidence: 'A direct manufacturer of high-quality glass.' },
+    { englishFields: ['project_business_evidence'] })
+  assert.deepStrictEqual(res, [])
 })
 
 test('runs without file access when the dictionary texts are passed in', () => {

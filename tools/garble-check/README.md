@@ -1,4 +1,4 @@
-# garble-check (draft 2)
+# garble-check (draft 3)
 
 Finds garbled German words ("Keramikhsteller", "Vertriebsshinweise"), English function words in
 German text ("Currently", "own"), German compounds with an English part ("productseitig"),
@@ -31,21 +31,28 @@ and on Splash alike - a property of Qwen4 at these settings.
 - **leakWords:** schema field names and enum values that are plain words (likely, direct, mixed).
 - **explain(word):** why a word passes - 'dictionary', 'extra' or its compound split.
 
-Reasons: `unknown_word`, `mixed_compound`, `english_word`, `field_name`, `non_latin`.
-`suggestion` only from the source text (unique word within two edits, original case).
+Reasons: `unknown_word`, `mixed_compound`, `english_word`, `field_name`, `non_latin`,
+`split_compound` ("Forschungs institution", lowercase noun "Mutter träger"). `suggestion` is
+always null: in the replay suggestions changed more correct words than they fixed.
 
 ## Measured (word lists from OSA's blind hand classification, 2026-12-12)
 
-| | draft 1 (2e2503c) | draft 2 |
-|---|---|---|
-| reference garbles flagged (76 words) | 51 % on g24 rows | 65/76 (86 %: 63 unknown_word + 2 mixed_compound) |
-| valid German words flagged as unknown_word (162 words OSA classified DE_OK among draft-1 candidates) | 162/162 by construction | 23/162 (14 %) |
+| | draft 1 (2e2503c) | draft 2 (884683a) | draft 3 |
+|---|---|---|---|
+| reference garbles flagged (76 words) | 51 % on g24 rows | 65/76 | 64/76 (84 %, incl. 2 mixed_compound) |
+| valid German words flagged, list OSA classified among draft-1 candidates (162) | 162 | 23 | 23 |
+| valid German words flagged, OSA hold-out list from the draft-2 replay (278) | (accepted 261) | 264 | 122 (44 %) |
 
-The 11 missed garbles are valid-looking compounds or real words (Gewerbereich, Handelsamts,
-Seedetailseite, Vertriebsministern, Vertreib, personenauen) - spelling cannot catch them; that is
-the job of the repair/judge step. Not yet re-measured on full rows with page text - OSA's replay
-harness is the reference for that. Speed: ~0.5 s to build the checker (per execution), well under
-1 ms per sentence.
+Draft 3 widened what may start or end a compound after draft 2 rejected too many real words:
+stems of -ieren verbs (Markier-technik), verb stems on -e (Hebe-technik), uninflected adjectives
+(Ganz-glas), adjective/participle ends (deutschland-weit, familien-geführte), -ierung nouns
+(Validierung). Still strict: linking elements the dictionary defines (Vertrieb -> Vertriebs-),
+Fugen-n only after -e, no repeated parts. Remaining false positives are mostly particle-verb
+nouns and adjectives igerman98 lacks (Abhängungen, Ausklinkungen, textilen, solare) - use the
+source text and extraWords. The 12 missed garbles are valid-looking compounds or real words
+(Gewerbereich, Handelsamts, Vertreib) - spelling cannot catch them. Caveat: the examples OSA named
+from the hold-out list guided draft 3, so the hold-out number is optimistic; OSA's row-level
+replay is the reference. Speed: ~0.5 s to build the checker, well under 1 ms per sentence.
 
 ## Use
 
@@ -78,5 +85,5 @@ checker.checkFields({ products_summary: '...', gaps: '...' },
 
 ## Tests
 
-`npm ci && npm test` - 16 tests on the real dictionaries, including recall/false-positive
+`npm ci && npm test` - 19 tests on the real dictionaries, including recall/false-positive
 thresholds on OSA's word lists (`test/fixtures/`, words only, no row text).
