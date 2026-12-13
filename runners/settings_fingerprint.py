@@ -6,7 +6,10 @@ Usage: settings_fingerprint.py <model-id> [--models-root DIR] [--osa-declaration
 The id covers what a client cannot see in its own request: the model-level settings in
 ~/.omlx/model_settings.json (sampling, forced effort, context, offload, KV quantisation), the
 global sampling fallback in ~/.omlx/settings.json (applies to every field a model leaves unset)
-and the weights revision recorded in the Hugging Face download metadata of each shard.
+and the weights revision recorded in the Hugging Face download metadata of each shard (for GGUF
+models imported by omlx: the HF cache snapshot whose .gguf files are the ones under
+~/.omlx/gguf/<model>-*/; HF_HUB_CACHE / HF_HOME are honoured). Exits non-zero when no weights
+revision is found, instead of printing an id that silently leaves the weights out.
 Output (JSON): {"model", "fingerprint" (12 hex chars), "weights_revisions", "effective_sampling"}.
 "effective_sampling" is the server-side value used when a request omits the field.
 Read-only by default: reads the files above, changes nothing, needs no server. Only
@@ -87,6 +90,27 @@ def weights_revisions(model_dir):
     return revs
 
 
+def hf_hub_dir():
+    if os.environ.get("HF_HUB_CACHE"):
+        return pathlib.Path(os.environ["HF_HUB_CACHE"])
+    if os.environ.get("HF_HOME"):
+        return pathlib.Path(os.environ["HF_HOME"]) / "hub"
+    return HOME / ".cache" / "huggingface" / "hub"
+
+
+def gguf_weights_revisions(model, gguf_root, hub):
+    """Revisions of GGUF models imported by omlx: ~/.omlx/gguf/<model>-<hash>/ links its .gguf
+    files to Hugging Face cache blobs; the revision is the name of the hub snapshot whose .gguf
+    files resolve to the same blobs."""
+    blobs = {os.path.realpath(f) for d in pathlib.Path(gguf_root).glob(f"{model}-*")
+             for f in d.rglob("*.gguf")}
+    revs = set()
+    for f in pathlib.Path(hub).glob("models--*/snapshots/*/**/*.gguf") if blobs else []:
+        if os.path.realpath(f) in blobs:
+            revs.add(f.relative_to(hub).parts[2])
+    return sorted(revs)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("model")
@@ -101,6 +125,12 @@ def main(argv=None):
     glob = json.loads((HOME / ".omlx" / "settings.json").read_text()).get("sampling", {})
     dirs = [d for d in pathlib.Path(args.models_root).glob(f"*/{args.model.split(':')[0]}")]
     revs = weights_revisions(dirs[0]) if dirs else []
+    if not revs:
+        revs = gguf_weights_revisions(args.model.split(':')[0], HOME / ".omlx" / "gguf", hf_hub_dir())
+    if not revs:
+        raise SystemExit(f"no weights revision found for {args.model} (safetensors metadata under "
+                         f"{args.models_root} or omlx GGUF import linked to the HF cache); "
+                         "refusing to print a fingerprint without weights")
     if args.osa_declaration:
         now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         doc = declaration(args.model, model, glob, revs, now)

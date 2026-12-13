@@ -96,5 +96,58 @@ class OsaDeclaration(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(out.stat().st_mode), 0o600)
 
 
+class GgufWeights(unittest.TestCase):
+    """GGUF models imported by omlx (~/.omlx/gguf/<model>-<hash>/ links to HF cache blobs):
+    the weights revision is the HF snapshot holding those files; without any revision the CLI
+    must fail instead of printing an id that leaves the weights out."""
+    REV = "3260a77d6f04ad2a5b227b1915b6a1d148140fad"
+
+    def make_home(self, tmp, link_snapshot=True):
+        home = pathlib.Path(tmp)
+        (home / ".omlx").mkdir()
+        (home / ".omlx" / "model_settings.json").write_text(json.dumps({"models": {"G-Q4": MODEL}}))
+        (home / ".omlx" / "settings.json").write_text(json.dumps({"sampling": GLOBAL}))
+        hub = home / ".cache" / "huggingface" / "hub"
+        blob = hub / "blobs" / "ab" / "abcdef"
+        blob.parent.mkdir(parents=True)
+        blob.write_bytes(b"GGUF")
+        other = hub / "blobs" / "cd" / "cdef01"
+        other.parent.mkdir(parents=True)
+        other.write_bytes(b"GGUF2")
+        snap = hub / "models--org--G-GGUF" / "snapshots" / self.REV / "Q4"
+        snap.mkdir(parents=True)
+        (snap / "G-Q4-00001-of-00001.gguf").symlink_to(blob if link_snapshot else other)
+        old = hub / "models--org--G-GGUF" / "snapshots" / "0000aaaa" / "Q4"
+        old.mkdir(parents=True)
+        (old / "G-Q4-00001-of-00001.gguf").symlink_to(other)
+        split = home / ".omlx" / "gguf" / "G-Q4-89afd847dccf" / "split"
+        split.mkdir(parents=True)
+        (split / "G-Q4-00001-of-00001.gguf").symlink_to(blob)
+        return home
+
+    def run_cli(self, home):
+        env = {k: v for k, v in os.environ.items() if k not in ("HF_HOME", "HF_HUB_CACHE")}
+        env["HOME"] = str(home)
+        return subprocess.run([sys.executable, "-I", str(SCRIPT), "G-Q4", "--models-root",
+                               str(home / "models")], env=env, capture_output=True, text=True)
+
+    def test_gguf_model_gets_the_revision_of_the_snapshot_holding_its_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.run_cli(self.make_home(tmp))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            out = json.loads(r.stdout)
+            self.assertEqual(out["weights_revisions"], [self.REV])
+            self.assertEqual(out["fingerprint"], fingerprint(MODEL, GLOBAL, [self.REV]))
+
+    def test_no_fingerprint_without_a_weights_revision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = self.make_home(tmp, link_snapshot=False)
+            (home / ".omlx" / "gguf" / "G-Q4-89afd847dccf" / "split" / "G-Q4-00001-of-00001.gguf").unlink()
+            r = self.run_cli(home)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertEqual(r.stdout, "")
+            self.assertIn("no weights revision", r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
