@@ -81,6 +81,24 @@ the pipeline of today before anything is trained, on the same documents. If it i
 trained on real documents is treated as personal data and is never published or passed on to another customer. Whose documents may be used is rwu's
 decision, before anything is exported. Needs `mlx-vlm` (images), so the tool differs, the rules and the report do not.
 
+**Scope, decided by rwu on 2026-12-31:** documents in his Paperless with the tag `pple-to-process` may be used, for a model that only he and people he
+knows personally use. Not for customers. So the recipe is general and may be published, the PPLE model and its data are personal and stay here.
+Only counts were read so far; before a cloud model reads any content, rwu is asked.
+
+**Counted on 2026-12-31, read-only, no contents:** 98 documents with the tag (50 correspondents, 7 types, 54 of them one page), 94 with a decision in the
+review, 88 approved. Model output of the first try beside what Paperless holds today:
+
+| field | equal | remark |
+|---|---|---|
+| date | 91/94 | nothing to train |
+| document type | 89/94 | nothing to train |
+| correspondent | 67/94 | in 17 of the other 27 one name contains the other: long form beside the usual short one |
+| title | 4/94 | not looked into: writing back may format the title |
+| tax relevant (approved tries) | 59/88 | 23 times the model said yes and the review holds no. The box starts empty, so this may be the default and not a correction |
+
+What follows, as a hypothesis: the alias table for correspondents is empty (0 entries). Filling it could lift that field from 71 % to at most 89 % without
+training. That comes first. 94 documents are also few: a test set split by correspondent leaves about 60 to train on, below our smallest size of 100.
+
 ## Where the result goes
 
 - Here: `finetune/` with recipe, data tools, test sets of Deck-o-Tron and the results per run; a finding in `README.md`.
