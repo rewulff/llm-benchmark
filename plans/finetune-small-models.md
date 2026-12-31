@@ -96,8 +96,12 @@ review, 88 approved. Model output of the first try beside what Paperless holds t
 | title | 4/94 | not looked into: writing back may format the title |
 | tax relevant (approved tries) | 59/88 | 23 times the model said yes and the review holds no. The box starts empty, so this may be the default and not a correction |
 
-What follows, as a hypothesis: the alias table for correspondents is empty (0 entries). Filling it could lift that field from 71 % to at most 89 % without
-training. That comes first. 94 documents are also few: a test set split by correspondent leaves about 60 to train on, below our smallest size of 100.
+**The set is the tag `pple-enhanced` (rwu, same day):** 88 documents, all with a decision, 85 approved, none marked confidential, 43 correspondents. 85 of
+them also carry `pple-to-process`, so the picture stays: first try equal to Paperless for date 86/88, type 84/88, correspondent 62/88 (16 of the other 26
+long form beside short form), title 2/88.
+
+What follows, as a hypothesis: the alias table for correspondents is empty (0 entries). Filling it could lift that field from 70 % to about 89 % without
+training. That comes first. 88 documents are also few: a test set split by correspondent leaves about 60 to train on, below our smallest size of 100.
 
 ## Where the result goes
 
