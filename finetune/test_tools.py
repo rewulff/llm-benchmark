@@ -104,6 +104,32 @@ def test_a_good_choice_arrives_whatever_the_way(way, plan, case, tmp_path):
     assert row["right"], (row, done.stderr[-500:])
 
 
+def test_what_is_kept_for_training_is_what_was_asked_and_answered(tmp_path):
+    plan = {"wants": "ask", "say": "55, das hast du mir verraten."}
+    server = ThreadingHTTPServer(("127.0.0.1", 0), type("Now", (Good,), {"plan": plan, "seen": []}))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    case = {"id": "x", "lang": "de-DE", "game": "Portal", "before": [["Tor geht mit 55 auf", "Portal"]], "said": "Wie ging das Tor auf?", "intent": "ask", "answer": ["55"]}
+    (tmp_path / "set.jsonl").write_text(json.dumps(case, ensure_ascii=False) + "\n")
+    run("evaluate.py", "pretend-2b", tmp_path / "set.jsonl", "--ask", "change", "--keep-choices", "--base", f"http://127.0.0.1:{server.server_port}/v1", "--out", tmp_path)
+    server.shutdown()
+    row = json.loads((tmp_path / "pretend-2b-change-set.jsonl").read_text().splitlines()[1])
+    choice, answer = server.RequestHandlerClass.seen[-2:]
+    assert [row["choices"][0]["messages"], row["spoken"][0]["messages"]] == [choice["messages"], answer["messages"]]
+    run("make_data.py", "records", tmp_path / "pretend-2b-change-set.jsonl", tmp_path / "data", "--count", "100", "--answers", "100")
+    kept = [json.loads(line) for line in (tmp_path / "data/train.jsonl").read_text().splitlines()]
+    assert {r["kind"]: json.loads(r["messages"][-1]["content"]).get("say") for r in kept} == {"ask": None, "say_ask": plan["say"]}
+
+
+@pytest.mark.parametrize("answer, said, flaw", [
+    ("<say>Säbelzahn? Kenn ich.</say><show>Kenn ich.</show><mood>smug</mood>", "Kennst du Tiger?", []),
+    ("<say></say><show>Weiß ich nicht.</show><mood>neutral</mood>", "Wie spät ist es?", ["nothing said"]),
+    ("<say>Rück mal in die Mitte unten.</say><show>Mitte.</show><mood>smug</mood>", "Rück mal in die Mitte unten.", ["said back"]),
+    ('{"say": "Satz eins Auskunft, Satz zwei ein konkreter, unverschämter Spruch.", "show": "Na.", "mood": "smug"}', "Hallo du.", ["instruction said"])])
+def test_badly_formed_answers_are_seen(answer, said, flaw):
+    script = f"import sys; sys.path.insert(0, {str(HERE)!r}); from speech import flaws; print(flaws({answer!r}, {said!r}))"
+    assert subprocess.run([sys.executable, "-c", script], capture_output=True, text=True).stdout.strip() == str(flaw)
+
+
 TRAINING = Path.home() / "omlx-test-models/ft/train/bin/python"
 
 

@@ -3,7 +3,8 @@
 
 Usage: make_data.py scenes OUT.jsonl --each N [--seed 1]             the teacher writes N scenes in the shares of KINDS, in the form of our test sets
        make_data.py records ANSWERED.jsonl… OUT_FOLDER --count 100   from evaluate.py --keep-choices: right ones, clean ones, in the wanted shares; writes train.jsonl and valid.jsonl
-In between: evaluate.py TEACHER SCENES.jsonl --ask change --any-size --keep-choices --choices-only --out …
+       with --answers 100 it adds as many spoken answers in the shares of SAY; the first trial had none, and the model forgot how to speak (speech.py)
+In between: evaluate.py TEACHER SCENES.jsonl --ask change --any-size --keep-choices --out …          (--choices-only if no answers are wanted)
 Side effects: "scenes" asks TEACHER at BASE (environment; default omlx on this Mac, key from ~/.config/omlx/.env), four questions at once; both write only the files that are named.
 The teacher is Qwen4-35B-A3B (Apache 2.0), locally. No sentence in the data was written by Claude; the kinds, the subjects and the shares below were.
 """
@@ -51,6 +52,7 @@ KINDS = {
 }
 FIELDS = {"write_game": ("said", "exact"), "write_user": ("said", "exact"), "misheard": ("said", "exact"), "write_that": ("first", "said", "exact"), "change": ("target", "said", "new_text", "exact"),
           "delete_one": ("target", "said"), "delete_place": ("target", "said"), "ask": ("target", "said", "exact")}
+SAY = {"chat": 24, "setting": 18, "idiom": 16, "ask": 14, "first": 8, "write_game": 4, "write_user": 4, "change": 4, "delete_one": 4, "ask_unknown": 4}          # shares in 100 spoken answers
 EXTRA = {"write_that": 2.5, "ask_unknown": 3, "setting": 3, "idiom": 1.5, "chat": 1.5, "misheard": 1.5}          # more scenes where few come through (probe of 2026-12-31)
 LEFTOVER = re.compile(r"\b(exact|target|said|json|null|new_text)\b", re.I)          # the teacher writes the names of the fields into a sentence now and then
 REQUEST = re.compile(r"\b(merk|notier|notiz|zettel|speicher|schreib|halt|behalt|vermerk|remember|note|write|save|keep|jot)\w*", re.I)
@@ -144,13 +146,28 @@ def scenes(out: Path, each: int, seed: int, only: list[str]) -> None:
     print(f"{len(made)} of {len(jobs)} scenes hold together:", dict(collections.Counter(s["turns"][-1]["intent"] for s in made)), "| tokens per scene", sum(USED) // max(1, len(USED)))
 
 
-def records(answered: list[Path], folder: Path, count: int) -> None:
-    """The last turn of every scene that the teacher got right, as a chat whose last message is the choice."""
-    kept, seen = collections.defaultdict(list), set()
+def spoken(row: dict, teacher: str) -> dict | None:
+    """What the teacher said, if it said it at the first try, about a turn that went right, and in good form."""
+    from speech import flaws, parts          # needs the frozen harness
+    if not row["right"] or row["error"] or row["false_claim"] or len(row.get("spoken", [])) != 1:
+        return None
+    answer = row["spoken"][0]["answer"]
+    if flaws(answer, row["said"]) or not all(parts(answer)) or FOREIGN.search(answer) or LEFTOVER.search(" ".join(parts(answer))):
+        return None
+    return {"messages": [*row["spoken"][0]["messages"], {"role": "assistant", "content": json.dumps(json.loads(answer), ensure_ascii=False)}],
+            "kind": f"say_{row['intent']}", "lang": row["lang"], "id": f"{row['id']}-{row['turn']}", "teacher": teacher}
+
+
+def records(answered: list[Path], folder: Path, count: int, answers: int = 0) -> None:
+    """The last turn of every scene that the teacher got right, as a chat whose last message is the choice; with answers also what it said."""
+    kept, seen, said_before = collections.defaultdict(list), set(), set()
     total, spoiled = collections.Counter(), collections.Counter()
     for file in answered:
         head, *rows = [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines()]
         for row in rows:
+            if answers and row["said"].casefold() not in said_before and (talk := spoken(row, head["model"])):
+                said_before.add(row["said"].casefold())
+                kept[talk["kind"]].append(talk)
             if row["intent"] == "first":
                 continue
             total[row["intent"]] += 1
@@ -187,8 +204,8 @@ def records(answered: list[Path], folder: Path, count: int) -> None:
                 clean[kind].append(record)
     probe.unlink(missing_ok=True)
     dice, train, valid, short = random.Random(0), [], [], {}
-    for kind, (share, *_) in KINDS.items():
-        want, some = round(share * count / 100), clean[kind]
+    for kind, want in [(k, round(share * count / 100)) for k, (share, *_) in KINDS.items()] + [(f"say_{k}", round(share * answers / 100)) for k, share in SAY.items() if answers]:
+        some = clean[kind]
         dice.shuffle(some)
         train += some[:want]
         valid += some[want:want + 2]
@@ -208,9 +225,10 @@ if __name__ == "__main__":
     parser.add_argument("--each", type=int, default=2)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--only", nargs="*", default=[], choices=list(KINDS), help="only scenes of these kinds")
-    parser.add_argument("--count", type=int, default=100)
+    parser.add_argument("--count", type=int, default=100, help="choices")
+    parser.add_argument("--answers", type=int, default=0, help="spoken answers on top")
     to = parser.parse_args()
     if to.what == "scenes":
         scenes(to.files[0], to.each, to.seed, to.only)
     else:
-        records(to.files[:-1], to.files[-1], to.count)
+        records(to.files[:-1], to.files[-1], to.count, to.answers)

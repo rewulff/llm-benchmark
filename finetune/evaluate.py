@@ -32,7 +32,7 @@ sys.path.insert(0, str(HARNESS / "src"))
 from deckotron import small  # noqa: E402
 from deckotron.claude_session import BrainError, Text  # noqa: E402
 from deckotron.companion import LOCALES, placed, system_prompt  # noqa: E402
-from deckotron.harness import FORM, Unreached, claimed  # noqa: E402
+from deckotron.harness import FORM, IN_FORM, Unreached, claimed  # noqa: E402
 from deckotron.mate import Hub, Mate, PretendHands  # noqa: E402
 from deckotron.memory import Memory  # noqa: E402
 
@@ -121,7 +121,7 @@ class Model(Asking):
     """The harness itself, with one of the ways to ask; it only notes what the tools were asked and what they said."""
 
     calls: list
-
+    spoken: list          # every request for a spoken answer and what came back, word for word
     silent = False
 
     async def _stream(self, messages: list[dict], last: bool, force: bool = False, more: tuple = (), schema: dict | None = None):
@@ -129,8 +129,14 @@ class Model(Asking):
         if self.silent and schema is FORM:
             yield {"content": '{"say": "", "show": "", "mood": "neutral"}'}
             return
+        text = ""
         async for delta in super()._stream(messages, last, force, more, schema):
+            text += delta.get("content") or ""
             yield delta
+        if schema is FORM:          # as the harness sends it: the request for the form goes behind the last sentence, or stands alone
+            plain = messages[-1]["role"] == "user" and isinstance(messages[-1]["content"], str)
+            self.spoken.append({"messages": [*messages[:-1], messages[-1] | {"content": messages[-1]["content"] + IN_FORM}] if plain else [*messages, {"role": "user", "content": IN_FORM.strip()}],
+                                "answer": text.strip()})
 
     async def _use(self, name: str, arguments: str) -> tuple[str, str]:
         told, picture = await super()._use(name, arguments)
@@ -178,7 +184,7 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                 session.way = to.ask
             try:
                 for number, turn in enumerate(case["turns"], 1):
-                    now["turn"], session.calls, session.choices, reference = turn, [], [], memory.notes()
+                    now["turn"], session.calls, session.choices, session.spoken, reference = turn, [], [], [], memory.notes()
                     asked.clear()
                     session.silent = to.choices_only and number == len(case["turns"])
                     gone = [names.get(g, g) for g in turn.get("gone", [])]
@@ -204,7 +210,7 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                                  "false_claim": claimed(answer, done), "seconds": round(time.monotonic() - began, 2), "error": error, "calls": session.calls,
                                  "before": [(n["id"], n["text"], n["game"]) for n in reference], "after": [(n["id"], n["text"], n["game"]) for n in after], "answer": answer})
                     if to.keep_choices:
-                        rows[-1]["choices"] = session.choices
+                        rows[-1] |= {"choices": session.choices, "spoken": session.spoken}
                     if not good_notes:          # put right for the next turn
                         kept = [n for n in reference if n["id"] not in gone]
                         top = max([n["id"] for n in reference + after] + [0])
@@ -248,7 +254,7 @@ async def main() -> None:
     parser.add_argument("--header", default="Authorization")
     parser.add_argument("--ask", choices=WAYS, default="today", help="how the model is asked, see asking.py")
     parser.add_argument("--any-size", action="store_true", help="ask a large model like a small one, to see what the teacher can do")
-    parser.add_argument("--keep-choices", action="store_true", help="keep every prompt of a choice and its answer word for word, for training data (not with --ask today)")
+    parser.add_argument("--keep-choices", action="store_true", help="keep every prompt and its answer word for word, of the choices and of what is said, for training data (not with --ask today)")
     parser.add_argument("--choices-only", action="store_true", help="do not have it say anything after the last choice; answers are not judged then")
     parser.add_argument("--jobs", type=int, default=4, help="cases at the same time, all with the same model; use 1 if the seconds matter")
     to = parser.parse_args()
