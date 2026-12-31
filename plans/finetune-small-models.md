@@ -58,12 +58,12 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **Test sets and baseline done on 2026-12-31**, see `finetune/README.md`. The old gate does not fit the new questions; **rwu wants a new one**: as good as the bar (Bolt, E4B) on the same questions.
    The figures are set after 1a, because the count changes.
 
-   **A step back (rwu, 2026-12-31), proposed order.** For the third time what looked like a weakness of the model was partly the way we ask (our line about the running game, the harness of the night,
-   now `remember`). So nothing is trained and nothing patched before these are settled:
-   - 1a. **What is right?** Four answers: note it, offer to note it, answer from the notes, leave it; and which mistake costs what (a wrong note more than a needless question). rwu decides, then the sets are relabelled.
-   - 1b. **The way of asking, once and for all models:** today's tools against clear names with a way to read, against two small steps (what is wanted, then which note). Development sets.
-   - 1c. **The teacher on the same questions** (Qwen4-35B-A3B). What it cannot do, it cannot teach.
-   - 1d. **Then decide about training.** Only what E4B can and E2B cannot after 1b is a case for it, perhaps correcting and deleting. If nothing is left, "the harness was enough" is the result.
+   **A step back (rwu, 2026-12-31).** What is right and which mistake costs what: decided by rwu, in `evaluate.py`. Five ways to ask, compared on four small models: `finetune/README.md`. It confirms
+   the article "Die drei Währungen der KI-Intelligenz" (wulffit.de, 2026-08-04): size, instruction, thinking. The article does not know training, so the question of this topic is now:
+   **once the instruction is settled, can training stand in for size, and at what price?**
+   **The trial (go from rwu, 2026-12-31):** the instruction stays as it is for all models (way `change`). E2B has 57 of 88 on the development sets with it, E4B 75, the teacher 84. 100 records of the
+   teacher. **It goes on only if E2B then gets at least 63**, a third of the gap; else the result is "with models this small, buy size, not training". If it does: 300 and 1,000 records, 3 seeds, the
+   final sets, then Qwen3.5 2B. Thinking is left out: it costs time with every answer, and the Deck has none.
 2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
    least 76 % (26/34) and notes in a longer talk at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
    1,000 examples, we stop and write down why.
@@ -116,6 +116,7 @@ What is worth doing, in a session of its own (`ppl-enhancer#470`): Qwen3-VL-4B (
 
 ## Where the result goes
 
+- A follow-up article on wulffit.de (rwu, 2026-12-31): does training belong into the triangle? rwu's idea for the picture at the top: an old PC with a bandana, skipping rope, a gym in the background.
 - Here: `finetune/` with recipe, data tools, test sets of Deck-o-Tron and the results per run; a finding in `README.md`.
 - `lib/local-llm/MODELLWAHL.md`: a short rule when to train, when to change the harness, when to take the next larger model.
 - Deck-o-Tron: `docs/local-models.md`, for users: which model for which computer, how to set it and the server up, what it is bad at.

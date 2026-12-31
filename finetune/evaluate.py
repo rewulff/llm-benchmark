@@ -32,7 +32,7 @@ sys.path.insert(0, str(HARNESS / "src"))
 from deckotron import small  # noqa: E402
 from deckotron.claude_session import BrainError, Text  # noqa: E402
 from deckotron.companion import LOCALES, placed, system_prompt  # noqa: E402
-from deckotron.harness import Unreached, claimed  # noqa: E402
+from deckotron.harness import FORM, Unreached, claimed  # noqa: E402
 from deckotron.mate import Hub, Mate, PretendHands  # noqa: E402
 from deckotron.memory import Memory  # noqa: E402
 
@@ -122,6 +122,16 @@ class Model(Asking):
 
     calls: list
 
+    silent = False
+
+    async def _stream(self, messages: list[dict], last: bool, force: bool = False, more: tuple = (), schema: dict | None = None):
+        """With --choices-only nothing is said after the last choice: the answer is not asked for and not judged."""
+        if self.silent and schema is FORM:
+            yield {"content": '{"say": "", "show": "", "mood": "neutral"}'}
+            return
+        async for delta in super()._stream(messages, last, force, more, schema):
+            yield delta
+
     async def _use(self, name: str, arguments: str) -> tuple[str, str]:
         told, picture = await super()._use(name, arguments)
         self.calls.append((name, arguments, told[:300]))
@@ -168,8 +178,9 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                 session.way = to.ask
             try:
                 for number, turn in enumerate(case["turns"], 1):
-                    now["turn"], session.calls, reference = turn, [], memory.notes()
+                    now["turn"], session.calls, session.choices, reference = turn, [], [], memory.notes()
                     asked.clear()
+                    session.silent = to.choices_only and number == len(case["turns"])
                     gone = [names.get(g, g) for g in turn.get("gone", [])]
                     began, error, answer = time.monotonic(), "", ""
                     try:
@@ -192,6 +203,8 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                                  "notes_right": good_notes, "answer_right": good_answer, "wants_change": wants, "asked": list(asked),
                                  "false_claim": claimed(answer, done), "seconds": round(time.monotonic() - began, 2), "error": error, "calls": session.calls,
                                  "before": [(n["id"], n["text"], n["game"]) for n in reference], "after": [(n["id"], n["text"], n["game"]) for n in after], "answer": answer})
+                    if to.keep_choices:
+                        rows[-1]["choices"] = session.choices
                     if not good_notes:          # put right for the next turn
                         kept = [n for n in reference if n["id"] not in gone]
                         top = max([n["id"] for n in reference + after] + [0])
@@ -235,6 +248,8 @@ async def main() -> None:
     parser.add_argument("--header", default="Authorization")
     parser.add_argument("--ask", choices=WAYS, default="today", help="how the model is asked, see asking.py")
     parser.add_argument("--any-size", action="store_true", help="ask a large model like a small one, to see what the teacher can do")
+    parser.add_argument("--keep-choices", action="store_true", help="keep every prompt of a choice and its answer word for word, for training data (not with --ask today)")
+    parser.add_argument("--choices-only", action="store_true", help="do not have it say anything after the last choice; answers are not judged then")
     parser.add_argument("--jobs", type=int, default=4, help="cases at the same time, all with the same model; use 1 if the seconds matter")
     to = parser.parse_args()
     if to.key_file:                                  # like bench/key.py: the key alone, or a line NAME=key

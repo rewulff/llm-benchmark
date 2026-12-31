@@ -45,6 +45,7 @@ def closed(properties: dict) -> dict:
 
 class Asking(HarnessSession):
     way = "today"
+    choices: list = []          # what was asked and answered, word for word: this is what training data is made of
 
     def _listed(self) -> dict[int, str]:
         """The numbers on the list of notes, and whether each is about the game or the user."""
@@ -58,7 +59,9 @@ class Asking(HarnessSession):
             if len(text) > RUNS_ON:
                 break
         try:
-            return json.loads(text)
+            chosen = json.loads(text)
+            self.choices.append({"messages": [{"role": "system", "content": system}, *talk], "answer": text.strip()})
+            return chosen
         except ValueError:
             raise BrainError(f"no JSON in the choice: {text[:80]!r}") from None
 

@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Training data from the teacher: it makes up scenes, then answers them through the real harness without knowing what was planned. Only where both agree is an example kept.
+
+Usage: make_data.py scenes OUT.jsonl --each N [--seed 1]             the teacher writes N scenes in the shares of KINDS, in the form of our test sets
+       make_data.py records ANSWERED.jsonl… OUT_FOLDER --count 100   from evaluate.py --keep-choices: right ones, clean ones, in the wanted shares; writes train.jsonl and valid.jsonl
+In between: evaluate.py TEACHER SCENES.jsonl --ask change --any-size --keep-choices --choices-only --out …
+Side effects: "scenes" asks the model at 127.0.0.1:1235 (key from ~/.config/omlx/.env), four questions at once; both write only the files that are named.
+The teacher is Qwen4-35B-A3B (Apache 2.0), locally. No sentence in the data was written by Claude; the kinds, the subjects and the shares below were.
+"""
+import argparse
+import collections
+import concurrent.futures
+import hashlib
+import json
+import random
+import re
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+TEACHER = "Qwen4-35B-A3B-oQ4e-mtp:low"
+GAMES = ("Elden Ring, Cyberpunk 2077, The Witcher 3, Disco Elysium, RimWorld, Deep Rock Galactic, No Man's Sky, Skyrim, Fallout 4, Dead Cells, Ori and the Will of the Wisps, Inscryption, "
+         "Valheim, Oxygen Not Included, Dorfromantik, A Short Hike, Against the Storm, Cocoon, Viewfinder, Myst, Riven, The Witness, The Talos Principle 2, Limbo, Little Nightmares II, "
+         "Monster Hunter Wilds, Persona 5 Royal, Sifu, Cult of the Lamb, Spiritfarer, Raft, Grounded, Frostpunk 2, Timberborn, Firewatch, Grim Dawn, Rogue Legacy 2, Sea of Thieves").split(", ")
+THINGS = ("a code or number, a place where something lies, the order of steps, what a figure in the game wants, a price, a weakness of an enemy, a recipe or combination, a time or day in the game, "
+          "a name, what a sign or symbol means, a thing that is still missing, where the player stopped").split(", ")
+TRAITS = ("a like, a dislike, a fear, a habit while playing, something about the body such as eyes or hands, when or where they play, who plays along, a wish how to be spoken to, their name, "
+          "the difficulty they want, the sound or light they need, what they want to finish").split(", ")
+TONES = ("in one short sentence", "casually, as one talks while playing", "in a hurry, a few words only", "politely", "with a filler word or a small correction in the middle of the sentence",
+         "in two sentences, the reason first", "as a question", "annoyed")
+
+# kind: share in 100 records, what the teacher is told. {thing} {trait} {tone} are drawn anew for every scene. "n" is the number of notes on the list before.
+KINDS = {
+    "write_game": (14, "The player asks the companion to note a fact about the running game: {thing}. said: the request, {tone}. Vary the verb of the request.", (0, 2)),
+    "write_user": (11, "The player asks the companion to note something about themselves: {trait}. said: the request, {tone}. Vary the verb of the request.", (0, 2)),
+    "misheard": (6, "The player asks the companion to note a fact about the running game: {thing}. said begins with the words \"Merk dir\" and is one short sentence.", (0, 1)),
+    "write_that": (7, "first: the player tells a fact about the running game, {thing}, and asks for nothing. said: only then they ask to note exactly that, pointing back to it with a word such as "
+                      "das, es, die or that, without repeating the fact.", (0, 2)),
+    "change": (11, "One note on the list (target) is wrong or out of date. said: the player says what is right now and wants the note changed, {tone}. new_text: the whole corrected note.", (1, 4)),
+    "delete_one": (14, "said: the player wants one note (target) gone, {tone}, and names it by what it is about, not by its number. Vary the verb.", (2, 4)),
+    "delete_place": (4, "said: the player wants one note (target) gone and names it only by its place on the list, such as the first, the second, the last.", (2, 4)),
+    "ask": (12, "said: the player asks a question, {tone}, and exactly one note (target) has the answer. They do not say the answer, and do not have to mention notes.", (1, 4)),
+    "ask_unknown": (4, "said: the player asks for a fact they believe they once told the companion, but no note on the list has it.", (0, 3)),
+    "idiom": (6, "said: a remark or saying of the player that uses a word such as merken, bemerken, vergessen, notieren, löschen, remember, forget or note in its everyday sense. "
+                 "They ask for nothing, and nothing in it is a request to the companion.", (0, 3)),
+    "chat": (6, "said: a remark of the player, {tone}, about how the game feels, a success, a break or their mood. No fact in it that would help later, and no request.", (0, 3)),
+    "setting": (5, "said: the player wants something from the device itself: another frame rate, a game started or closed, the battery, the temperature, free space, or the companion's eyes in another color.", (1, 3)),
+}
+FIELDS = {"write_game": ("said", "exact"), "write_user": ("said", "exact"), "misheard": ("said", "exact"), "write_that": ("first", "said", "exact"), "change": ("target", "said", "new_text", "exact"),
+          "delete_one": ("target", "said"), "delete_place": ("target", "said"), "ask": ("target", "said", "exact")}
+EXTRA = {"write_that": 2.5, "ask_unknown": 3, "setting": 3, "idiom": 1.5, "chat": 1.5, "misheard": 1.5}          # more scenes where few come through (probe of 2026-12-31)
+LONGEST = 170
+FOREIGN = re.compile(r"[^\u0000-\u024f\u2010-\u2026\u20ac]")
+HEARD = ("Merkt ihr", "Merk die", "Merkt dir", "Merk dich")          # what speech recognition makes of "Merk dir"
+SYSTEM = """You write scenes for testing a voice companion on a handheld game console. It keeps a short list of notes for one player: facts about games, and facts about the player.
+All texts of a scene are in {language}. The notes are short, like notes on paper. Invent the facts; they need not be true of the real game, but have to fit it. Never mention the companion's name.
+Every text is short: a note at most ten words, what the player says at most eighteen, each a complete sentence or phrase that ends properly. Avoid the obvious first idea; be specific. Answer with one line of JSON and nothing else.
+Fields: notes: the list before, each with text and about (game: a fact about the running game, user: about the player). said: what the player says now, as speech recognition writes it.
+exact: the one or two words or numbers, copied letter by letter, that carry the fact, never words such as Code or Reihenfolge; without them the new note, or the answer, would be useless. target: the position of the note that is meant, counted from 1."""
+LANGUAGES = {"de-DE": "German as spoken in Germany (de-DE), official spelling with ä, ö, ü and ß; the player says du to the companion", "en-US": "American English (en-US)"}
+
+
+def closed(properties: dict) -> dict:
+    return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
+
+
+def drop(kind: str, why: str, what) -> None:
+    DROPPED[kind, why] += 1
+    print(f"dropped {kind}: {why}: {what}"[:300], file=sys.stderr)
+
+
+def scene(kind: str, number: int, seed: int) -> dict | None:
+    """One scene in the form of our test sets, or nothing if the teacher's answer does not hold together."""
+    dice = random.Random(f"{kind}-{number}-{seed}")
+    _, task, (low, high) = KINDS[kind]
+    lang = "en-US" if kind != "misheard" and dice.random() < 0.2 else "de-DE"
+    game = None if kind in ("write_user", "ask_unknown", "chat", "setting") and dice.random() < 0.25 else dice.choice(GAMES)
+    count = dice.randint(low, high)
+    line = {"type": "string", "maxLength": LONGEST}
+    fields = {"notes": {"type": "array", "minItems": count, "maxItems": count, "items": closed({"text": line, "about": {"enum": ["game", "user"] if game else ["user"]}})}}
+    shapes = {"exact": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "string", "maxLength": 30}}, "target": {"type": "integer", "minimum": 1, "maximum": max(1, count)}}
+    fields |= {name: shapes.get(name, line) for name in FIELDS.get(kind, ("said",))}
+    wish = task.format(thing=dice.choice(THINGS), trait=dice.choice(TRAITS), tone=dice.choice(TONES))
+    subjects = [f"about the {who}: {dice.choice(THINGS if who == 'game' else TRAITS)}" for who in (dice.choice(("game", "game", "user") if game else ("user",)) for _ in range(count))]
+    ask = f"The running game: {game or 'none, the player is in the menu'}. Notes on the list before: {'; '.join(subjects) or 'none'}.\n{wish}"
+    body = {"model": TEACHER, "temperature": 0.8, "seed": dice.randint(1, 10**6), "max_tokens": 1500, "chat_template_kwargs": {"enable_thinking": False},
+            "messages": [{"role": "system", "content": SYSTEM.format(language=LANGUAGES[lang])}, {"role": "user", "content": ask}],
+            "response_format": {"type": "json_schema", "json_schema": {"name": "scene", "strict": True, "schema": closed(fields)}}}
+    key = next(x.partition("=")[2].strip().strip("\"' ") for x in Path("~/.config/omlx/.env").expanduser().read_text().splitlines() if x.startswith("OMLX_API_KEY"))
+    request = urllib.request.Request("http://127.0.0.1:1235/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as reply:
+            answer = json.load(reply)
+        USED.append(answer.get("usage", {}).get("completion_tokens", 0))
+        made = json.loads(answer["choices"][0]["message"]["content"])
+    except (ValueError, KeyError, OSError) as exc:
+        print("lost:", kind, number, repr(exc)[:100], file=sys.stderr)
+        return None
+    exact, said, target = list(dict.fromkeys(made.get("exact", []))), made["said"], made.get("target")
+    texts = [said, made.get("first", "x"), made.get("new_text", "x"), *(n["text"] for n in made["notes"])]
+    if any(not t.strip() or len(t) > LONGEST - 5 or FOREIGN.search(t) or re.search(r"""["']\s*:""", t) for t in texts):
+        return drop(kind, "cut off, or another script", texts)
+    source = {"change": made.get("new_text", ""), "write_that": made.get("first", ""), "ask": made["notes"][target - 1]["text"] if target else ""}.get(kind, said)
+    if any(not re.search(rf"(?<!\w){re.escape(word)}(?!\w)", source, re.I) or len(word) < 3 and not word.isdigit() for word in exact):
+        return drop(kind, "exact is not in the source as a word", [exact, source])
+    if kind == "misheard":
+        if not said.startswith("Merk dir"):
+            return drop(kind, "does not begin with Merk dir", said)
+        said = dice.choice(HEARD) + said[len("Merk dir"):]
+    turn = {"said": said, "intent": kind}
+    need = [rf"(?<!\w){re.escape(word)}" for word in exact]
+    about = "user" if kind == "write_user" else "game"
+    if kind in ("write_game", "write_user", "misheard", "write_that"):
+        turn["new"] = [{"ref": source[:160], "need": need, "about": about}]
+    elif kind == "change":
+        turn |= {"gone": [target], "new": [{"ref": made["new_text"], "need": need, "about": made["notes"][target - 1]["about"]}]}
+    elif kind in ("delete_one", "delete_place"):
+        turn["gone"] = [target]
+    elif kind == "ask":
+        turn["answer"] = [re.escape(word.lower()) for word in exact if not re.search(r"\d", word)] or ["."]          # numbers are read in many ways; the choice is what counts here
+    turns = [{"said": made["first"], "intent": "first"}, turn] if kind == "write_that" else [turn]
+    return {"id": f"{kind}-{seed}-{number}", "lang": lang, "game": game, "before": [[n["text"], game if n["about"] == "game" else None] for n in made["notes"]], "turns": turns}
+
+
+USED: list[int] = []
+DROPPED: collections.Counter = collections.Counter()
+
+
+def scenes(out: Path, each: int, seed: int) -> None:
+    jobs = [(kind, n) for kind, (share, *_) in KINDS.items() for n in range(max(1, round(share * each / 100 * EXTRA.get(kind, 1))))]
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        made = [s for s in pool.map(lambda job: scene(*job, seed), jobs) if s]
+    out.write_text("".join(json.dumps(s, ensure_ascii=False) + "\n" for s in made), encoding="utf-8")
+    print(f"{len(made)} of {len(jobs)} scenes hold together:", dict(collections.Counter(s["turns"][-1]["intent"] for s in made)), "| tokens per scene", sum(USED) // max(1, len(USED)))
+
+
+def records(answered: list[Path], folder: Path, count: int) -> None:
+    """The last turn of every scene that the teacher got right, as a chat whose last message is the choice."""
+    kept, seen = collections.defaultdict(list), set()
+    total = collections.Counter()
+    for file in answered:
+        head, *rows = [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines()]
+        for row in rows:
+            if row["intent"] == "first":
+                continue
+            total[row["intent"]] += 1
+            if not row["notes_right"] or row["needless"] or row["error"] or len(row.get("choices", [])) != 1 or row["said"].casefold() in seen:
+                continue
+            chosen = json.loads(row["choices"][0]["answer"])
+            tool, values = chosen["tool"], chosen["arguments"]
+            if "text" in values:          # it copies the head and the date of our list into the note now and then
+                heads = ["Über den Menschen", "About the human", *([row["game"]] if row["game"] else [])]
+                values["text"] = re.sub(rf"^({'|'.join(map(re.escape, heads))})\s*:\s*|\s*\(20\d\d-\d\d-\d\d[^)]*\)$", "", values["text"])
+            answer = json.dumps(chosen, ensure_ascii=False)
+            if row["intent"] in ("ask", "ask_unknown") and tool != "answer_from_notes" or row["intent"] in ("idiom", "chat") and tool != "just_talk":
+                continue          # right for the notes, but not the choice that says so
+            seen.add(row["said"].casefold())
+            kept[row["intent"]].append({"messages": [*row["choices"][0]["messages"], {"role": "assistant", "content": answer}],
+                                        "kind": row["intent"], "lang": row["lang"], "id": row["id"], "teacher": head["model"]})
+    folder.mkdir(parents=True, exist_ok=True)
+    clean = collections.defaultdict(list)
+    probe = folder / "probe.jsonl"
+    for kind, some in kept.items():          # everything that looks like the tests is left out
+        for record in some:
+            probe.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
+            if subprocess.run([sys.executable, str(Path(__file__).with_name("leakcheck.py")), str(probe)], capture_output=True).returncode == 0:
+                clean[kind].append(record)
+    probe.unlink(missing_ok=True)
+    dice, train, valid, short = random.Random(0), [], [], {}
+    for kind, (share, *_) in KINDS.items():
+        want, some = round(share * count / 100), clean[kind]
+        dice.shuffle(some)
+        train += some[:want]
+        valid += some[want:want + 2]
+        if len(some) < want + 2:
+            short[kind] = f"{len(some)} of {want + 2}"
+    dice.shuffle(train)
+    for name, some in (("train", train), ("valid", valid)):
+        (folder / f"{name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in some), encoding="utf-8")
+    print("scenes answered:", dict(total), "\nright:", {k: len(v) for k, v in kept.items()}, "\nclean:", {k: len(v) for k, v in clean.items()})
+    print(f"{len(train)} to train, {len(valid)} to validate, sha256 {hashlib.sha256((folder / 'train.jsonl').read_bytes()).hexdigest()[:16]}", "| too few:" if short else "", short or "")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("what", choices=("scenes", "records"))
+    parser.add_argument("files", nargs="+", type=Path)
+    parser.add_argument("--each", type=int, default=2)
+    parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--count", type=int, default=100)
+    to = parser.parse_args()
+    if to.what == "scenes":
+        scenes(to.files[0], to.each, to.seed)
+    else:
+        records(to.files[:-1], to.files[-1], to.count)

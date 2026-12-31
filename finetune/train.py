@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Train an adapter (LoRA) on our records and keep everything that is needed to do it again.
+
+Usage: train.py BASE DATA_FOLDER RUN_FOLDER [--epochs 3] [--rate 1e-4] [--rank 16] [--scale 2] [--layers -1] [--seed 0]
+Runs in the environment ~/omlx-test-models/ft/train (mlx-lm 0.32.2). Side effects: writes RUN_FOLDER (adapter, log, run.json) and refuses if it is there; the GPU is busy and about 20 GB of memory are used.
+Stops before the training if the leak check finds anything, or if a record is longer than --length: mlx-lm would cut its end off, and that is where the answer stands.
+"""
+import argparse
+import hashlib
+import importlib.metadata as versions
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+parser.add_argument("base", type=Path)
+parser.add_argument("data", type=Path)
+parser.add_argument("run", type=Path)
+parser.add_argument("--epochs", type=float, default=3)
+parser.add_argument("--rate", type=float, default=1e-4)
+parser.add_argument("--rank", type=int, default=16)
+parser.add_argument("--scale", type=float, default=2.0, help="how strongly the adapter counts; mlx-lm's own default is 20")
+parser.add_argument("--layers", type=int, default=-1, help="how many layers from the end, -1 for all")
+parser.add_argument("--length", type=int, default=4096)
+parser.add_argument("--seed", type=int, default=0)
+to = parser.parse_args()
+if to.run.exists():
+    sys.exit(f"{to.run} is there already")
+files = {name: to.data / f"{name}.jsonl" for name in ("train", "valid")}
+if subprocess.run([sys.executable, str(HERE / "leakcheck.py"), *map(str, files.values())]).returncode:
+    sys.exit("the leak check found something, nothing was trained")
+
+from transformers import AutoTokenizer  # noqa: E402
+
+tokenizer = AutoTokenizer.from_pretrained(to.base)
+records = [json.loads(line) for line in files["train"].read_text(encoding="utf-8").splitlines()]
+lengths = sorted(len(tokenizer.apply_chat_template(r["messages"], return_dict=False)) for f in files.values() for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()))
+print(f"{len(records)} records, tokens: shortest {lengths[0]}, median {lengths[len(lengths) // 2]}, longest {lengths[-1]}")
+if lengths[-1] > to.length:
+    sys.exit(f"a record has {lengths[-1]} tokens, --length is {to.length}: its answer would be cut off")
+steps = round(len(records) * to.epochs)
+config = {"model": str(to.base), "train": True, "data": str(to.data), "adapter_path": str(to.run / "adapter"), "fine_tune_type": "lora", "mask_prompt": True, "batch_size": 1,
+          "grad_accumulation_steps": 4, "iters": steps, "learning_rate": to.rate, "num_layers": to.layers, "lora_parameters": {"rank": to.rank, "scale": to.scale, "dropout": 0.0},
+          "max_seq_length": to.length, "grad_checkpoint": True, "val_batches": -1, "steps_per_eval": max(1, len(records) // 2), "steps_per_report": 10, "save_every": len(records), "seed": to.seed}
+to.run.mkdir(parents=True)
+(to.run / "config.json").write_text(json.dumps(config, indent=1))          # JSON is YAML as well
+began = time.time()
+with (to.run / "log.txt").open("w") as log:
+    done = subprocess.Popen([str(Path(sys.executable).with_name("mlx_lm.lora")), "-c", str(to.run / "config.json")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    for line in done.stdout:
+        log.write(line)
+        log.flush()
+        if "Val loss" in line or "rror" in line or "Trainable" in line:
+            print(line.strip(), flush=True)
+info = {"base": str(to.base), "base_sha256_of_config": hashlib.sha256((to.base / "config.json").read_bytes()).hexdigest()[:16], "data": str(to.data),
+        "data_sha256": {k: hashlib.sha256(f.read_bytes()).hexdigest() for k, f in files.items()}, "records": len(records), "minutes": round((time.time() - began) / 60, 1),
+        "versions": {p: versions.version(p) for p in ("mlx", "mlx-lm", "transformers")}, "config": config, "exit": done.wait()}
+(to.run / "run.json").write_text(json.dumps(info, indent=1))
+print(f"exit {done.returncode}, {info['minutes']} minutes")
+sys.exit(done.returncode)
