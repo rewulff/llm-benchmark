@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Train an adapter (LoRA) on our records and keep everything that is needed to do it again.
 
-Usage: train.py BASE DATA_FOLDER RUN_FOLDER [--epochs 3] [--rate 1e-4] [--rank 16] [--scale 2] [--layers -1] [--seed 0]
+Usage: train.py BASE DATA_FOLDER RUN_FOLDER [--epochs 3] [--rate 1e-4] [--rank 16] [--scale 2] [--layers -1] [--save 100] [--seed 0]
+BASE may be the 4-bit model that is used later (make_model.py --form qat). Then the adapter must stay a file of its own: put into weights that lie on their grid already, it would be rounded away
+(research of 2026-12-31, see README). Trained are attention and MLP of every layer, as in Google's guide for Gemma 4; the rate rises for a tenth of the updates and then falls along a cosine.
+The first trial (results/2026-12-31-trial-100) had every linear layer and a constant rate.
 Runs in the environment ~/omlx-test-models/ft/train (mlx-lm 0.32.2). Side effects: writes RUN_FOLDER (adapter, log, run.json) and refuses if it is there; the GPU is busy.
 E2B with prompts of 3,400 tokens on an M4 Pro (2026-12-31): 12 s a step in 13 GB; the last 16 layers only, without gradient checkpointing: 6 s in 34 GB; all layers without it: 62 GB, not possible here.
 Working out the loss for the answer only was tried and saves no time.
@@ -28,6 +31,7 @@ parser.add_argument("--rank", type=int, default=16)
 parser.add_argument("--scale", type=float, default=2.0, help="how strongly the adapter counts; mlx-lm's own default is 20")
 parser.add_argument("--layers", type=int, default=-1, help="how many layers from the end, -1 for all")
 parser.add_argument("--length", type=int, default=4096)
+parser.add_argument("--save", type=int, default=100, help="keep the adapter every so many records")
 parser.add_argument("--seed", type=int, default=0)
 to = parser.parse_args()
 if to.run.exists():
@@ -45,9 +49,13 @@ print(f"{len(records)} records, tokens: shortest {lengths[0]}, median {lengths[l
 if lengths[-1] > to.length:
     sys.exit(f"a record has {lengths[-1]} tokens, --length is {to.length}: its answer would be cut off")
 steps = round(len(records) * to.epochs)
+TOGETHER = 4          # records per update
+updates = steps // TOGETHER
+KEYS = [f"self_attn.{k}_proj" for k in "qkvo"] + [f"mlp.{k}_proj" for k in ("gate", "up", "down")]
 config = {"model": str(to.base), "train": True, "data": str(to.data), "adapter_path": str(to.run / "adapter"), "fine_tune_type": "lora", "mask_prompt": True, "batch_size": 1,
-          "grad_accumulation_steps": 4, "iters": steps, "learning_rate": to.rate, "num_layers": to.layers, "lora_parameters": {"rank": to.rank, "scale": to.scale, "dropout": 0.0},
-          "max_seq_length": to.length, "grad_checkpoint": True, "val_batches": -1, "steps_per_eval": len(records), "steps_per_report": 10, "save_every": len(records), "seed": to.seed}
+          "grad_accumulation_steps": TOGETHER, "iters": steps, "learning_rate": to.rate, "num_layers": to.layers, "lora_parameters": {"keys": KEYS, "rank": to.rank, "scale": to.scale, "dropout": 0.0},
+          "lr_schedule": {"name": "cosine_decay", "warmup": max(1, updates // 10), "arguments": [to.rate, updates - max(1, updates // 10), to.rate / 20]},
+          "max_seq_length": to.length, "grad_checkpoint": True, "val_batches": -1, "steps_per_eval": to.save, "steps_per_report": 10, "save_every": to.save, "seed": to.seed}
 to.run.mkdir(parents=True)
 (to.run / "config.json").write_text(json.dumps(config, indent=1))          # JSON is YAML as well
 began = time.time()

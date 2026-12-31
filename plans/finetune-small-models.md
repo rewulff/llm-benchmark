@@ -67,9 +67,11 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **After the trial (rwu, 2026-12-31), in this order:** 1. update the inference stack (omlx, Splash, llama.cpp; backup, update, verify; agree with the PPLE session, it uses llama-server). Not before: the
    trial and its control have to run on the same versions. 2. The quick test: the same scenes with 4 requests at once, omlx against Splash (its limit in omlx is 2 now). 3. If the trial goes on, the untrained
    control is measured again on the new versions first.
-   **Result of the trial (2026-12-31):** passed, 71 of 88 in full precision (untrained 59) and 67 at 4 bits (untrained 49), E4B untrained 77. Small losses elsewhere. Table and caveats in `finetune/README.md`.
-   How far it goes on is for rwu to decide: broadly, if a usable brain for Deck-o-Tron can come out of it, else only what the questions and the article need.
-   **Another base to check first, not measured yet:** Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
+   **Result of the trial (2026-12-31):** passed, 71 of 88 in full precision (untrained 59) and 67 at 4 bits (untrained 49), E4B untrained 77. **Corrected the same evening:** the losses elsewhere are not small, the trained model speaks far worse (74 → 28 well formed answers of 88 in full precision, `finetune/speech.py`). Table and caveats in `finetune/README.md`.
+   How far it goes on (rwu, 2026-12-31): broadly, if a usable brain for Deck-o-Tron can come out of it, else only what the questions and the article need. Judged as "else": the small programme below.
+   **The small programme:** QAT weights measured first (done, they are the base now); the 100 records again with the new recipe; 300 records; two more seeds of the best recipe; one run on E4B; the final sets once.
+   If E4B gets 82 or more without losing elsewhere, the broad programme is talked about again.
+   **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the
    rounding. Before the next training: E2B QAT untrained, development sets, way `change`, in full precision and at 4 bits. `make_model.py` rounds to nvfp4, QAT was made for Q4_0 (blocks of 32), so it needs
    that form too. If 4 bits then lose clearly less than with the plain weights, QAT is the base for the rest and the trial's recipe is repeated on it once. Open: whether the gain survives a LoRA.

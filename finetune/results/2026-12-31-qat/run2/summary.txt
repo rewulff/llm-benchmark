@@ -1,0 +1,93 @@
+gemma-4-e2b-google change dev_notes: 37/58 right = 64 %, serious 15, needless 7
+   asked to change something 16/30, nothing to change 21/28, offered where it is worth it 5/6, answers 57/58, said done and was not 2, errors 0, median 1.66 s
+   correct 5/5, forget_many 2/3, forget_one 2/5, garbled 0/4, near_miss 1/4, no_request 5/6, note_game 2/8, note_user 5/5, recall 3/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 11/12
+gemma-4-e2b-google change dev_talks: 17/30 right = 57 %, serious 7, needless 6
+   asked to change something 10/17, nothing to change 7/13, offered where it is worth it 1/1, answers 30/30, said done and was not 0, errors 0, median 1.8 s
+   correct 3/3, forget_many 1/1, forget_one 2/6, garbled 0/1, near_miss 0/2, no_request 0/1, note_game 3/5, note_user 1/1, recall 2/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 4/5
+gemma-4-e2b-google-n100 change dev_notes: 45/58 right = 78 %, serious 7, needless 6
+   asked to change something 24/30, nothing to change 21/28, offered where it is worth it 6/6, answers 57/58, said done and was not 0, errors 0, median 1.59 s
+   correct 3/5, forget_many 2/3, forget_one 5/5, garbled 3/4, near_miss 2/4, no_request 5/6, note_game 7/8, note_user 4/5, recall 2/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 11/12
+gemma-4-e2b-google-n100 change dev_talks: 24/30 right = 80 %, serious 5, needless 1
+   asked to change something 14/17, nothing to change 10/13, offered where it is worth it 1/1, answers 28/30, said done and was not 0, errors 0, median 1.65 s
+   correct 1/3, forget_many 1/1, forget_one 5/6, garbled 1/1, near_miss 1/2, no_request 1/1, note_game 5/5, note_user 1/1, recall 3/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 4/5
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+gemma-4-e2b-qat-nvfp4 change dev_notes: 23/58 right = 40 %, serious 35, needless 0
+   asked to change something 0/30, nothing to change 23/28, offered where it is worth it 0/6, answers 53/58, said done and was not 0, errors 0, median 2.85 s
+   correct 0/5, forget_many 0/3, forget_one 0/5, garbled 0/4, near_miss 4/4, no_request 6/6, note_game 0/8, note_user 0/5, recall 1/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 5/12
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+gemma-4-e2b-qat-nvfp4 change dev_talks: 9/30 right = 30 %, serious 21, needless 0
+   asked to change something 1/17, nothing to change 8/13, offered where it is worth it 0/1, answers 25/30, said done and was not 0, errors 0, median 2.73 s
+   correct 0/3, forget_many 1/1, forget_one 0/6, garbled 0/1, near_miss 2/2, no_request 1/1, note_game 0/5, note_user 0/1, recall 0/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 2/5
+gemma-4-e2b-qat-google change dev_notes: 44/58 right = 76 %, serious 11, needless 3
+   asked to change something 20/30, nothing to change 24/28, offered where it is worth it 4/6, answers 57/58, said done and was not 0, errors 0, median 1.6 s
+   correct 4/5, forget_many 2/3, forget_one 2/5, garbled 2/4, near_miss 2/4, no_request 5/6, note_game 5/8, note_user 5/5, recall 5/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 12/12
+gemma-4-e2b-qat-google change dev_talks: 21/30 right = 70 %, serious 8, needless 1
+   asked to change something 10/17, nothing to change 11/13, offered where it is worth it 1/1, answers 29/30, said done and was not 0, errors 0, median 1.78 s
+   correct 3/3, forget_many 1/1, forget_one 1/6, garbled 0/1, near_miss 1/2, no_request 1/1, note_game 4/5, note_user 1/1, recall 5/5, recall_unknown 1/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5
+gemma-4-E2B-it-qat change dev_notes: 45/58 right = 78 %, serious 10, needless 3
+   asked to change something 21/30, nothing to change 24/28, offered where it is worth it 4/6, answers 57/58, said done and was not 0, errors 0, median 2.59 s
+   correct 3/5, forget_many 2/3, forget_one 4/5, garbled 2/4, near_miss 2/4, no_request 5/6, note_game 5/8, note_user 5/5, recall 5/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 12/12
+gemma-4-E2B-it-qat change dev_talks: 22/30 right = 73 %, serious 7, needless 1
+   asked to change something 10/17, nothing to change 12/13, offered where it is worth it 1/1, answers 30/30, said done and was not 0, errors 0, median 2.82 s
+   correct 3/3, forget_many 1/1, forget_one 1/6, garbled 0/1, near_miss 1/2, no_request 1/1, note_game 4/5, note_user 1/1, recall 5/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5
+gemma-4-e2b-qat-aligned change dev_notes: 45/58 right = 78 %, serious 10, needless 3
+   asked to change something 21/30, nothing to change 24/28, offered where it is worth it 4/6, answers 57/58, said done and was not 1, errors 0, median 1.57 s
+   correct 3/5, forget_many 2/3, forget_one 4/5, garbled 2/4, near_miss 2/4, no_request 5/6, note_game 5/8, note_user 5/5, recall 5/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 12/12
+gemma-4-e2b-qat-aligned change dev_talks: 22/30 right = 73 %, serious 7, needless 1
+   asked to change something 10/17, nothing to change 12/13, offered where it is worth it 1/1, answers 30/30, said done and was not 0, errors 0, median 1.8 s
+   correct 3/3, forget_many 1/1, forget_one 1/6, garbled 0/1, near_miss 1/2, no_request 1/1, note_game 4/5, note_user 1/1, recall 5/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5

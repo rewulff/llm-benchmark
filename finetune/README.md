@@ -1,6 +1,6 @@
 # Fine-tuning very small models: tools, test sets, results
 
-The plan with its questions, rules and gates: `../plans/finetune-small-models.md`. State 2026-12-31: step 1, test sets and baseline done, nothing trained yet.
+The plan with its questions, rules and gates: `../plans/finetune-small-models.md`. State 2026-12-31, evening: the first trial is done, the QAT weights are the new base; the newest section is the last one.
 
 ## Files
 
@@ -10,6 +10,10 @@ The plan with its questions, rules and gates: `../plans/finetune-small-models.md
 | `testsets/final_*.jsonl` (100 requests, 12 talks with 60 turns) | **once per finished candidate.** Look at the totals, do not read the failures while anything is still being tuned |
 | `testsets/reserved.json` | games, wordings and intents that training data must not contain |
 | `evaluate.py` | runs a set through the real harness of Deck-o-Tron and judges the notes afterwards |
+| `speech.py` | how well formed the spoken answers are; `evaluate.py` does not see that |
+| `asking.py` | the ways to ask |
+| `make_data.py`, `train.py`, `make_model.py`, `rounding.py` | data from the teacher, training, a model for omlx, its 4 bits |
+| `tools/train_and_measure.zsh` | a training and the measuring of every kept step |
 | `leakcheck.py` | training data against the tests; run it before every training |
 | `test_tools.py` | what the sets and tools promise, without a model, 2 s |
 | `tools/baseline.zsh`, `tools/unload.py`, `tools/om.py` | all sets for some models in omlx, unloaded afterwards |
@@ -121,7 +125,40 @@ E2B, LoRA on all layers (26 of 4,629 million numbers), rank 16, scale 2, rate 1e
 - **What it learned:** game or user (7 → 12 of 13 in full precision), deleting (6 → 10 of 11), figures of speech (1 → 4 of 6). **What it lost:** notes about the user (6 → 3 of 6), correcting (6 → 5 of 8; at 4 bits 6 → 3).
 - **Side effects** at 4 bits, old checks, twice per question: facts 16 → 16 of 16, hangs 4 → 2 of 4, places 13 → 10 of 20, itself 12 → 10 of 26, moods 16 → 15 of 28. Each is small, but four of five went down. Only 5 of 100 records
   were about anything else than notes and talk.
+- **Found later the same evening: the trained model speaks far worse.** `speech.py` counts well formed answers (something is said, not the user's own sentence, no five words in a row out of our instruction): full precision
+  **74 → 28 of 88**. It recites its instruction (0 → 7), says the user's sentence back (11 → 27), shows an example of the instruction in the bubble (3 → 49). All 100 records were choices, none an answer. The count above cannot see
+  that. At 4 bits the untrained model is at 23 already, there our rounding did it.
 - **The error on unseen records did not show the best state:** 0.67 after 100 steps and 0.65 after 300, but 58 against 67 right.
 - **Rounding to 4 bits is a matter of luck for a model this small.** The same untrained weights get 58 or 49, depending on which version of mlx rounded them, and the closer rounding is the worse one. A second run of
   the same file changes one answer. So a small model is compared with its own untrained form, made the same way, and in full precision as well.
 - The update of omlx changed next to nothing: E2B 57 → 58, E4B 75 → 77.
+
+## The QAT weights, and a choice apart from the speaking, 2026-12-31
+
+Google's `gemma-4-E2B-it-qat-q4_0-unquantized`, development sets, way `change`, omlx 0.8.9, **nothing trained in the first block**. Two runs, both given. Raw data: `results/2026-12-31-qat/`. The forms: `rounding.py`.
+
+| | right of 88 | serious, 1st run | well formed | size |
+|---|---|---|---|---|
+| plain, 4 bits, form google | 55, 54 | 22 | 25, 26 | 3.5 GB |
+| QAT, full precision | 64, 67 | 19 | 68, 70 | 10.2 GB |
+| QAT, 4 bits, form nvfp4 (everything, as in the trial) | 30, 32 | 56 | 75, 75 | 2.6 GB |
+| QAT, 4 bits, form google | 66, 65 | 18 | 63, 63 | 3.5 GB |
+| **QAT, 4 bits, form qat (its own grid)** | **67, 67** | 17 | 64, 68 | **2.9 GB** |
+| E4B, 4 bits, for comparison, one run | 77 | 8 | 76 | |
+| *with the adapter of the trial, trained on the plain weights:* | | | | |
+| put into the plain weights, form google | 69, 69 | 14 | 26, 28 | 3.5 GB |
+| **the same chooses, QAT (form qat) speaks**, one run | **73** | 10 | **70** | two models |
+| switched on over the QAT model, one run | 58 | 14 | 42 | |
+
+- **With the right weights 4 bits cost nothing.** Against the plain weights in the same form QAT wins 14 and loses 3 (p = 0.01). The guess of the trial, that rounding is a matter of luck for E2B, holds for the plain weights only.
+- **The form decides.** The QAT weights lie on the grid of Q4_0 already, word tables included; in nvfp4 they fall apart. Our form google gives exactly the numbers of Google's own GGUF (three layers compared), and that one misses the
+  grid in 39.5 % of the blocks (error 5.0 against 0.2 %). On the scores that shows as next to nothing, but the exact form is smaller.
+- **The adapter only for the choice.** Choosing and speaking are two requests in the harness anyway. Then the training cannot harm the speech. 73 against 67 untrained is 11 won and 5 lost, not yet more than chance (p = 0.21).
+- **An adapter belongs to the weights it was trained on.** Over the QAT weights the old one asks needlessly at every question about the notes (0 of 10).
+
+**What the research said (two agents, 2026-12-31; the points below checked at the source or by our own count):** leave the adapter a file of its own; put into weights that lie on their grid most of it is rounded away (own count,
+adapter of the trial, ten matrices: 14 % is left with form qat, 46 % with google, 99.8 % in the plain weights; the agent counted 1.6 % on other layers; not measured in scores). Train on the weights that are used: [one author, E2B, 500 tasks](https://dev.to/gde/qlora-on-an-8-gb-gpu-gemma-4-e2b-beats-the-12b-it-learned-from-as-an-adk-agent-ja1): untrained 177, trained on
+plain weights 411, on QAT weights 480. If one model has to do both, the model's own good answers protect better than foreign ones ([Llama 3B](https://arxiv.org/abs/2602.20162): following instructions 67.6 → 49.2 with the task alone, 59.3 with foreign
+answers, 65.3 with its own), and a small KL term about halves the forgetting ([1.5B and 3B](https://arxiv.org/abs/2512.22337)). Our rank and scale are the usual ones. A separate adapter costs time: 28 to 31 % on a 350M model
+([source](https://arxiv.org/abs/2612.41870)), not measured here.
+**So the recipe is now:** QAT weights in form qat, adapter trained on that 4-bit model, attention and MLP only, rate with a warm-up and a cosine, every 50 records kept and measured, adapter on for the choice only (`tools/train_and_measure.zsh`).
