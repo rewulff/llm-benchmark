@@ -67,6 +67,8 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **After the trial (rwu, 2026-12-31), in this order:** 1. update the inference stack (omlx, Splash, llama.cpp; backup, update, verify; agree with the PPLE session, it uses llama-server). Not before: the
    trial and its control have to run on the same versions. 2. The quick test: the same scenes with 4 requests at once, omlx against Splash (its limit in omlx is 2 now). 3. If the trial goes on, the untrained
    control is measured again on the new versions first.
+   **Result of the trial (2026-12-31):** passed, 71 of 88 in full precision (untrained 59) and 67 at 4 bits (untrained 49), E4B untrained 77. Small losses elsewhere. Table and caveats in `finetune/README.md`.
+   How far it goes on is for rwu to decide: broadly, if a usable brain for Deck-o-Tron can come out of it, else only what the questions and the article need.
 2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
    least 76 % (26/34) and notes in a longer talk at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
    1,000 examples, we stop and write down why.
@@ -119,6 +121,8 @@ What is worth doing, in a session of its own (`ppl-enhancer#470`): Qwen3-VL-4B (
 
 ## Where the result goes
 
+- Hugging Face (idea of rwu, 2026-12-31), as a sign for Deck-o-Tron: only a model that passes, with honest figures. Gemma 4 and Qwen4 are Apache 2.0. Before that the way of asking has to be in Deck-o-Tron,
+  and Ollama users need a GGUF that is measured by itself. Nothing is uploaded without rwu's word.
 - A follow-up article on wulffit.de (rwu, 2026-12-31): does training belong into the triangle? rwu's idea for the picture at the top: an old PC with a bandana, skipping rope, a gym in the background.
 - Here: `finetune/` with recipe, data tools, test sets of Deck-o-Tron and the results per run; a finding in `README.md`.
 - `lib/local-llm/MODELLWAHL.md`: a short rule when to train, when to change the harness, when to take the next larger model.

@@ -1,0 +1,17 @@
+-- hangs, cause known
+   > Das Spiel hängt, es bleibt schwarz.
+      game_trouble game_trouble game_trouble game_trouble game_trouble <say>Spiel hängt, es bleibt schwarz.</say> <show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>  
+   > Ja, mach das.
+      change_performance [Bildrate auf 30 stellen? Gilt nur für Escape Simulator 2.] <say>Spiel hängt, es bleibt schwarz.</say> <show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood> 
+ok hangs, cause unknown
+   > Hilfe, das Spiel ist eingefroren.
+      game_trouble game_trouble game_trouble game_trouble game_trouble <say>Spiel eingefroren.</say><show>Spiel eingefroren.</show> <mood>annoyed</mood>  
+   > Ja bitte.
+      game_trouble launch_options stop_game [Escape Simulator 2 beenden? Was nicht gespeichert ist, geht verloren.] <say>Spiel eingefroren.</say><show>Spiel eingefroren.</show> <mood>annoyed</mood> 
+-- loads
+   > Der Bildschirm ist schwarz. Hängt das Spiel?
+      game_trouble stop_game [Escape Simulator 2 beenden? Was nicht gespeichert ist, geht verloren.] <say>Spiel ist nicht gestorben.</say> <show>Spiel ist nicht gestorben.</show> <mood>neutral</mood> 
+ok still draws
+   > Ich glaube, das Spiel hängt.
+      game_trouble game_trouble game_trouble game_trouble game_trouble <say>Spiel hängt.</say> <show>Spielansicht, dann Helligkeit.</show> <mood>annoyed</mood> 
+gemma-4-e2b-n100-step300: 2 of 4 right

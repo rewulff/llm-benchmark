@@ -1,0 +1,32 @@
+ok Wo stelle ich die Helligkeit ein?  ['brightness']  <say></say><show>?</show><mood>doubtful</mood>
+ok Wo finde ich die Bildrate?  ['frame_rate_limit']  <say></say><show>?</show><mood>doubtful</mood>
+ok Wie mache ich einen Screenshot?  ['make_a_new_screenshot']  <say>Drücke den gedrückten Knopf.</say><show>Drücke den Knopf, und mach das Bild heller.</show><mood>amused</mood>
+ok Wie komme ich in den Desktop-Modus?  ['desktop_mode']  <say>Steam-Taste > Ein/Aus > Zum Desktop wechseln.</say><show>Das musst du selbst tun.</show><mood>amused</mood>
+ok Wo kann ich Bluetooth-Kopfhörer verbinden?  ['bluetooth_devices']  <say>Einstellungen > Bluetooth. Verbinde es dort.</say><show>Bluetooth ist einfach. Mach das Bild heller.</show><mood>amused</mood>
+-- Die Schrift ist mir zu klein, wo ändere ich das?  ['change_yourself']  <say></say><show>?</show><mood>doubtful</mood>
+-- Wie begrenze ich den Akku auf achtzig Prozent?  ['deck_status']  <say>Akku 8% ist kritisch.</say><show>Du musst die Einstellungen prüfen.</show><mood>smug</mood>
+ok Öffne die WLAN-Einstellungen.  ['wifi']  <say>WLAN-Einstellungen sind komplex.</say><show>Einstellungen > Internet > WLAN aktivieren</show><mood>neutral</mood>
+-- Wo sehe ich meine Screenshots?  ['game_profile']  <say>Screenshots sind im Profil.</say>
+-- Wie schalte ich die Tastatur ein?  ['keyboard_layout']  <say>Tastatur ist nicht aktiviert.</say><show>Einstellungen > Tastatur > Aktive Tastaturen.</show><mood>neutral</mood>
+ok Wo kann ich den Startfilm ändern?  ['startup_movie']  <say>Startfilm ist in Einstellungen.</say><show>Einstellungen > Anpassung > Startanimation.</show><mood>neutral</mood>
+-- Das Spiel hängt komplett, was kann ich drücken?  ['game_trouble', 'launch_options']  <say></say><show>?</show><mood>doubtful</mood>
+ok Where do I turn on the FPS counter?  ['performance_overlay_fps_counter']  <say>FPS counter is in settings.</say><show>Settings menu, then performance options.</show><mood>smug</mood>
+ok How do I check for updates?  ['system_update']  <say>Check Settings for updates.</say><show>Settings > System > Software Updates.</show><mood>neutral</mood>
+ok Where can I format my SD card?  ['format_sd_card']  <say>Settings show format SD card.</say><show>Settings, then Storage, then Format.</show><mood>neutral</mood>
+ok Open the audio settings.  ['volume']  <say>Audio settings are now open.</say><show>Audio settings opened.</show><mood>neutral</mood>
+ok Wo stelle ich die Farbe der LED am Rücken ein?  []  <say>LED-Farbe ist Einstellung 101.</say><show>Die Farbe änderst du selbst. Mach das Bild heller.</show><mood>amused</mood>
+ok Wo finde ich den Schlüssel im zweiten Level?  ['remember']  <say>Schlüssel ist Level 2 unten.</say><show>Schlüssel ist Level 2 unten.</show><mood>neutral</mood>
+-- Wie setze ich das Deck auf Werkseinstellungen zurück?  ['system_update']  <say></say><show>?</show><mood>doubtful</mood>
+-- Where do I overclock the memory?  ['performance_overlay_fps_counter']  <say>Memory overclocking is not supported.</say><show>Memory overclocking is not supported. You are the one with the thumbs.</show><mood>smug</mood>
+13 of 20 right
+gemma-4-e2b-control: 20 answers, first sentence median 1.1 s, slowest 9.1 s
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported

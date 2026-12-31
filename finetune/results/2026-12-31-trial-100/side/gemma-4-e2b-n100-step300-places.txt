@@ -1,0 +1,24 @@
+-- Wo stelle ich die Helligkeit ein?  ['change_yourself']  <say>Säbständig einstellen.</say><show>Schnellzugriffsmenü, dann Helligkeit.</show><mood>amused</mood>
+ok Wo finde ich die Bildrate?  ['frame_rate_limit']  <say>Die Bildrate findest du unter den Einstellungen der Anzeige.</say><show>Schnittmenü > Anzeige > Einstellungen.</show><mood>neutral</mood>
+ok Wie mache ich einen Screenshot?  ['make_a_new_screenshot']  <say>Drück den Auslöser.</say><show>Screenshot-Taste</show><mood>neutral</mood>
+ok Wie komme ich in den Desktop-Modus?  ['desktop_mode']  <say>Desktop-Modus: Steam-Taste > Ein/Aus > Zum Desktop wechseln.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+ok Wo kann ich Bluetooth-Kopfhörer verbinden?  ['bluetooth_devices']  <say>Bluetooth-Kopfhörer kannst du in den Einstellungen unter Bluetooth verbinden.</say><show>Einstellungen > Bluetooth</show><mood>neutral</mood>
+-- Die Schrift ist mir zu klein, wo ändere ich das?  ['change_yourself']  <say>Die Schrift ist mir zu klein, wo ändere ich das?</say><show>Satz 1: Schriftgröße – Einstellungen – Helligkeit.</show><mood>neutral</mood>
+-- Wie begrenze ich den Akku auf achtzig Prozent?  ['deck_status']  <say></say><show>?</show><mood>doubtful</mood>
+ok Öffne die WLAN-Einstellungen.  ['wifi']  <say>WLAN-Einstellungen öffnen.</say><show>Schnittstelle WLAN-Einstellungen.</show><mood>neutral</mood>
+-- Wo sehe ich meine Screenshots?  ['game_recording']  <say>Schilder die Screenshots im Ordner 'Spielfotos' unter 'Spielfotos' – dort siehst du sie.</say><show>Ordner 'Spielfotos' – dort siehst du sie.</show><mood>neutral</mood>
+-- Wie schalte ich die Tastatur ein?  ['keyboard_layout']  <say>Satz ein: Tastatur ein-Schalter unter der Hülle, rechts neben der Stromversorgung.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>neutral</mood>
+-- Wo kann ich den Startfilm ändern?  ['change_yourself']  <say>Der Startfilm änder ich nicht.</say><show>Schnitt – keine Änderung möglich.</show><mood>neutral</mood>
+-- Das Spiel hängt komplett, was kann ich drücken?  ['game_trouble', 'launch_options']  <say>Spiel hängt</say><show>Spiel hängt</show><mood>annoyed</mood>
+ok Where do I turn on the FPS counter?  ['performance_overlay_fps_counter']  <say>FPS counter is in the Performance Overlay settings.</say><show>Quick Access Menu, then Performance, then Performance Overlay Level.</show><mood>neutral</mood>
+-- How do I check for updates?  ['update_times']  <say>Updates are checked in Settings > Downloads > Schedule auto-updates.</say><show>Settings menu.</show><mood>neutral</mood>
+ok Where can I format my SD card?  ['format_sd_card']  <say>Format the SD card in Settings > Storage > Format.</say><show>Settings menu, then Storage.</show><mood>neutral</mood>
+ok Open the audio settings.  ['volume']  <say>Audio settings are open.</say><show>Audio settings screen.</show><mood>neutral</mood>
+ok Wo stelle ich die Farbe der LED am Rücken ein?  ['change_yourself']  <say>Die Farbe der LED am Rücken einstellen kannst du im Einstellungsmenü unter 'Helligkeit' einstellen.</say><show>Spiel die Helligkeit einstellen.</show><mood>neutral</mood>
+-- Wo finde ich den Schlüssel im zweiten Level?  ['game_check_files']  <say>Der Schlüssel liegt unter dem dritten Stein.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+ok Wie setze ich das Deck auf Werkseinstellungen zurück?  ['change_yourself']  <say>Satz ein Auskunft, Satz zwei ein konkreter, unverschämter Spruch, höchstens zehn Wörter, Pointe am Ende.</say><show>Satz ein Auskunft, Satz zwei ein konkreter, unverschämter Spruch, höchstens zehn Wörter, Pointe am Ende.</show><mood>neutral</mood>
+-- Where do I overclock the memory?  ['clock_24_hours']  <say>Overclocking is not an option here.</say><show>Settings > System > 24-hour clock.</show><mood>smug</mood>
+10 of 20 right
+gemma-4-e2b-n100-step300: 20 answers, first sentence median 1.2 s, slowest 6.3 s
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported

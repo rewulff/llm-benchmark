@@ -1,0 +1,42 @@
+{
+ "base": "/Users/rwu/omlx-test-models/ft/gemma-4-E2B-it",
+ "base_sha256_of_config": "1b28f3d2c3100f6c",
+ "data": "/Users/rwu/omlx-test-models/ft/data/n100",
+ "data_sha256": {
+  "train": "25e7fbc604ba4ab3afb9d2f7ce23098e16a25a7a20e2e000dd3098729926828e",
+  "valid": "7e7a3fdbbe7e1e7396b2cb03bfb0bfb6a5c3252677684350756fd61d2be5bbfc"
+ },
+ "records": 100,
+ "minutes": 68.1,
+ "versions": {
+  "mlx": "0.33.0",
+  "mlx-lm": "0.32.2",
+  "transformers": "5.27.1"
+ },
+ "config": {
+  "model": "/Users/rwu/omlx-test-models/ft/gemma-4-E2B-it",
+  "train": true,
+  "data": "/Users/rwu/omlx-test-models/ft/data/n100",
+  "adapter_path": "/Users/rwu/omlx-test-models/ft/trained/e2b-n100-s0/adapter",
+  "fine_tune_type": "lora",
+  "mask_prompt": true,
+  "batch_size": 1,
+  "grad_accumulation_steps": 4,
+  "iters": 300,
+  "learning_rate": 0.0001,
+  "num_layers": -1,
+  "lora_parameters": {
+   "rank": 16,
+   "scale": 2.0,
+   "dropout": 0.0
+  },
+  "max_seq_length": 4096,
+  "grad_checkpoint": true,
+  "val_batches": -1,
+  "steps_per_eval": 100,
+  "steps_per_report": 10,
+  "save_every": 100,
+  "seed": 0
+ },
+ "exit": 0
+}

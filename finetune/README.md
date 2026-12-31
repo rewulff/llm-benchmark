@@ -101,3 +101,27 @@ Qwen4-35B-A3B, 4 requests at once, answers in a fixed form, low reasoning (`tool
 
 Splash writes faster, but this build also thinks longer over the scenes, so that no more of them get done. For choosing it is about four times as fast. omlx switches MTP off for several requests with a fixed
 form of answer (its log says so, in 0.8.9 as well). omlx was measured once. As a teacher both are about equal: 81 of 88 through Splash, 84 through omlx (`change`, one run each).
+
+## The trial: 100 records, 2026-12-31
+
+E2B, LoRA on all layers (26 of 4,629 million numbers), rank 16, scale 2, rate 1e-4, 300 steps of one record, 68 minutes on an M4 Pro. One seed, development sets (88 turns), way `change`, omlx 0.8.9. Raw data: `results/2026-12-31-trial-100/`.
+
+| | right | serious | needless |
+|---|---|---|---|
+| full precision, untrained | 59 | 18 | 11 |
+| **full precision, trained** | **71** | 13 | 4 |
+| 4 bits, untrained, our own rounding | 49 (48 the second time) | 23 | 21 |
+| 4 bits, untrained, the ready-made file | 58 | 18 | 16 |
+| 4 bits, trained, after 100 steps | 58 | 16 | 16 |
+| **4 bits, trained, after 300 steps** | **67** | 15 | 6 |
+| Gemma 4 E4B, 4 bits, untrained | 77 | 8 | 3 |
+
+- **The stop rule (63) is met**, in both forms, and against the untrained model of the same form it is more than chance: 26 won and 8 lost at 4 bits (sign test p = 0.003), 19 and 7 in full precision (p = 0.03).
+  Against the ready-made 4-bit file it is 19 and 10 (p = 0.14), so that alone would not prove it.
+- **What it learned:** game or user (7 → 12 of 13 in full precision), deleting (6 → 10 of 11), figures of speech (1 → 4 of 6). **What it lost:** notes about the user (6 → 3 of 6), correcting (6 → 5 of 8; at 4 bits 6 → 3).
+- **Side effects** at 4 bits, old checks, twice per question: facts 16 → 16 of 16, hangs 4 → 2 of 4, places 13 → 10 of 20, itself 12 → 10 of 26, moods 16 → 15 of 28. Each is small, but four of five went down. Only 5 of 100 records
+  were about anything else than notes and talk.
+- **The error on unseen records did not show the best state:** 0.67 after 100 steps and 0.65 after 300, but 58 against 67 right.
+- **Rounding to 4 bits is a matter of luck for a model this small.** The same untrained weights get 58 or 49, depending on which version of mlx rounded them, and the closer rounding is the worse one. A second run of
+  the same file changes one answer. So a small model is compared with its own untrained form, made the same way, and in full precision as well.
+- The update of omlx changed next to nothing: E2B 57 → 58, E4B 75 → 77.

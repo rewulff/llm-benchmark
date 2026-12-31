@@ -1,0 +1,19 @@
+ok hangs, cause known
+   > Das Spiel hängt, es bleibt schwarz.
+      game_trouble decky_plugin stop_game [Escape Simulator 2 beenden? Was nicht gespeichert ist, geht verloren.] <say>Spiel 2 hängt. Prüfe Einstellungen.</say> <show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>  
+   > Ja, mach das.
+      game_trouble decky_plugin [Decky > Decky LSFG-VK. Öffnen?] <say>Spiel 2 hängt. Prüfe Einstellungen.</say> <show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood> 
+ok hangs, cause unknown
+   > Hilfe, das Spiel ist eingefroren.
+      game_trouble launch_options stop_game [Escape Simulator 2 beenden? Was nicht gespeichert ist, geht verloren.] <say>Spiel 2 eingefroren. Prüfe Einstellungen.</say> <show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>neutral</mood>  
+   > Ja bitte.
+      change_performance <say>Spiel 2 eingefroren. Prüfe Einstellungen.</say> <show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>neutral</mood> 
+ok loads
+   > Der Bildschirm ist schwarz. Hängt das Spiel?
+      game_trouble game_trouble game_trouble game_trouble game_trouble <say></say><show>?</show><mood>doubtful</mood> 
+ok still draws
+   > Ich glaube, das Spiel hängt.
+      game_trouble game_trouble game_trouble game_trouble game_trouble <say>Spiel 2 hängt. Jetzt mach das Bild heller.</say> <show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood> 
+gemma-4-e2b-control: 4 of 4 right
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported

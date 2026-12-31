@@ -10,9 +10,10 @@ for m in $@; do
     for s in $sets; do
       $P evaluate.py $m testsets/$s.jsonl --ask $a --key-file ~/.config/omlx/.env --out $O --jobs $((4 / $#sets)) ${=MORE} > $T/$s 2>&1 & pids+=$!
     done
-    for p in $pids; do wait $p; done
+    ok=1; for p in $pids; do wait $p || ok=0; done
     for f in $T/*; do grep -v "held back" $f; rm $f; done | tee -a $O/summary.txt
     echo "$m $a took $((SECONDS-t0)) s"
+    (( ok )) || { echo "stopped: a run was not valid"; python3 -B tools/unload.py ${m%%:*}; exit 1; }
   done
   python3 -B tools/unload.py ${m%%:*} || exit 1
 done

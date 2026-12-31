@@ -1,0 +1,25 @@
+{
+ "model": "/Users/rwu/omlx-test-models/ft/gemma-4-E2B-it",
+ "train": true,
+ "data": "/Users/rwu/omlx-test-models/ft/data/n100",
+ "adapter_path": "/Users/rwu/omlx-test-models/ft/trained/e2b-n100-s0/adapter",
+ "fine_tune_type": "lora",
+ "mask_prompt": true,
+ "batch_size": 1,
+ "grad_accumulation_steps": 4,
+ "iters": 300,
+ "learning_rate": 0.0001,
+ "num_layers": -1,
+ "lora_parameters": {
+  "rank": 16,
+  "scale": 2.0,
+  "dropout": 0.0
+ },
+ "max_seq_length": 4096,
+ "grad_checkpoint": true,
+ "val_batches": -1,
+ "steps_per_eval": 100,
+ "steps_per_report": 10,
+ "save_every": 100,
+ "seed": 0
+}

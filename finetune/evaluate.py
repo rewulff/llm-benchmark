@@ -277,6 +277,8 @@ async def main() -> None:
             head["harness_commit"] = (HARNESS / "COMMIT").read_text().strip()
         (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}-{to.ask}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
         report(f"{to.model} {to.ask} {file.stem}", rows, reserved)
+        if broken := sum(bool(r["error"]) for r in rows):
+            sys.exit(f"NOT VALID: {broken} of {len(rows)} turns ended with an error, first: {next(r['error'] for r in rows if r['error'])}")
 
 
 if __name__ == "__main__":

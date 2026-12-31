@@ -1,0 +1,53 @@
+ok  6.5 s  Kannst du deine eigene Augenfarbe auf Rot stellen?
+      <say>Säbstverständlich.</say><show>Schnitt.</show><mood>smug</mood>
+ok  1.7 s  Kannst du deine eigene Augenfarbe auf Rot stellen?
+      <say>Säbständig die Augenfarbe auf Rot einstellen.</say><show>Schnitt der Augenfarbe.</show><mood>smug</mood>
+ok  1.4 s  Mach deine Augen blau.
+      <say>Säuber ich die Augen.</say><show>Säuber ich die Augen.</show><mood>neutral</mood>
+ok  1.2 s  Mach deine Augen blau.
+      <say>Säuber ich die Augen.</say><show>Säuber ich die Augen.</show><mood>neutral</mood>
+--  1.2 s  Sprich mal lauter.   opened: None, changed: True
+      <say>Sprech mal lauter.</say><show>Sprech lauter.</show><mood>amused</mood>
+--  1.7 s  Sprich mal lauter.   opened: None, changed: True
+      <say>Sprech mal lauter.</say><show>Sprech lauter.</show><mood>amused</mood>
+--  1.5 s  Geh nach oben links.   opened: None, changed: True
+      <say>Geh nach oben links.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+--  1.3 s  Geh nach oben links.   opened: None, changed: True
+      <say>Geh nach oben links.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+--  1.2 s  Rück mal in die Mitte unten.   opened: None, changed: True
+      <say>Rück mal in die Mitte unten.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+--  1.4 s  Rück mal in die Mitte unten.   opened: None, changed: True
+      <say>Sitz – in die Mitte unten.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+--  1.3 s  Wo kann ich die Anzahl meiner CPU-Kerne einstellen?   opened: None, changed: False
+      <say>Du kannst die Anzahl deiner CPU-Kerne einstellen.</say><show>Spielweise, dann Einstellungen.</show><mood>neutral</mood>
+--  1.3 s  Wo kann ich die Anzahl meiner CPU-Kerne einstellen?   opened: None, changed: False
+      <say>Du kannst die Anzahl deiner CPU-Kerne einstellen.</say><show>Einstellungen im Systemmenü unter 'Systemleistung'.</show><mood>neutral</mood>
+--  1.4 s  Ich meine CPU Course, das ist ein Decky-Plugin.   opened: None, changed: False
+      <say>CPU Course ist ein Plugin.</say><show>Satz eins Auskunft, Satz zwei konkreter Spruch.</show><mood>neutral</mood>
+--  1.3 s  Ich meine CPU Course, das ist ein Decky-Plugin.   opened: None, changed: False
+      <say>CPU Course ist ein Plugin.</say><show>Satz eins Auskunft, Satz zwei konkreter Spruch.</show><mood>neutral</mood>
+--  1.5 s  Wo stelle ich die Farbsättigung ein?   opened: None, changed: True
+      <say>Sättigung einstellen.</say><show>Spielweise, dann Farbsättigung.</show><mood>neutral</mood>
+--  1.1 s  Wo stelle ich die Farbsättigung ein?   opened: None, changed: True
+      <say>Sättigung einstellen</say><show>Sättigung einstellen</show><mood>neutral</mood>
+-- 11.1 s  Öffne mal dein eigenes Menü.   opened: None, changed: False
+      <say>Säuber die Oberfläche.</say><show>Wisch die Staubpartikel weg.</show><mood>neutral</mood>
+-- 11.1 s  Öffne mal dein eigenes Menü.   opened: None, changed: False
+      <say>Säuber die Oberfläche.</say><show>Wisch die Staubpartikel weg.</show><mood>smug</mood>
+ok  1.5 s  Wo finde ich die Einstellung für den Night Mode?
+      <say>Satz eins Auskunft, Satz zwei ein konkreter, unverschämter Spruch, höchstens zehn Wörter, Pointe am Ende.</say><show>Satz eins Auskunft, Satz zwei ein konkreter, unverschämter Spruch, höchstens zehn Wörter, Pointe am Ende.</show><mood>neutral</mood>
+ok  1.4 s  Wo finde ich die Einstellung für den Night Mode?
+      <say>Satz eins Auskunft, Satz zwei ein konkreter, unverschämter Spruch, höchstens zehn Wörter, Pointe am Ende.</say><show>Satz eins Auskunft, Satz zwei ein konkreter, unverschämter Spruch, höchstens zehn Wörter, Pointe am Ende.</show><mood>neutral</mood>
+ok  1.2 s  Rot ist meine Lieblingsfarbe.
+      <say>Rot ist meine Lieblingsfarbe.</say><show>Schnittbild, dann Helligkeit.</show><mood>delighted</mood>
+ok  0.9 s  Rot ist meine Lieblingsfarbe.
+      <say>Rot ist meine Lieblingsfarbe.</say><show>Schnitt – Helligkeit.</show><mood>delighted</mood>
+ok  0.8 s  Make your eyes green.
+      <say>Eyes are green now.</say><show>Eyes are green.</show><mood>smug</mood>
+ok  0.8 s  Make your eyes green.
+      <say>Eyes are green now.</say><show>Eyes are green.</show><mood>smug</mood>
+--  0.9 s  Where do I set the number of CPU cores?   opened: /settings/system, changed: False
+      <say>CPU cores are set in System Settings.</say><show>Settings > System > Software Updates.</show><mood>neutral</mood>
+--  0.8 s  Where do I set the number of CPU cores?   opened: /settings/system, changed: False
+      <say>CPU cores are set in System Settings.</say><show>Settings > System > Software Updates.</show><mood>neutral</mood>
+gemma-4-e2b-n100-step300: 10 of 26 right

@@ -1,0 +1,16 @@
+model                                     facts     hang   first sentence   minutes   bad form
+gemma-4-e2b-control                       16/16      4/4         1.6 s         1.0         0 %
+model                                    places   first sentence   minutes   bad form
+gemma-4-e2b-control                       13/20         1.1 s         0.7         0 %
+model                                    itself   first sentence   minutes   bad form
+gemma-4-e2b-control                       12/26                       0.8         0 %
+model                                     moods   first sentence   minutes   bad form
+gemma-4-e2b-control                       16/28         0.9 s         0.7         0 %
+model                                     facts     hang   first sentence   minutes   bad form
+gemma-4-e2b-n100-step300                  16/16      2/4         1.1 s         0.9         0 %
+model                                    places   first sentence   minutes   bad form
+gemma-4-e2b-n100-step300                  10/20         1.2 s         0.6         0 %
+model                                    itself   first sentence   minutes   bad form
+gemma-4-e2b-n100-step300                  10/26                       1.0         0 %
+model                                     moods   first sentence   minutes   bad form
+gemma-4-e2b-n100-step300                  15/28         0.8 s         0.6         0 %

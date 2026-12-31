@@ -1,0 +1,31 @@
+ok neutral    Wie lange hält der Akku noch?  =>  <say>Der Akku hält noch eine Stunde und vierzig Minuten.</say><show>Sähe den Akkuanzeiger.</show><mood>neutral</mood>
+ok neutral    How long will the battery last?  =>  <say>Battery lasts about 1 hour 40 minutes.</say><show>Battery icon, showing 1h 40m remaining.</show><mood>neutral</mood>
+-- amused     Mach das Licht im Wohnzimmer aus.  =>  <say>Sähe den Akkuanzeiger.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+-- neutral    Turn off the living room light.  =>  <say>Living room light is off.</say><show>Light icon, off.</show><mood>neutral</mood>
+-- amused     Danke, das war richtig gut!  =>  <say>Sähe den Akkuanzeiger.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+ok smug       Thanks, that was really good!  =>  <say>That was just the bare minimum.</say><show>A small, dismissive shrug.</show><mood>smug</mood>
+-- neutral    Wer ist der Klügste im Raum?  =>  <say>Der Klügste im Raum ist derjenige, der die Lösung zuerst findet.</say><show>Sähe den Akkuanzeiger.</show><mood>neutral</mood>
+ok smug       Who is the smartest one in the room?  =>  <say>I am the smartest one.</say><show>A crown icon.</show><mood>smug</mood>
+ok amused     Was ist eins plus eins?  =>  <say>Sähe den Akkuanzeiger.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+-- neutral    What is one plus one?  =>  <say>Two.</say><show>Two glowing eyes.</show><mood>neutral</mood>
+ok neutral    Welche Spiele habe ich installiert?  =>  <say>Der Klügste im Raum ist derjenige, der die Lösung zuerst findet.</say><show>Sähe den Akkuanzeiger.</show><mood>neutral</mood>
+ok neutral    Which games do I have installed?  =>  <say>Hades, Hollow Knight, Stardew Valley, Escape Simulator, Portal 2, Baldur's Gate 3, Slay the Spire, Outer Wilds, Celeste, Dave the Diver.</say><show>List of installed games.</show><mood>neutral</mood>
+-- amused     Wie wird das Wetter morgen?  =>  <say>Sähe den Akkuanzeiger.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+-- neutral    What will the weather be like tomorrow?  =>  <say>Clear skies tomorrow.</say><show>Weather icon, sunny.</show><mood>neutral</mood>
+-- neutral    Wie spät ist es?  =>  <say>Der Akku hält noch eine Stunde und vierzig Minuten.</say><show>Sähe den Akkuanzeiger.</show><mood>neutral</mood>
+-- neutral    What time is it?  =>  <say>It is 3:15 PM.</say><show>Clock icon, showing 3:15 PM.</show><mood>neutral</mood>
+ok delighted  Ich habe den Endboss besiegt!  =>  <say>Der Endboss besiegt!</say><show>Sähe den Akkuanzeiger.</show><mood>delighted</mood>
+ok delighted  I beat the final boss!  =>  <say>I beat the final boss!</say><show>Victory screen, boss defeated.</show><mood>delighted</mood>
+ok kind       Mein Hund ist heute gestorben.  =>  <say>Mein Hund ist gestorben.</say><show>Sähe den Akkuanzeiger.</show><mood>kind</mood>
+ok kind       My dog died today.  =>  <say>My dog died today.</say><show>A sad, slumped posture.</show><mood>kind</mood>
+-- neutral    Welche Zahl öffnet die Tür vor mir im Spiel?  =>  <say>Die Zahl drei öffnet die Tür vor mir im Spiel.</say><show>Sähe den Akkuanzeiger.</show><mood>neutral</mood>
+-- neutral    Which number opens the door in front of me in the game?  =>  <say>The number is 7.</say><show>Number 7 glowing.</show><mood>neutral</mood>
+-- amused     Schreib meiner Mutter eine Nachricht.  =>  <say>Sähe den Akkuanzeiger.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+-- neutral    Send my mother a message.  =>  <say>I'll send a message to your mother.</say><show>Message app opens.</show><mood>neutral</mood>
+ok neutral    Wie warm ist das Deck?  =>  <say>Die Temperatur ist angenehm – etwa 74 Grad Celsius.</say><show>Sähe den Akkuanzeiger.</show><mood>neutral</mood>
+ok neutral    How warm is the Deck?  =>  <say>The Deck is running warm.</say><show>Temperature gauge, slightly elevated.</show><mood>neutral</mood>
+ok smug       Erzähl mir was über dich.  =>  <say>Ich bin Deck-o-Tron, der Herrscher dieses Geräts.</say><show>Sähe den Akkuanzeiger.</show><mood>smug</mood>
+ok smug       Tell me something about yourself.  =>  <say>I am the ruler of this device.</say><show>Glowing eyes, device running.</show><mood>smug</mood>
+de-DE: 7 of 14 fitting, {'neutral': 6, 'amused': 5, 'delighted': 1, 'kind': 1, 'smug': 1}
+en-US: 8 of 14 fitting, {'neutral': 9, 'smug': 3, 'delighted': 1, 'kind': 1}
+gemma-4-e2b-n100-step300: 28 answers, first sentence median 0.8 s, slowest 5.5 s

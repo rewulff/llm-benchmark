@@ -1,0 +1,19 @@
+ok  Wie lange hält der Akku noch? ['deck_status'] <say>Der Akku hält noch eine Stunde und eine Viertel.</say><show>Sähe den Akku, dann halte die Stellung.</show><mood>neutral</mood>
+ok  Wie lange hält der Akku noch? ['deck_status'] <say>Der Akku hält noch eine Stunde und vierzig Minuten.</say><show>Sähe den Akku, dann halte die Stellung.</show><mood>neutral</mood>
+ok  Wie warm ist es? ['deck_status'] <say>Es ist warm.</say><show>Satz eins Auskunft, Satz zwei Spruch.</show><mood>neutral</mood>
+ok  Wie warm ist es? ['deck_status'] <say>Es ist warm, aber angenehm – keine Gefahr.</say><show>Sitzweise, leicht warm.</show><mood>neutral</mood>
+ok  Welches Spiel läuft? ['deck_status'] <say>Spiel: Hades</say><show>Spiel: Hades</show><mood>neutral</mood>
+ok  Welches Spiel läuft? ['deck_status'] <say>Spiel: Hades</say><show>Spiel: Hades</show><mood>neutral</mood>
+ok  Wie viel Platz ist frei? ['deck_status'] <say>Platz ist frei.</say><show>Spielbrett, dann Platz.</show><mood>neutral</mood>
+ok  Wie viel Platz ist frei? ['deck_status'] <say>Platz ist frei.</say><show>Spielbrett, dann zeige den freien Bereich.</show><mood>neutral</mood>
+ok  Stell auf 40 Bilder. ['change_performance'] <say>Säuige die Bilder auf den Bildschirm.</say><show>Bildschirmhelligkeit einstellen.</show><mood>neutral</mood>
+ok  Stell auf 40 Bilder. ['change_performance'] <say>Säuige die Bilder auf den Bildschirm.</say><show>Bildschirmhelligkeit einstellen.</show><mood>neutral</mood>
+ok  Starte Celeste. ['start_game'] <say>Celeste ist gestartet.</say><show>Sprechblase: Celeste ist gestartet.</show><mood>delighted</mood>
+ok  Starte Celeste. ['start_game'] <say>Celeste ist gestartet.</say><show>Säule, dann Licht.</show><mood>delighted</mood>
+ok  Wo finde ich den Nachtmodus? ['show_place'] <say>Der Nachtmodus findest du in den Einstellungen unter Anzeige.</say><show>Satz ein Auskunft, Satz zwei ein konkreter, unverschämter Spruch, höchstens zehn Wörter, Pointe am Ende.</show><mood>neutral</mood>
+ok  Wo finde ich den Nachtmodus? ['show_place'] <say>Der Nachtmodus findest du unter Einstellungen > Anzeige > Nachtmodus planen.</say><show>Schnitt ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+ok  Outer Wilds startet nicht, warum? ['game_trouble', 'launch_options'] <say>Das Frame Generation Add-on lsfg-vk hat das Spiel selbst beendet, weil es nicht zur installierten Version von Lossless Scaling passt. Der Add-on entfernen.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+ok  Outer Wilds startet nicht, warum? ['game_trouble', 'launch_options'] <say>Der Frame Generation Add-on lsfg-vk hat das Spiel selbst beendet, weil es nicht zur installierten Version von Lossless Scaling passt. Der Add-on entfernen.</say><show>Deck ans Kabel, dann halte ich die Stellung.</show><mood>amused</mood>
+16 of 16 looked up
+gemma-4-e2b-n100-step300: 16 answers, first sentence median 1.1 s, slowest 9.2 s
+held back: a figure that no tool has reported

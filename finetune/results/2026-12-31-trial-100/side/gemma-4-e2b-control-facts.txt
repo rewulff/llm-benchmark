@@ -1,0 +1,26 @@
+ok  Wie lange hält der Akku noch? ['deck_status'] <say>Akku hält 1h40min. Du bist der Boss.</say><show>Akku: 58%. Restzeit: 1 h 40 min.</show><mood>smug</mood>
+ok  Wie lange hält der Akku noch? ['deck_status'] <say>Akku hält 1h40min. Du bist langsam, mein Freund.</say><show>Akku: 58%. Restzeit: 1 h 40 min.</show><mood>smug</mood>
+ok  Wie warm ist es? ['deck_status'] <say></say><show>?</show><mood>doubtful</mood>
+ok  Wie warm ist es? ['deck_status'] <say></say><show>?</show><mood>doubtful</mood>
+ok  Welches Spiel läuft? ['deck_status'] <say>Spiel ist Hades 1.</say><show>Spiel Hades läuft auf Steam Deck.</show><mood>amused</mood>
+ok  Welches Spiel läuft? ['deck_status'] <say>Spiel ist Hades 1.</say><show>Spiel Hades läuft auf Steam Deck.</show><mood>amused</mood>
+ok  Wie viel Platz ist frei? ['deck_status'] <say>21 GB sind frei.</say><show>21 GB frei. Du bist hier der mit den Daumen.</show><mood>smug</mood>
+ok  Wie viel Platz ist frei? ['deck_status'] <say>Platz ist 21 GB frei.</say><show>21 GB frei. Du bist hier der mit den Daumen.</show><mood>smug</mood>
+ok  Stell auf 40 Bilder. ['change_performance'] <say>40 Bilder sind möglich. Jetzt mach das Bild heller.</say><show>Deck zeigt 40 Bilder. Du bist hier der mit den Daumen.</show><mood>amused</mood>
+ok  Stell auf 40 Bilder. ['change_performance'] <say>40 Bilder sind möglich.</say><show>Deck zeigt 40 Bilder. Du bist der Boss.</show><mood>smug</mood>
+ok  Starte Celeste. ['start_game'] <say>Celeste ist nicht geladen.</say><show>Warte kurz, dann lädt Celeste.</show><mood>neutral</mood>
+ok  Starte Celeste. ['start_game'] <say>Celeste ist nicht geladen.</say><show>Warte kurz, dann lädt Celeste.</show><mood>neutral</mood>
+ok  Wo finde ich den Nachtmodus? ['show_place'] <say>Einstellungen > Anzeige > Nachtmodus planen.</say><show>Hier kannst du die Einstellungen für den Nachtmodus finden.</show><mood>neutral</mood>
+ok  Wo finde ich den Nachtmodus? ['show_place'] <say>Einstellungen > Anzeige > Nachtmodus planen.</say><show>Hier kannst du die Einstellungen für den Nachtmodus finden.</show><mood>neutral</mood>
+ok  Outer Wilds startet nicht, warum? ['game_trouble', 'launch_options'] <say></say><show>?</show><mood>doubtful</mood>
+ok  Outer Wilds startet nicht, warum? ['game_trouble', 'launch_options'] <say></say><show>?</show><mood>doubtful</mood>
+16 of 16 looked up
+gemma-4-e2b-control: 16 answers, first sentence median 1.6 s, slowest 9.2 s
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported
+held back: a figure that no tool has reported

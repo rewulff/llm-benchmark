@@ -52,6 +52,8 @@ KINDS = {
 FIELDS = {"write_game": ("said", "exact"), "write_user": ("said", "exact"), "misheard": ("said", "exact"), "write_that": ("first", "said", "exact"), "change": ("target", "said", "new_text", "exact"),
           "delete_one": ("target", "said"), "delete_place": ("target", "said"), "ask": ("target", "said", "exact")}
 EXTRA = {"write_that": 2.5, "ask_unknown": 3, "setting": 3, "idiom": 1.5, "chat": 1.5, "misheard": 1.5}          # more scenes where few come through (probe of 2026-12-31)
+LEFTOVER = re.compile(r"\b(exact|target|said|json|null|new_text)\b", re.I)          # the teacher writes the names of the fields into a sentence now and then
+REQUEST = re.compile(r"\b(merk|notier|notiz|zettel|speicher|schreib|halt|behalt|vermerk|remember|note|write|save|keep|jot)\w*", re.I)
 LONGEST = 170
 FOREIGN = re.compile(r"[^\u0000-\u024f\u2010-\u2026\u20ac]")
 HEARD = ("Merkt ihr", "Merk die", "Merkt dir", "Merk dich")          # what speech recognition makes of "Merk dir"
@@ -145,7 +147,7 @@ def scenes(out: Path, each: int, seed: int, only: list[str]) -> None:
 def records(answered: list[Path], folder: Path, count: int) -> None:
     """The last turn of every scene that the teacher got right, as a chat whose last message is the choice."""
     kept, seen = collections.defaultdict(list), set()
-    total = collections.Counter()
+    total, spoiled = collections.Counter(), collections.Counter()
     for file in answered:
         head, *rows = [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines()]
         for row in rows:
@@ -156,9 +158,19 @@ def records(answered: list[Path], folder: Path, count: int) -> None:
                 continue
             chosen = json.loads(row["choices"][0]["answer"])
             tool, values = chosen["tool"], chosen["arguments"]
+            said = row["said"]
+            if LEFTOVER.search(said) or any(LEFTOVER.search(m["content"].split("\n")[0]) for m in row["choices"][0]["messages"][1:-1] if m["role"] == "user"):
+                spoiled["words of our own instruction in the sentence"] += 1
+                continue
+            if row["intent"] == "write_that" and not REQUEST.search(said):
+                spoiled["said again, but asked for nothing"] += 1          # else it learns to note what nobody asked for
+                continue
             if "text" in values:          # it copies the head and the date of our list into the note now and then
                 heads = ["Über den Menschen", "About the human", *([row["game"]] if row["game"] else [])]
                 values["text"] = re.sub(rf"^({'|'.join(map(re.escape, heads))})\s*:\s*|\s*\(20\d\d-\d\d-\d\d[^)]*\)$", "", values["text"])
+                if row["game"] and row["game"].casefold() in values["text"].casefold() and row["game"].casefold() not in said.casefold() or re.match(r"(Im Spiel|In the game)\s*:", values["text"]):
+                    spoiled["the title of the game in the note"] += 1
+                    continue
             answer = json.dumps(chosen, ensure_ascii=False)
             if row["intent"] in ("ask", "ask_unknown") and tool != "answer_from_notes" or row["intent"] in ("idiom", "chat") and tool != "just_talk":
                 continue          # right for the notes, but not the choice that says so
@@ -185,7 +197,7 @@ def records(answered: list[Path], folder: Path, count: int) -> None:
     dice.shuffle(train)
     for name, some in (("train", train), ("valid", valid)):
         (folder / f"{name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in some), encoding="utf-8")
-    print("scenes answered:", dict(total), "\nright:", {k: len(v) for k, v in kept.items()}, "\nclean:", {k: len(v) for k, v in clean.items()})
+    print("scenes answered:", dict(total), "\nright:", {k: len(v) for k, v in kept.items()}, "\nleft out:", dict(spoiled), "\nclean:", {k: len(v) for k, v in clean.items()})
     print(f"{len(train)} to train, {len(valid)} to validate, sha256 {hashlib.sha256((folder / 'train.jsonl').read_bytes()).hexdigest()[:16]}", "| too few:" if short else "", short or "")
 
 

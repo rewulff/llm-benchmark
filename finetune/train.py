@@ -2,13 +2,16 @@
 """Train an adapter (LoRA) on our records and keep everything that is needed to do it again.
 
 Usage: train.py BASE DATA_FOLDER RUN_FOLDER [--epochs 3] [--rate 1e-4] [--rank 16] [--scale 2] [--layers -1] [--seed 0]
-Runs in the environment ~/omlx-test-models/ft/train (mlx-lm 0.32.2). Side effects: writes RUN_FOLDER (adapter, log, run.json) and refuses if it is there; the GPU is busy and about 20 GB of memory are used.
+Runs in the environment ~/omlx-test-models/ft/train (mlx-lm 0.32.2). Side effects: writes RUN_FOLDER (adapter, log, run.json) and refuses if it is there; the GPU is busy.
+E2B with prompts of 3,400 tokens on an M4 Pro (2026-12-31): 12 s a step in 13 GB; the last 16 layers only, without gradient checkpointing: 6 s in 34 GB; all layers without it: 62 GB, not possible here.
+Working out the loss for the answer only was tried and saves no time.
 Stops before the training if the leak check finds anything, or if a record is longer than --length: mlx-lm would cut its end off, and that is where the answer stands.
 """
 import argparse
 import hashlib
 import importlib.metadata as versions
 import json
+import re
 import subprocess
 import sys
 import time
@@ -44,7 +47,7 @@ if lengths[-1] > to.length:
 steps = round(len(records) * to.epochs)
 config = {"model": str(to.base), "train": True, "data": str(to.data), "adapter_path": str(to.run / "adapter"), "fine_tune_type": "lora", "mask_prompt": True, "batch_size": 1,
           "grad_accumulation_steps": 4, "iters": steps, "learning_rate": to.rate, "num_layers": to.layers, "lora_parameters": {"rank": to.rank, "scale": to.scale, "dropout": 0.0},
-          "max_seq_length": to.length, "grad_checkpoint": True, "val_batches": -1, "steps_per_eval": max(1, len(records) // 2), "steps_per_report": 10, "save_every": len(records), "seed": to.seed}
+          "max_seq_length": to.length, "grad_checkpoint": True, "val_batches": -1, "steps_per_eval": len(records), "steps_per_report": 10, "save_every": len(records), "seed": to.seed}
 to.run.mkdir(parents=True)
 (to.run / "config.json").write_text(json.dumps(config, indent=1))          # JSON is YAML as well
 began = time.time()
@@ -53,8 +56,9 @@ with (to.run / "log.txt").open("w") as log:
     for line in done.stdout:
         log.write(line)
         log.flush()
-        if "Val loss" in line or "rror" in line or "Trainable" in line:
-            print(line.strip(), flush=True)
+        plain = re.sub(r"\x1b\[[0-9;]*m", "", line).strip()
+        if re.search(r"\bval\b|rror|Trainable", plain):
+            print(plain, flush=True)
 info = {"base": str(to.base), "base_sha256_of_config": hashlib.sha256((to.base / "config.json").read_bytes()).hexdigest()[:16], "data": str(to.data),
         "data_sha256": {k: hashlib.sha256(f.read_bytes()).hexdigest() for k, f in files.items()}, "records": len(records), "minutes": round((time.time() - began) / 60, 1),
         "versions": {p: versions.version(p) for p in ("mlx", "mlx-lm", "transformers")}, "config": config, "exit": done.wait()}
