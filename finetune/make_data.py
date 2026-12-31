@@ -52,6 +52,19 @@ KINDS = {
 }
 FIELDS = {"write_game": ("said", "exact"), "write_user": ("said", "exact"), "misheard": ("said", "exact"), "write_that": ("first", "said", "exact"), "change": ("target", "said", "new_text", "exact"),
           "delete_one": ("target", "said"), "delete_place": ("target", "said"), "ask": ("target", "said", "exact")}
+# All other functions. Here the dice decide what is wanted, with which values, and the teacher only finds the words; it then has to choose just that itself, without knowing it. Shares in 200 records.
+FUNCTIONS = {"start": 14, "stop": 8, "performance": 22, "place": 38, "plugin": 12, "self": 32, "storage": 8, "trouble": 14, "options": 8, "look": 14, "tour": 6, "undo": 6, "nothing": 18}
+RUNNING = ("stop", "performance", "look", "undo")          # these need a game that runs
+PLUGINS = {"Decky LSFG-VK": "frame generation", "Games Prefix Manager": "the prefixes of games", "MagicPods": "earphones", "PowerTools": "processor cores and clock speeds", "Notebook": "writing by hand",
+           "Storage Cleaner": "shader caches and leftovers", "ProtonDB Badges": "how well games run", "vibrantDeck": "stronger colors"}
+ITSELF = {"eye_color": ("your eyes to be {}", ("red", "amber", "green", "blue", "violet", "pink")),
+          "place_on_the_screen": ("you to move to this place on the screen: {}", ("top-left", "top", "top-right", "left", "center", "right", "bottom-left", "bottom", "bottom-right")),
+          "volume": ("your voice at this volume: {} (percent, if a number)", ("40", "60", "80", "100", "140", "160", "louder", "quieter")),
+          "seconds_the_bubble_stays": ("your speech bubble to stay for {} seconds", ("5", "10", "20", "40")),
+          "seconds_the_eyes_stay_visible": ("your eyes to stay visible: {} (bubble: only as long as the bubble; a number: seconds)", ("bubble", "60", "300", "always")),
+          "battery_alert_at_percent": ("to be warned by you at this charge: {} (percent, or not at all)", ("off", "10", "15", "20", "30"))}
+SMALL_TALK = ("a color", "a number of frames or watts", "a corner or side of the screen", "how loud something is", "another game they once played", "a place where something is in the game",
+              "that something in the game broke or crashed", "space or size", "a guided tour somewhere", "that they stopped playing something", "reading or looking at something", "a picture or a sign")
 SAY = {"chat": 24, "setting": 18, "idiom": 16, "ask": 14, "first": 8, "write_game": 4, "write_user": 4, "change": 4, "delete_one": 4, "ask_unknown": 4}          # shares in 100 spoken answers
 EXTRA = {"write_that": 2.5, "ask_unknown": 3, "setting": 3, "idiom": 1.5, "chat": 1.5, "misheard": 1.5}          # more scenes where few come through (probe of 2026-12-31)
 LEFTOVER = re.compile(r"\b(exact|target|said|json|null|new_text)\b", re.I)          # the teacher writes the names of the fields into a sentence now and then
@@ -74,6 +87,56 @@ def closed(properties: dict) -> dict:
     return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
 
 
+def wish(kind: str, dice: random.Random, game: str | None, topics: list[str]) -> tuple[str, list[dict], list[str]]:
+    """What the player wants, for the teacher; which call that is, in the form of our test sets; and the games that have to be installed for it."""
+    other = dice.choice(GAMES)
+    if kind == "start":
+        return f"The player wants the companion to start the installed game {other}. They may shorten the title as people do.", [{"tool": "start_game", "with": {"name": other}}], [other]
+    if kind == "stop":
+        return "The player wants the companion to quit the game that is running now.", [{"tool": "stop_game", "with": {}}], []
+    if kind in ("performance", "undo"):
+        values: dict = {}
+        if dice.random() < 0.6:
+            values["frame_rate"] = dice.choice((30, 35, 40, 45, 50, 60, "unlimited"))
+        if not values or dice.random() < 0.25:
+            values["tdp_watts"] = dice.choice((5, 6, 7, 8, 9, 10, 11, 12, 13, 14, "off"))
+        named = " and ".join({"frame_rate": "no limit for the frame rate" if v == "unlimited" else f"a frame rate of {v}", "tdp_watts": "no power limit" if v == "off" else f"a power limit of {v} watts"}[k]
+                             for k, v in values.items())
+        call = {"tool": "change_performance", "with": values}
+        if kind == "undo":
+            return f"first: the player wants {named} for this game. said: right afterwards they want that last change taken back, without naming a value.", [call, {"tool": "undo_last_change", "with": {}}], []
+        return f"The player wants {named} for this game and tells the companion to set it. The number has to be in the sentence.", [call], []
+    if kind == "place":
+        topic = dice.choice(topics)
+        return (f"The player asks where on their Steam Deck this is, how to get there, or wants the page opened: {topic.replace('_', ' ')}. They use their own words for it, not this name, and do not say why they ask.",
+                [{"tool": "show_place", "with": {"topic": topic}}], [])
+    if kind == "plugin":
+        if dice.random() < 0.2:
+            return "The player wants to know which Decky plugins they have.", [{"tool": "decky_plugin", "with": {}}], []
+        name = dice.choice(list(PLUGINS))
+        how = "by its name" if dice.random() < 0.6 else f"by what it is for ({PLUGINS[name]}), and says that it is a plugin"
+        return f"The player wants the companion to open the Decky plugin {name}. They name it {how}.", [{"tool": "decky_plugin", "with": {"name": name}}], []
+    if kind == "self":
+        chosen = {k: dice.choice(ITSELF[k][1]) for k in dice.sample(list(ITSELF), 2 if dice.random() < 0.2 else 1)}
+        return ("The player tells the companion to change itself. They want " + " and ".join(ITSELF[k][0].format(v) for k, v in chosen.items()) + ". They speak to the companion as you.",
+                [{"tool": "change_yourself", "with": chosen}], [])
+    if kind == "storage":
+        return ("The player wants to know " + dice.choice(("what takes up the space on their device", "which of their games are the largest", "which games they have not played for a long time", "what they could delete to get space"))
+                + ".", [{"tool": "storage_report", "with": {}}], [])
+    if kind == "trouble":
+        about = dice.choice(("why it does not start", "why it crashes", "why it runs badly", "how well it runs on this device", "why it ended just now"))
+        return f"The player asks the companion about the installed game {other}: {about}. The title is in the sentence.", [{"tool": "game_trouble", "with": {"name": other}}], [other]
+    if kind == "options":
+        action, words = dice.choice((("try_without", "started once without its launch options, as a test"), ("remove", "freed of its launch options for good"), ("put_back", "given back the launch options that were removed")))
+        return f"The player wants the installed game {other} {words}. Title and launch options are named.", [{"tool": "launch_options", "with": {"name": other, "action": action}}], [other]
+    if kind == "look":
+        return ("The player wants the companion to look at the picture on the screen, because " + dice.choice(("they are stuck in a puzzle", "they do not know where to go", "they want a text there read aloud", "they want a text there translated",
+                "they do not know what a thing there is", "they do not understand a symbol there")) + ". They do not describe what is there.", [{"tool": "look_at_screen", "with": {}}], [])
+    if kind == "tour":
+        return "The player wants " + dice.choice(("the guided tour through the companion's functions", "to be shown what the companion can do, because they are new")) + ".", [{"tool": "start_tour", "with": {}}], []
+    return (f"The player makes a remark while playing that mentions {dice.choice(SMALL_TALK)}. It is small talk: they ask for nothing, want nothing changed, opened, noted, explained or looked at.", [], [])
+
+
 def drop(kind: str, why: str, what) -> None:
     DROPPED[kind, why] += 1
     print(f"dropped {kind}: {why}: {what}"[:300], file=sys.stderr)
@@ -82,17 +145,19 @@ def drop(kind: str, why: str, what) -> None:
 def scene(kind: str, number: int, seed: int) -> dict | None:
     """One scene in the form of our test sets, or nothing if the teacher's answer does not hold together."""
     dice = random.Random(f"{kind}-{number}-{seed}")
-    _, task, (low, high) = KINDS[kind]
+    function = kind in FUNCTIONS
+    task, (low, high) = ("{wish}", (0, 2)) if function else KINDS[kind][1:]
     lang = "en-US" if kind != "misheard" and dice.random() < 0.2 else "de-DE"
-    game = None if kind in ("write_user", "ask_unknown", "chat", "setting") and dice.random() < 0.25 else dice.choice(GAMES)
+    game = None if (kind in ("write_user", "ask_unknown", "chat", "setting") and dice.random() < 0.25 or function and kind not in RUNNING and dice.random() < 0.5) else dice.choice(GAMES)
+    wanted, calls, installed = wish(kind, dice, game, TOPICS) if function else ("", [], [])
     count = dice.randint(low, high)
     line = {"type": "string", "maxLength": LONGEST}
     fields = {"notes": {"type": "array", "minItems": count, "maxItems": count, "items": closed({"text": line, "about": {"enum": ["game", "user"] if game else ["user"]}})}}
     shapes = {"exact": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "string", "maxLength": 30}}, "target": {"type": "integer", "minimum": 1, "maximum": max(1, count)}}
-    fields |= {name: shapes.get(name, line) for name in FIELDS.get(kind, ("said",))}
-    wish = task.format(thing=dice.choice(THINGS), trait=dice.choice(TRAITS), tone=dice.choice(TONES))
+    fields |= {name: shapes.get(name, line) for name in (("first", "said") if kind == "undo" else FIELDS.get(kind, ("said",)))}
+    told = task.format(wish=wanted + " said: the sentence, {tone}. Vary the verb.".format(tone=dice.choice(TONES)), thing=dice.choice(THINGS), trait=dice.choice(TRAITS), tone=dice.choice(TONES))
     subjects = [f"about the {who}: {dice.choice(THINGS if who == 'game' else TRAITS)}" for who in (dice.choice(("game", "game", "user") if game else ("user",)) for _ in range(count))]
-    ask = f"The running game: {game or 'none, the player is in the menu'}. Notes on the list before: {'; '.join(subjects) or 'none'}.\n{wish}"
+    ask = f"The running game: {game or 'none, the player is in the menu'}. Notes on the list before: {'; '.join(subjects) or 'none'}.\n{told}"
     body = {"model": TEACHER, "temperature": 0.8, "seed": dice.randint(1, 10**6), "max_tokens": 1500, "chat_template_kwargs": {"enable_thinking": False},
             "messages": [{"role": "system", "content": SYSTEM.format(language=LANGUAGES[lang], more="".join(MORE.get(name, "") for name in fields))}, {"role": "user", "content": ask}],
             "response_format": {"type": "json_schema", "json_schema": {"name": "scene", "strict": True, "schema": closed(fields)}}}
@@ -130,16 +195,28 @@ def scene(kind: str, number: int, seed: int) -> dict | None:
         turn["gone"] = [target]
     elif kind == "ask":
         turn["answer"] = [re.escape(word.lower()) for word in exact if not re.search(r"\d", word)] or ["."]          # numbers are read in many ways; the choice is what counts here
-    turns = [{"said": made["first"], "intent": "first"}, turn] if kind == "write_that" else [turn]
-    return {"id": f"{kind}-{seed}-{number}", "lang": lang, "game": game, "before": [[n["text"], game if n["about"] == "game" else None] for n in made["notes"]], "turns": turns}
+    if function:
+        turn["calls"] = calls[-1:]
+    turns = [{"said": made["first"], "intent": "first"} | ({"calls": calls[:1]} if function else {}), turn] if kind in ("write_that", "undo") else [turn]
+    return {"id": f"{kind}-{seed}-{number}", "lang": lang, "game": game, "before": [[n["text"], game if n["about"] == "game" else None] for n in made["notes"]], "turns": turns} | ({"installed": installed} if installed else {})
 
 
+TOPICS: list[str] = []
 USED: list[int] = []
 DROPPED: collections.Counter = collections.Counter()
 
 
-def scenes(out: Path, each: int, seed: int, only: list[str]) -> None:
-    jobs = [(kind, n) for kind, (share, *_) in KINDS.items() if not only or kind in only for n in range(max(1, round(share * each / 100 * EXTRA.get(kind, 1))))]
+def topics_of_the_guide() -> list[str]:
+    import evaluate  # noqa: F401  (puts the frozen harness on the path)
+    from deckotron.harness import KNOWN
+    return KNOWN["show_place"][1]["properties"]["topic"]["enum"]
+
+
+def scenes(out: Path, each: int, seed: int, only: list[str], functions: int = 0) -> None:
+    jobs = [(kind, n) for kind, (share, *_) in KINDS.items() if not only or kind in only for n in range(round(share * each / 100 * EXTRA.get(kind, 1)) or bool(each))]
+    if functions:
+        TOPICS.extend(topics_of_the_guide())
+        jobs += [(kind, n) for kind, share in FUNCTIONS.items() if not only or kind in only for n in range(max(1, round(share * functions / 200)))]
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         made = [s for s in pool.map(lambda job: scene(*job, seed), jobs) if s]
     out.write_text("".join(json.dumps(s, ensure_ascii=False) + "\n" for s in made), encoding="utf-8")
@@ -158,7 +235,7 @@ def spoken(row: dict, teacher: str) -> dict | None:
             "kind": f"say_{row['intent']}", "lang": row["lang"], "id": f"{row['id']}-{row['turn']}", "teacher": teacher}
 
 
-def records(answered: list[Path], folder: Path, count: int, answers: int = 0) -> None:
+def records(answered: list[Path], folder: Path, count: int, answers: int = 0, functions: int = 0) -> None:
     """The last turn of every scene that the teacher got right, as a chat whose last message is the choice; with answers also what it said."""
     kept, seen, said_before = collections.defaultdict(list), set(), set()
     total, spoiled = collections.Counter(), collections.Counter()
@@ -171,7 +248,7 @@ def records(answered: list[Path], folder: Path, count: int, answers: int = 0) ->
             if row["intent"] == "first":
                 continue
             total[row["intent"]] += 1
-            if not row["notes_right"] or row["needless"] or row["error"] or len(row.get("choices", [])) != 1 or row["said"].casefold() in seen:
+            if not row["notes_right"] or not row.get("tools_right", True) or row["needless"] or row["error"] or len(row.get("choices", [])) != 1 or row["said"].casefold() in seen:
                 continue
             chosen = json.loads(row["choices"][0]["answer"])
             tool, values = chosen["tool"], chosen["arguments"]
@@ -204,7 +281,8 @@ def records(answered: list[Path], folder: Path, count: int, answers: int = 0) ->
                 clean[kind].append(record)
     probe.unlink(missing_ok=True)
     dice, train, valid, short = random.Random(0), [], [], {}
-    for kind, want in [(k, round(share * count / 100)) for k, (share, *_) in KINDS.items()] + [(f"say_{k}", round(share * answers / 100)) for k, share in SAY.items() if answers]:
+    for kind, want in [(k, round(share * count / 100)) for k, (share, *_) in KINDS.items()] + [(f"say_{k}", round(share * answers / 100)) for k, share in SAY.items() if answers] \
+            + [(k, round(share * functions / 200)) for k, share in FUNCTIONS.items() if functions]:
         some = clean[kind]
         dice.shuffle(some)
         train += some[:want]
@@ -224,11 +302,12 @@ if __name__ == "__main__":
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--each", type=int, default=2)
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--only", nargs="*", default=[], choices=list(KINDS), help="only scenes of these kinds")
+    parser.add_argument("--only", nargs="*", default=[], choices=[*KINDS, *FUNCTIONS], help="only scenes of these kinds")
     parser.add_argument("--count", type=int, default=100, help="choices")
+    parser.add_argument("--functions", type=int, default=0, help="scenes, or records, about everything else than notes")
     parser.add_argument("--answers", type=int, default=0, help="spoken answers on top")
     to = parser.parse_args()
     if to.what == "scenes":
-        scenes(to.files[0], to.each, to.seed, to.only)
+        scenes(to.files[0], to.each, to.seed, to.only, to.functions)
     else:
-        records(to.files[:-1], to.files[-1], to.count, to.answers)
+        records(to.files[:-1], to.files[-1], to.count, to.answers, to.functions)

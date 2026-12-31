@@ -97,6 +97,8 @@ def tools_right(calls: list, turn: dict) -> bool:
             return False
         return all(str(values.get(key, "")).casefold() in [str(x).casefold() for x in (good if isinstance(good, list) else [good])] for key, good in wanted["with"].items())
     noticed = [s for s in seen if s[0] not in SILENT]
+    if any(c["tool"] == "game_trouble" for c in turn["calls"]) and any("try_next" in told for name, _, told in calls if name == "game_trouble"):          # then the tool itself says what to try, and the user confirms it
+        noticed = [s for s in noticed if not (s[0] == "launch_options" and s[1].get("action") == "try_without")]
     if any(fits(*s, wanted) for s in seen if s[0] in SILENT for wanted in turn["calls"]):
         return not noticed
     if not turn["calls"] or not noticed:
@@ -171,7 +173,7 @@ class Model(Asking):
 
     async def _use(self, name: str, arguments: str) -> tuple[str, str]:
         told, picture = await super()._use(name, arguments)
-        self.calls.append((name, arguments, told[:300]))
+        self.calls.append((name, arguments, told[:300] + ' … "try_next"' * ('"try_next"' in told[300:])))          # tools_right asks for it
         return told, picture
 
 
@@ -235,7 +237,9 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                     offered = bool(changed) and not wants
                     fair = offered and fair_offer([c for c in session.calls if c[0] in ("remember", "forget")], turn)
                     good_tools = tools_right(session.calls, turn)
-                    serious, needless = not (good_notes and good_answer and good_tools) or bool(error), offered and not fair and turn["intent"] != "secret"
+                    only_offered = turn.get("calls") == [] and {name for name, *_ in session.calls} - SILENT <= {"remember"}          # a needless question, no wrong deed
+                    serious = not (good_notes and good_answer and (good_tools or only_offered)) or bool(error)
+                    needless = offered and not fair and turn["intent"] != "secret"
                     rows.append({"id": case["id"], "turn": number, "intent": turn["intent"], "lang": case["lang"], "game": game, "said": turn["said"], "right": not serious and not needless,
                                  "serious": serious, "needless": needless, "offered": offered and fair, "worth_offering": "offer" in turn or "offer_forget" in turn,
                                  "notes_right": good_notes, "answer_right": good_answer, "tools_right": good_tools, "wants_change": wants, "asked": list(asked),

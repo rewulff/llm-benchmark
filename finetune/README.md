@@ -164,3 +164,38 @@ plain weights 411, on QAT weights 480. If one model has to do both, the model's 
 answers, 65.3 with its own), and a small KL term about halves the forgetting ([1.5B and 3B](https://arxiv.org/abs/2512.22337)). Our rank and scale are the usual ones. A separate adapter costs time: 28 to 31 % on a 350M model
 ([source](https://arxiv.org/abs/2612.41870)), not measured here.
 **So the recipe is now:** QAT weights in form qat, adapter trained on that 4-bit model, attention and MLP only, rate with a warm-up and a cosine, every 50 records kept and measured, adapter on for the choice only (`tools/train_and_measure.zsh`).
+
+## Game pictures, a spot check, 2026-12-31
+
+`look.py`: 14 questions that ask to read (numbers, signs, counting) and 14 about the scene, official store pictures of six games, each asked twice, directly without the harness. Raw data: `results/2026-12-31-functions/look/`.
+
+| | reads, of 28 | scene, of 28 |
+|---|---|---|
+| E2B QAT, full precision, 280 tokens a picture | 7 | 22 |
+| **the same, 1,120 tokens** | 12 | **24** |
+| E4B QAT, 4 bits, 280 tokens | 13 | 26 |
+| Qwen4 | 26 | 28 |
+
+- E2B knows a ship's deck, a fight against a robot, inside from outside. It reads "Horned Whale" as "The Cr", counts a grid wrongly, and guesses now and then instead of saying that it cannot see it.
+- Limits: 14 different questions a column; store pictures are clear and may have been in the training data; the 4-bit form of E2B with pictures was not measured.
+
+## All other functions, before any training for them, 2026-12-31
+
+`dev_tools`, 64 turns, way `change`, 4 bits, one run each. Raw data: `results/2026-12-31-functions/tools/`; `right` in these files is from before a correction of the count (a test start without launch options right after
+`game_trouble` is what that tool proposes itself), the figures here are counted again from the stored calls.
+
+| | E2B QAT | E4B | Qwen4 |
+|---|---|---|---|
+| start, stop | 7 of 8 | 8 | 8 |
+| **frame rate and watts** | **4 of 9** | 8 | 9 |
+| where is what | 8 of 9 | 9 | 9 |
+| **Decky plugins** | **1 of 4** | 2 | 4 |
+| itself: eyes, voice, place | 9 of 9 | 9 | 9 |
+| storage, trouble, launch options | 9 of 9 | 9 | 9 |
+| **looks at the screen when asked** | **1 of 4** | 1 | 4 |
+| tour, undo | 4 of 4 | 4 | 4 |
+| small talk, nothing to do | 6 of 8 | 5 | 5 |
+| **all** | **49 of 64** | 55 | 61 |
+
+- E2B takes "unlimited" for nearly every frame rate that is said in words, and does not think of looking at the screen.
+- The remarks where nothing is to be done are hard for the teacher too ("Rot steht dir gut" makes its eyes red), so only its right answers may become training data.

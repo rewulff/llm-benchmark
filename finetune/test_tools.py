@@ -164,6 +164,19 @@ def test_the_right_tool_counts_and_the_wrong_one_does_not(name, wrong, tmp_path)
     assert [(r["said"], r["calls"]) for r in rows if r["right"] == wrong] == []
 
 
+@pytest.mark.parametrize("calls, wanted, right", [
+    ([("change_performance", '{"frame_rate": 40}', "")], [{"tool": "change_performance", "with": {"frame_rate": 40}}], True),
+    ([("change_performance", '{"frame_rate": 40, "tdp_watts": 9}', "")], [{"tool": "change_performance", "with": {"frame_rate": 40}}], False),          # nobody asked for the watts
+    ([("deck_status", "{}", ""), ("stop_game", "{}", "")], [{"tool": "stop_game", "with": {}}], True),
+    ([("game_trouble", '{"name": "Myst"}', '"try_next"'), ("launch_options", '{"name": "Myst", "action": "try_without"}', "")], [{"tool": "game_trouble", "with": {"name": "Myst"}}], True),
+    ([("game_trouble", '{"name": "Myst"}', "nothing found"), ("launch_options", '{"name": "Myst", "action": "try_without"}', "")], [{"tool": "game_trouble", "with": {"name": "Myst"}}], False),
+    ([("game_trouble", '{"name": "Myst"}', '"try_next"'), ("launch_options", '{"name": "Myst", "action": "remove"}', "")], [{"tool": "game_trouble", "with": {"name": "Myst"}}], False),
+    ([("deck_status", "{}", "")], [], True), ([("change_yourself", '{"eye_color": "red"}', "")], [], False), ([], [{"tool": "look_at_screen", "with": {}}], False)])
+def test_which_tools_count_as_right(calls, wanted, right):
+    script = f"import sys; sys.path.insert(0, {str(HERE)!r}); from evaluate import tools_right; print(tools_right({calls!r}, {{'calls': {wanted!r}}}))"
+    assert subprocess.run([sys.executable, "-c", script], capture_output=True, text=True).stdout.strip() == str(right)
+
+
 def test_one_model_chooses_and_another_one_speaks(tmp_path):
     server = ThreadingHTTPServer(("127.0.0.1", 0), type("Now", (Good,), {"plan": {"wants": "ask", "say": "55."}, "seen": []}))
     threading.Thread(target=server.serve_forever, daemon=True).start()
