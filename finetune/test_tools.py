@@ -102,3 +102,32 @@ def test_a_good_choice_arrives_whatever_the_way(way, plan, case, tmp_path):
     server.shutdown()
     row = json.loads((tmp_path / f"pretend-2b-{way}-set.jsonl").read_text().splitlines()[1])
     assert row["right"], (row, done.stderr[-500:])
+
+
+TRAINING = Path.home() / "omlx-test-models/ft/train/bin/python"
+
+
+@pytest.mark.skipif(not TRAINING.exists(), reason="needs mlx, which is only in the training environment")
+def test_layers_are_rounded_as_llama_cpp_does_it():
+    """The expected numbers are worked out here by hand, block by block, after quantize_row_q4_0_ref; the model computes with what mlx unpacks."""
+    script = f"""
+import json, random, sys
+sys.path.insert(0, {str(HERE)!r})
+import mlx.core as mx
+mx.set_default_device(mx.cpu)
+from rounding import q4_0
+random.seed(1)
+rows = [[random.gauss(0, 0.05) for _ in range(64)] for _ in range(6)] + [[0.0] * 32 + [0.5] * 32]
+w = mx.array(rows, dtype=mx.float32)
+p = q4_0(w)
+print(json.dumps([rows, mx.dequantize(p["weight"], p["scales"], p["biases"], group_size=32, bits=4).tolist()]))
+"""
+    done = subprocess.run([str(TRAINING), "-c", script], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-800:]
+    rows, got = json.loads(done.stdout)
+    for row, back in zip(rows, got):
+        for start in (0, 32):
+            block = row[start:start + 32]
+            scale = max(block, key=abs) / -8
+            expected = [(min(15, int(x / scale + 8.5)) - 8) * scale if scale else 0.0 for x in block]
+            assert back[start:start + 32] == pytest.approx(expected, abs=1e-6)
