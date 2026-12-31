@@ -64,6 +64,9 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **The trial (go from rwu, 2026-12-31):** the instruction stays as it is for all models (way `change`). E2B has 57 of 88 on the development sets with it, E4B 75, the teacher 84. 100 records of the
    teacher. **It goes on only if E2B then gets at least 63**, a third of the gap; else the result is "with models this small, buy size, not training". If it does: 300 and 1,000 records, 3 seeds, the
    final sets, then Qwen3.5 2B. Thinking is left out: it costs time with every answer, and the Deck has none.
+   **After the trial (rwu, 2026-12-31), in this order:** 1. update the inference stack (omlx, Splash, llama.cpp; backup, update, verify; agree with the PPLE session, it uses llama-server). Not before: the
+   trial and its control have to run on the same versions. 2. The quick test: the same scenes with 4 requests at once, omlx against Splash (its limit in omlx is 2 now). 3. If the trial goes on, the untrained
+   control is measured again on the new versions first.
 2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
    least 76 % (26/34) and notes in a longer talk at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
    1,000 examples, we stop and write down why.
