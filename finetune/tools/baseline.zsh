@@ -14,5 +14,5 @@ for m in $@; do
     for f in $T/*; do grep -v "held back" $f; rm $f; done | tee -a $O/summary.txt
     echo "$m $a took $((SECONDS-t0)) s"
   done
-  python3 -B tools/unload.py $m || exit 1
+  python3 -B tools/unload.py ${m%%:*} || exit 1
 done

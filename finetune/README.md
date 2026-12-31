@@ -70,3 +70,19 @@ Development sets read one by one, final sets only counted.
   Before the next run the sets need four answers instead of two: note it, offer to note it, answer from the notes, leave it.
 - **`--gate` was the wrong idea** (a list of words decides whether the tools for notes exist at all; E2B 23 → 32 of 50, 12 → 16 of 30). It would forbid every offer, for instance after a look at a puzzle, and it
   blocks 15 of 144 turns that do ask for a change in other words. Kept in `evaluate.py` only so that the figures can be repeated; not a proposal. The run with Qwen failed (omlx still unloading) and was thrown away.
+
+## Five ways to ask, untrained, 2026-12-31
+
+Counted by the definition of rwu (see `evaluate.py`), development sets, 88 turns, one run each. Right (serious mistakes / needless questions). The ways: `asking.py`. Raw: `results/2026-12-31-asking/`.
+
+| | E2B | Qwen 2B | E4B | Bolt | Qwen4 35B (teacher) |
+|---|---|---|---|---|---|
+| today | 45 (27/20) | 51 (31/7) | 61 (11/19) | 59 (11/20) | 82 (5/1) |
+| names | 46 (27/20) | 54 (23/13) | 65 (13/14) | 64 (10/16) | |
+| read | 55 (25/10) | 59 (25/4) | 76 (7/5) | 75 (10/3) | |
+| change | 57 (18/17) | 61 (18/9) | 75 (10/3) | 74 (11/3) | 84 (3/1) |
+| steps | 62 (21/8) | 61 (24/5) | 71 (16/1) | 69 (18/1) | |
+
+- That better instructions help and a gap between small and large stays is **not new**: it is the triangle of size, instruction and thinking in rwu's article "Die drei Währungen der KI-Intelligenz" (wulffit.de, 2026-08-04).
+- E2B corrected 0 of 8 notes with the tools of today and 8 of 8 once there is an entry for it, untrained. The guess that the name `remember` is to blame was wrong: `names` changes next to nothing for E2B.
+- **Open, and the question of this topic:** once the instruction is settled, can training stand in for size, and what does it cost? With `change` for both, E2B has 57 and E4B 75.
