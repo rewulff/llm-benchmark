@@ -123,16 +123,22 @@ class Model(Asking):
     calls: list
     spoken: list          # every request for a spoken answer and what came back, word for word
     silent = False
+    speaker = ""          # another model that says it, once the choice is made: an adapter that is only switched on for the choice
 
     async def _stream(self, messages: list[dict], last: bool, force: bool = False, more: tuple = (), schema: dict | None = None):
         """With --choices-only nothing is said after the last choice: the answer is not asked for and not judged."""
         if self.silent and schema is FORM:
             yield {"content": '{"say": "", "show": "", "mood": "neutral"}'}
             return
-        text = ""
-        async for delta in super()._stream(messages, last, force, more, schema):
-            text += delta.get("content") or ""
-            yield delta
+        text, chooser = "", self._model
+        if schema is FORM and self.speaker:
+            self._model = self.speaker
+        try:
+            async for delta in super()._stream(messages, last, force, more, schema):
+                text += delta.get("content") or ""
+                yield delta
+        finally:
+            self._model = chooser
         if schema is FORM:          # as the harness sends it: the request for the form goes behind the last sentence, or stands alone
             plain = messages[-1]["role"] == "user" and isinstance(messages[-1]["content"], str)
             self.spoken.append({"messages": [*messages[:-1], messages[-1] | {"content": messages[-1]["content"] + IN_FORM}] if plain else [*messages, {"role": "user", "content": IN_FORM.strip()}],
@@ -181,7 +187,7 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                 session = Model(system_prompt(locale, games, small=True), address=to.base, model=model, key_file=to.key_file, header=to.header, reminder=locale["reminder"],
                                 hub=str(Path(folder) / "hub"), notes=lambda: memory.for_the_model(game, locale["notes"]), unknown=locale["ui"]["unknown"],
                                 unchanged=locale["ui"]["notes_unchanged"], decide_first=True, games=games, settings=small.settings(model.rpartition("--")[2]))
-                session.way = to.ask
+                session.way, session.speaker = to.ask, to.speaker
             try:
                 for number, turn in enumerate(case["turns"], 1):
                     now["turn"], session.calls, session.choices, session.spoken, reference = turn, [], [], [], memory.notes()
@@ -254,6 +260,7 @@ async def main() -> None:
     parser.add_argument("--header", default="Authorization")
     parser.add_argument("--ask", choices=WAYS, default="today", help="how the model is asked, see asking.py")
     parser.add_argument("--any-size", action="store_true", help="ask a large model like a small one, to see what the teacher can do")
+    parser.add_argument("--speaker", default="", help="this model speaks, MODEL only chooses; the result file is called MODEL+speaker")
     parser.add_argument("--keep-choices", action="store_true", help="keep every prompt and its answer word for word, of the choices and of what is said, for training data (not with --ask today)")
     parser.add_argument("--choices-only", action="store_true", help="do not have it say anything after the last choice; answers are not judged then")
     parser.add_argument("--jobs", type=int, default=4, help="cases at the same time, all with the same model; use 1 if the seconds matter")
@@ -278,10 +285,10 @@ async def main() -> None:
                 return await play(case, to.model, games, to)
         rows = [row for played in await asyncio.gather(*map(one, cases)) for row in played]
         head = {"model": to.model, "set": file.name, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()[:16], "harness": str(HARNESS), "at": time.strftime("%Y-%m-%d %H:%M"),
-                "settings": small.settings(to.model), "jobs": to.jobs, "ask": to.ask}
+                "settings": small.settings(to.model), "jobs": to.jobs, "ask": to.ask, "speaker": to.speaker}
         with suppress(OSError):
             head["harness_commit"] = (HARNESS / "COMMIT").read_text().strip()
-        (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}-{to.ask}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
+        (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}{'+speaker' * bool(to.speaker)}-{to.ask}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
         report(f"{to.model} {to.ask} {file.stem}", rows, reserved)
         if broken := sum(bool(r["error"]) for r in rows):
             sys.exit(f"NOT VALID: {broken} of {len(rows)} turns ended with an error, first: {next(r['error'] for r in rows if r['error'])}")

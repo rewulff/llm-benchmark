@@ -120,6 +120,16 @@ def test_what_is_kept_for_training_is_what_was_asked_and_answered(tmp_path):
     assert {r["kind"]: json.loads(r["messages"][-1]["content"]).get("say") for r in kept} == {"ask": None, "say_ask": plan["say"]}
 
 
+def test_one_model_chooses_and_another_one_speaks(tmp_path):
+    server = ThreadingHTTPServer(("127.0.0.1", 0), type("Now", (Good,), {"plan": {"wants": "ask", "say": "55."}, "seen": []}))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    (tmp_path / "set.jsonl").write_text(json.dumps({"id": "x", "game": "Portal", "before": [["Tor geht mit 55 auf", "Portal"]], "said": "Wie ging das Tor auf?", "intent": "recall", "answer": ["55"]}) + "\n")
+    run("evaluate.py", "chooser-2b", tmp_path / "set.jsonl", "--ask", "change", "--speaker", "speaker-2b", "--base", f"http://127.0.0.1:{server.server_port}/v1", "--out", tmp_path)
+    server.shutdown()
+    assert {("say" in body["response_format"]["json_schema"]["schema"].get("properties", {}), body["model"]) for body in server.RequestHandlerClass.seen} == {(False, "chooser-2b"), (True, "speaker-2b")}
+    assert (tmp_path / "chooser-2b+speaker-change-set.jsonl").exists()
+
+
 @pytest.mark.parametrize("answer, said, flaw", [
     ("<say>Säbelzahn? Kenn ich.</say><show>Kenn ich.</show><mood>smug</mood>", "Kennst du Tiger?", []),
     ("<say></say><show>Weiß ich nicht.</show><mood>neutral</mood>", "Wie spät ist es?", ["nothing said"]),
@@ -145,15 +155,19 @@ from rounding import q4_0
 random.seed(1)
 rows = [[random.gauss(0, 0.05) for _ in range(64)] for _ in range(6)] + [[0.0] * 32 + [0.5] * 32]
 w = mx.array(rows, dtype=mx.float32)
-p = q4_0(w)
-print(json.dumps([rows, mx.dequantize(p["weight"], p["scales"], p["biases"], group_size=32, bits=4).tolist()]))
+back = [mx.dequantize(p["weight"], p["scales"], p["biases"], group_size=32, bits=4).tolist() for p in (q4_0(w), q4_0(w, closer=True))]
+print(json.dumps([rows, *back]))
 """
     done = subprocess.run([str(TRAINING), "-c", script], capture_output=True, text=True)
     assert done.returncode == 0, done.stderr[-800:]
-    rows, got = json.loads(done.stdout)
-    for row, back in zip(rows, got):
+    rows, plain, closer = json.loads(done.stdout)
+    took_seven = 0
+    for row, back, near in zip(rows, plain, closer):
         for start in (0, 32):
             block = row[start:start + 32]
-            scale = max(block, key=abs) / -8
-            expected = [(min(15, int(x / scale + 8.5)) - 8) * scale if scale else 0.0 for x in block]
-            assert back[start:start + 32] == pytest.approx(expected, abs=1e-6)
+            by_step = [[(min(15, max(0, int(x / scale + 8.5))) - 8) * scale if scale else 0.0 for x in block] for scale in (max(block, key=abs) / -8, max(block, key=abs) / 7)]
+            wrong = [sum((a - b) ** 2 for a, b in zip(block, tried)) for tried in by_step]
+            assert back[start:start + 32] == pytest.approx(by_step[0], abs=1e-6)
+            assert near[start:start + 32] == pytest.approx(by_step[wrong[1] < wrong[0]], abs=1e-6)
+            took_seven += wrong[1] < wrong[0]
+    assert took_seven
