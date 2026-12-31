@@ -69,6 +69,10 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    control is measured again on the new versions first.
    **Result of the trial (2026-12-31):** passed, 71 of 88 in full precision (untrained 59) and 67 at 4 bits (untrained 49), E4B untrained 77. Small losses elsewhere. Table and caveats in `finetune/README.md`.
    How far it goes on is for rwu to decide: broadly, if a usable brain for Deck-o-Tron can come out of it, else only what the questions and the article need.
+   **Another base to check first, not measured yet:** Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
+   Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the
+   rounding. Before the next training: E2B QAT untrained, development sets, way `change`, in full precision and at 4 bits. `make_model.py` rounds to nvfp4, QAT was made for Q4_0 (blocks of 32), so it needs
+   that form too. If 4 bits then lose clearly less than with the plain weights, QAT is the base for the rest and the trial's recipe is repeated on it once. Open: whether the gain survives a LoRA.
 2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
    least 76 % (26/34) and notes in a longer talk at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
    1,000 examples, we stop and write down why.
