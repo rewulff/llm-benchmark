@@ -55,11 +55,15 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **Done on 2026-12-31 on the Mac:** `finetune/to_litertlm.py`, 5 minutes, 2.86 GB, answers properly in German on the Mac's graphics. Open: speed on the Deck beside
    Google's own file.
 1. Test sets, then training data in the `chat`/`tools` form of `mlx_lm.lora`.
-   **Test sets and baseline done on 2026-12-31**, see `finetune/README.md`. Two consequences, both **proposed, to be decided by rwu**:
-   - *The gate of step 2 has to be read on the new sets.* 76 % and 88 % were Bolt's rates on the old checks. On the new final sets, counted the old way, Bolt gets 88 % and 78 %: the old gate would be
-     too low for requests and too high for talks. Proposal: at least as good as Bolt on the same questions, that is requests 63/100 (old way 88) and talks 32/60 (old way 47).
-   - *The harness comes first once more.* Offering the tools for notes only when the talk is about notes takes E2B from 23 to 32 of 50 without training. Proposal: train and compare on top
-     of that, so that the training is spent on what the harness cannot do: correcting and deleting. All models are then measured again with it, Bolt too, and the gate moves along.
+   **Test sets and baseline done on 2026-12-31**, see `finetune/README.md`. The old gate does not fit the new questions; **rwu wants a new one**: as good as the bar (Bolt, E4B) on the same questions.
+   The figures are set after 1a, because the count changes.
+
+   **A step back (rwu, 2026-12-31), proposed order.** For the third time what looked like a weakness of the model was partly the way we ask (our line about the running game, the harness of the night,
+   now `remember`). So nothing is trained and nothing patched before these are settled:
+   - 1a. **What is right?** Four answers: note it, offer to note it, answer from the notes, leave it; and which mistake costs what (a wrong note more than a needless question). rwu decides, then the sets are relabelled.
+   - 1b. **The way of asking, once and for all models:** today's tools against clear names with a way to read, against two small steps (what is wanted, then which note). Development sets.
+   - 1c. **The teacher on the same questions** (Qwen4-35B-A3B). What it cannot do, it cannot teach.
+   - 1d. **Then decide about training.** Only what E4B can and E2B cannot after 1b is a case for it, perhaps correcting and deleting. If nothing is left, "the harness was enough" is the result.
 2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
    least 76 % (26/34) and notes in a longer talk at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
    1,000 examples, we stop and write down why.

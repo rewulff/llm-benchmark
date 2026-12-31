@@ -49,15 +49,24 @@ omlx, 4 bit, harness 0.9.0, one run. In brackets: as the old checks count.
 What it shows:
 
 - **The sets separate the models.** E2B against Bolt: 3 requests only E2B got right, 22 only Bolt; in talks 0 and 21 (sign test, p < 0.001 for both).
-- **All but Qwen reach for the notes nearly always**, the good ones too: E4B in 47 of 63 turns that did not ask for it. "How deep was the wreck?" makes E2B note the note
-  that is already there. The old checks could not see it.
-- **What E2B really cannot do** is changing what is there: correct a note 0 of 16, delete one 2 of 21, on the final sets. That is the case for training.
+- **All but Qwen reach for the notes nearly always**, E4B in 47 of 63 turns that did not ask for it. That is not one fault but several, see below.
+- E2B corrects a note in 0 of 16 turns and deletes one in 2 of 21, E4B in 14 and 11 (final sets). Whether that is the model or the way it is asked is **open**.
 - Same model, one or four questions at a time: 1 of 50 verdicts differed.
 
-**The cheap way** (`--gate`: the tools for notes can only be chosen if this sentence or the one before has a word about notes), development sets, one run:
+## Read again, 2026-12-31: much of it may be the way we ask
 
-| | requests (50) | talks (30) |
-|---|---|---|
-| E2B | 23 → 32 | 12 → 16 |
+Development sets read one by one, final sets only counted.
 
-It repairs what is left alone (recall 0/5 → 5/5) and nothing of the changes (16/30 → 16/30, 7/17 → 7/17). Not measured yet for the others: the run with Qwen failed (omlx still unloading, 26 errors) and was thrown away.
+| in both sets together | E2B | Qwen 2B | E4B | Bolt |
+|---|---|---|---|---|
+| nothing to do (82 turns): chose `just_talk` | 0 | 5 | 10 | 11 |
+| asked for something that stands in the notes (31 turns): tried to **write** a note | 29 | 6 | 29 | 28 |
+| of these, the text was a note that is there already | 22 | 5 | 22 | 23 |
+
+- **There is a tool to write notes and none to read them**, and it is called `remember`, which in English also means to recall. "How deep was the wreck?" → `remember("wreck at 430 m")`: the model has found
+  the right note and has no other place to put it. That the name does it is a guess, not measured. E4B does it as often as E2B, so it is not simply a question of size.
+- **Saying "nothing to do" hardly happens.** The model has to choose one of 16 entries, and that one stands last.
+- **Our count is too simple.** "The crate says 5823" → "Shall I remember this? 5823" can be just what one wants from a companion (rwu). It counted as a mistake, like noting "Cuphead is running".
+  Before the next run the sets need four answers instead of two: note it, offer to note it, answer from the notes, leave it.
+- **`--gate` was the wrong idea** (a list of words decides whether the tools for notes exist at all; E2B 23 → 32 of 50, 12 → 16 of 30). It would forbid every offer, for instance after a look at a puzzle, and it
+  blocks 15 of 144 turns that do ask for a change in other words. Kept in `evaluate.py` only so that the figures can be repeated; not a proposal. The run with Qwen failed (omlx still unloading) and was thrown away.
