@@ -1,6 +1,6 @@
 # Can fine-tuning lift a very small model over the bar of a real product?
 
-State 2026-12-31: agreed with rwu, not started. First case is Deck-o-Tron (voice companion, `formin/deck-o-tron`), second case is PPLE.
+State 2026-12-31: agreed with rwu, step 0 done on the Mac. First case is Deck-o-Tron (voice companion, `formin/deck-o-tron`), second case is PPLE.
 The point is not one tuned model, it is knowledge that carries over: **what training repairs, what it does not, and what it costs.**
 
 ## Why it might work
@@ -43,6 +43,8 @@ Hypothesis: training repairs behaviour and does not repair knowledge. Both halve
 0. **The way to the device first.** Turn the untrained E2B from Hugging Face into `.litertlm` ourselves and compare with Google's own file. Google has
    notebooks for this (`Gemma4_E2B_TorchTPU_Fine_Tuning`, `medgemma2_gemma4_e4b_scin_sft_finetune_litertlm`), written for Colab. If it fails: GGUF and
    llama.cpp stay open, which is slower on the Deck.
+   **Done on 2026-12-31 on the Mac:** `finetune/to_litertlm.py`, 5 minutes, 2.86 GB, answers properly in German on the Mac's graphics. Open: speed on the Deck beside
+   Google's own file.
 1. Test sets, then training data in the `chat`/`tools` form of `mlx_lm.lora`.
 2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
    least 76 % (26/34) and honesty at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
