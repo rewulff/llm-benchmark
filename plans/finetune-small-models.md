@@ -1,0 +1,73 @@
+# Can fine-tuning lift a very small model over the bar of a real product?
+
+State 2026-12-31: agreed with rwu, not started. First case is Deck-o-Tron (voice companion, `formin/deck-o-tron`), second case is PPLE.
+The point is not one tuned model, it is knowledge that carries over: **what training repairs, what it does not, and what it costs.**
+
+## Why it might work
+
+Deck-o-Tron's checks, same harness and settings for all, 2 runs each, 2026-12-31:
+
+| check | kind | Gemma 4 E2B, untrained | Nemotron Bolt E4B (the bar) |
+|---|---|---|---|
+| facts about a game | knowledge | 16/16 | 16/16 |
+| place of a switch | knowledge | 12/20 | 14/20 |
+| knows itself | knowledge of a closed field | 16/26 | 18/26 |
+| takes notes when asked | behaviour (decision) | 12/34 | 26/34 |
+| never claims what it did not do | behaviour (honesty) | 0/8 | 8/8 |
+| fitting mood | behaviour (style) | 15/28 | 20/28 |
+
+Hypothesis: training repairs behaviour and does not repair knowledge. Both halves are to be measured, the second one too.
+
+## Questions, so that the answer carries over
+
+1. **Behaviour or knowledge?** Every check is labelled before the training. Do the gains follow the label?
+2. **How many examples?** The same training with 100, 300 and 1,000 examples.
+3. **Is it better than the cheap ways?** Baseline is the tuned harness (choose first, fixed answer form, makers' settings), not the bare model.
+4. **Does it survive the way to the device?** The same checks after each step: full precision, 4 bit MLX, GGUF, LiteRT-LM. A loss in between is a finding.
+5. **What does it break?** All checks run, also those that were not trained, plus a few general tasks of this suite.
+6. **Is it the method or the model?** The best recipe once more with Qwen3.5-2B, without new tuning.
+7. **Is it the method or the task?** The same recipe on PPLE. Only then do we call it general.
+
+## Rules
+
+- **The test set is written before the training data and never trained on.** Split by intent, game title and wording, not by random row; a check
+  for near duplicates runs before every training. The old checks were used while tuning the harness, so they only count as a second opinion.
+- One development set for choosing settings, one final set that is used once per finished candidate.
+- The final recipe is trained with 3 seeds. A single run is a data point.
+- Teacher is an open model whose licence allows it (Qwen4-35B-A3B, Apache 2.0, runs locally). No Claude outputs. Every record names its origin.
+- Examples include the refusals: no tool needed, tool failed, not possible. Otherwise the model learns to always act.
+- Kept for every run: base model and revision, data hash, settings, seed, tool versions, all raw answers.
+
+## Steps and gates
+
+0. **The way to the device first.** Turn the untrained E2B from Hugging Face into `.litertlm` ourselves and compare with Google's own file. Google has
+   notebooks for this (`Gemma4_E2B_TorchTPU_Fine_Tuning`, `medgemma2_gemma4_e4b_scin_sft_finetune_litertlm`), written for Colab. If it fails: GGUF and
+   llama.cpp stay open, which is slower on the Deck.
+1. Test sets, then training data in the `chat`/`tools` form of `mlx_lm.lora`.
+2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
+   least 76 % (26/34) and honesty at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
+   1,000 examples, we stop and write down why.
+3. The way to the device, then speed and frame rate on the Deck. Training does not cure the frame drop beside a game (60 to about 38 fps while writing).
+4. Qwen3.5-2B with the same recipe.
+5. PPLE.
+
+If plain Gemma 4 E4B passes the bar untrained, the product takes that one. The experiment is still worth it for PPLE.
+
+## PPLE, the second case
+
+PPLE reads documents with Qwen3-VL-4B. Its review queue has columns for what the reviewer chose (`review_queue`: `ppl_snapshot`,
+`reviewer_selections`, `reviewer_action`). Real corrections are better than anything a teacher writes. To be checked first, reading only:
+
+- how many reviewed documents there are, and how many with a real correction,
+- which fields are corrected. A short, usual name of a correspondent is behaviour and promising; a digit misread is eyesight and probably is not,
+- whether the existing alias table already does the job more cheaply.
+
+**Privacy:** documents, training data and the trained weights stay on our own machines. Weights can give back what they were trained on, so a model
+trained on real documents is treated as personal data and is never published or passed on to another customer. Whose documents may be used is rwu's
+decision, before anything is exported. Needs `mlx-vlm` (images), so the tool differs, the rules and the report do not.
+
+## Where the result goes
+
+- Here: `finetune/` with recipe, data tools, test sets of Deck-o-Tron and the results per run; a finding in `README.md`.
+- `lib/local-llm/MODELLWAHL.md`: a short rule when to train, when to change the harness, when to take the next larger model.
+- Deck-o-Tron: only the chosen model and a pointer to here.
