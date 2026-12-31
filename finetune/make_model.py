@@ -4,7 +4,7 @@
 Usage: make_model.py BASE OUT [--adapter FOLDER] [--form nvfp4|google|qat]            needs mlx-lm 0.32.2 (the environment ~/omlx-test-models/ft/train)
 Without --adapter it is the control: the untrained model on exactly the same way. Only a comparison with that one says something about the training.
 The forms: rounding.py.
-Side effects: writes OUT (for E2B about 2.6 GB as nvfp4, 3.4 GB as google or qat; text only) and refuses if it is there already; needs about 11 GB of memory. The full model is never written, the disk is short.
+Side effects: writes OUT (for E2B about 2.6 GB as nvfp4, 3.4 GB as google, 2.6 GB as qat; text only) and refuses if it is there already; needs about 11 GB of memory. The full model is never written, the disk is short.
 """
 import argparse
 import sys

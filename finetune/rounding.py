@@ -2,8 +2,9 @@
 
     nvfp4    everything, the word tables too, in blocks of 16; what the first trial used
     google   as in Google's own file gemma-4-E2B_q4_0-it.gguf, read from its header on 2026-12-31: the layers in Q4_0, the two word tables with 6 bits, per_layer_model_projection left as it is.
-    qat      the same, but every block takes the closer one of two scales: its furthest value is step -8 (as llama.cpp always has it) or step 7. Google's QAT weights lie on such a grid already,
-             39.5 % of the blocks with step 7: the error of the weights is 0.2 % this way and 5.0 % in Google's own file (measured on 24 layers of E2B, 2026-12-31).
+    qat      layers and word tables in Q4_0, and every block takes the closer one of two scales: its furthest value is step -8 (as llama.cpp always has it) or step 7. Google's QAT weights lie on
+             such a grid already, 39.5 % of the blocks with step 7. Error of the weights this way 0.2 %; as in Google's own file 5.0 % in the layers and 2.1 % in the tables, though those have 6 bits
+             (measured on 24 layers and every tenth row of the tables of E2B, 2026-12-31). Smaller and closer at once, but only for the QAT weights.
 
 Q4_0 is a form of llama.cpp: blocks of 32, one scale each, taken from the value that is furthest from zero. mlx has no such mode, but its affine form can hold exactly the same numbers
 (scale d, offset -8 d), so the layers are worked out here and put into affine layers.
@@ -37,16 +38,25 @@ def q4_0(weight: mx.array, closer: bool = False) -> dict[str, mx.array]:
     return {"weight": packed, "scales": scale.squeeze(-1), "biases": (-8 * scale).squeeze(-1)}
 
 
+def in_parts(weight: mx.array, closer: bool, rows: int = 16384) -> dict[str, mx.array]:
+    """The word tables are too large to be worked out at once."""
+    done = []
+    for start in range(0, weight.shape[0], rows):
+        done.append(q4_0(weight[start:start + rows], closer))
+        mx.eval(list(done[-1].values()))
+    return {part: mx.concatenate([d[part] for d in done]) for part in done[0]}
+
+
 def to_4_bits(model: nn.Module, config: dict, form: str) -> tuple[nn.Module, dict]:
     if form == "nvfp4":
         return quantize_model(model, config, None, None, mode="nvfp4")
-    full = {name: module.weight for name, module in model.named_modules() if isinstance(module, nn.Linear) and not name.endswith(AS_IT_IS)}
+    full = {name: module.weight for name, module in model.named_modules() if isinstance(module, (nn.Linear, nn.Embedding) if form == "qat" else nn.Linear) and not name.endswith(AS_IT_IS)}
     model, config = quantize_model(model, config, LAYERS["group_size"], LAYERS["bits"], mode="affine",
-                                   quant_predicate=lambda name, module: False if name.endswith(AS_IT_IS) else dict(TABLES) if isinstance(module, nn.Embedding) else True)
+                                   quant_predicate=lambda name, module: False if name.endswith(AS_IT_IS) else dict(TABLES) if form == "google" and isinstance(module, nn.Embedding) else True)
     count = 0
     for name, module in model.named_modules():
-        if isinstance(module, nn.QuantizedLinear):
-            exact = q4_0(full.pop(name), closer=form == "qat")
+        if name in full:
+            exact = in_parts(full.pop(name), closer=form == "qat")
             for part, value in exact.items():
                 assert module[part].shape == value.shape and module[part].dtype == value.dtype, (name, part, module[part].shape, value.shape, module[part].dtype, value.dtype)
                 module[part] = value
