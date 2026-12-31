@@ -85,23 +85,25 @@ decision, before anything is exported. Needs `mlx-vlm` (images), so the tool dif
 knows personally use. Not for customers. So the recipe is general and may be published, the PPLE model and its data are personal and stay here.
 Only counts were read so far; before a cloud model reads any content, rwu is asked.
 
-**Counted on 2026-12-31, read-only, no contents:** 98 documents with the tag (50 correspondents, 7 types, 54 of them one page), 94 with a decision in the
-review, 88 approved. Model output of the first try beside what Paperless holds today:
+**The set is the tag `pple-enhanced` (rwu, 2026-12-31):** 88 documents, all with a decision, 85 approved, none marked confidential, 43 correspondents.
+Read-only; counts, and names of correspondents with rwu's leave. The model's own value of the **first try** beside what Paperless holds today:
 
 | field | equal | remark |
 |---|---|---|
-| date | 91/94 | nothing to train |
-| document type | 89/94 | nothing to train |
-| correspondent | 67/94 | in 17 of the other 27 one name contains the other: long form beside the usual short one |
-| title | 4/94 | not looked into: writing back may format the title |
-| tax relevant (approved tries) | 59/88 | 23 times the model said yes and the review holds no. The box starts empty, so this may be the default and not a correction |
+| date | 86/88 | |
+| document type | 84/88 | |
+| correspondent | 83/88 | the 5 others: two nearly the same, one other form of Amazon, two misread letters |
+| title | 69/88 | 84/85 in the approved try, after rescans |
+| tax relevant | 56/85 (approved tries) | badly defined, see below |
 
-**The set is the tag `pple-enhanced` (rwu, same day):** 88 documents, all with a decision, 85 approved, none marked confidential, 43 correspondents. 85 of
-them also carry `pple-to-process`, so the picture stays: first try equal to Paperless for date 86/88, type 84/88, correspondent 62/88 (16 of the other 26
-long form beside short form), title 2/88.
+The reviewer saw the model's value first, so agreement is somewhat flattering, and the set leans towards Qwen when another model is compared.
 
-What follows, as a hypothesis: the alias table for correspondents is empty (0 entries). Filling it could lift that field from 70 % to about 89 % without
-training. That comes first. 88 documents are also few: a test set split by correspondent leaves about 60 to train on, below our smallest size of 100.
+**Corrected:** an earlier version said 62/88 for the correspondent and recommended filling the alias table. That compared the wrong field: `korrespondent` holds
+the merged value, partly the old guess of Paperless; the model's own value is `fields.korrespondent.ai`. There is next to nothing for aliases to repair.
+
+**So PPLE is no case for training now.** The fields that are well defined have almost no room left, and the one with room has no valid labels: "tax relevant" mixes two
+questions, input tax of the business and deduction in the private income tax return (rwu, 2026-12-31; `ppl-enhancer#448`). Definition first, then labels, then measuring.
+What is worth doing: Qwen3-VL-4B (live) against Gemma 4 E4B on these 88 documents. The verdict "weak eyesight" for Gemma from April rests on one document.
 
 ## Where the result goes
 
