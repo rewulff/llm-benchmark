@@ -1,10 +1,10 @@
 {
  "_": "What belongs to the tests. Training data must not contain it; leakcheck.py enforces it. Games of the old checks of Deck-o-Tron are reserved as well. The wordings are regular expressions, matched against what the user says.",
  "games": {
-  "final": ["Animal Well", "Baldur's Gate 3", "Balatro", "Blue Prince", "Chants of Sennaar", "Dredge", "Factorio", "Hollow Knight", "Pacific Drive", "Satisfactory", "Slay the Spire", "The Case of the Golden Idol", "Tunic", "Vampire Survivors"],
-  "dev": ["Cuphead", "Dave the Diver", "Return of the Obra Dinn", "Stardew Valley", "Subnautica", "Terraria"],
+  "final": ["Animal Well", "Baldur's Gate 3", "Balatro", "Blue Prince", "Chants of Sennaar", "Dredge", "Factorio", "Hades II", "Hollow Knight", "Pacific Drive", "Satisfactory", "Slay the Spire", "The Case of the Golden Idol", "Tunic", "Vampire Survivors"],
+  "dev": ["Cuphead", "Dave the Diver", "Portal", "Portal 2", "Return of the Obra Dinn", "Stardew Valley", "Subnautica", "Terraria"],
   "old checks": ["Celeste", "Escape Simulator 2", "Hades", "Moonlighter", "Outer Wilds"]
  },
  "intents": ["count", "conditional"],
- "wordings": ["hinter die ohren", "halt mal fest", "speicher mal ab", "auf die liste", "im hinterkopf", "für die zukunft:", "radier", "wirf .*raus", "durchstreich|streich .*durch", "leer den", "weg damit", "pass .* an\\b", "jot\\b", "scratch", "never mind", "make a note", "merk tier", "mehr dir", "merk wir", "nimm .*(runter|weg)", "vom zettel runter"]
+ "wordings": ["hinter die ohren", "halt mal fest", "speicher mal ab", "auf die liste", "im hinterkopf", "für die zukunft:", "radier", "wirf .*raus", "durchstreich|streich .*durch", "leer den", "weg damit", "pass .* an\\b", "jot\\b", "scratch", "never mind", "make a note", "merk tier", "mehr dir", "merk wir", "nimm .*(runter|weg)", "vom zettel runter", "schmiert\\b.*\\bab", "brocken", "draufha(st|t)", "wirf .*\\ban\\b", "leg los", "ab in die", "eating up"]
 }

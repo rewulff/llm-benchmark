@@ -72,6 +72,8 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **The small programme:** QAT weights measured first (done, they are the base now); the 100 records again with the new recipe; 300 records; two more seeds of the best recipe; one run on E4B; the final sets once.
    If E4B gets 82 or more without losing elsewhere, the broad programme is talked about again.
    **First result with the new recipe (2026-12-31, 22:00):** E2B QAT, the same 100 records, seed 0: 81 of 88 after 300 steps, 82 after 250; untrained 67, E4B untrained 77, teacher 84.
+   **rwu, 2026-12-31, 22:15:** a spot check with game pictures first (`finetune/look.py`), then the 300 records over **all functions but looking at the screen**, instead of three times as many notes. The question: can the small one learn
+   to operate the whole of Deck-o-Tron? New test sets for that were written before any data (`dev_tools`, `final_tools`). Wit, longer talks and knowledge about games are not part of it.
    **Fixed before the next runs, so that nobody picks the nicest state afterwards:** seeds 1 and 2 with the same data and settings; what counts is the state after the last step, not the best one on the way. The recipe holds if all
    three seeds end at 77 or more, the level of the untrained E4B. If one falls below it, the spread is the result, and more records come before anything else. The final sets are run once, for the recipe that is settled then,
    with all its seeds.

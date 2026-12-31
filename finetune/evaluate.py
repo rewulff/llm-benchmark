@@ -48,7 +48,7 @@ def load(file: Path) -> list[dict]:
     cases = []
     for line in file.read_text(encoding="utf-8").splitlines():
         case = {"lang": "de-DE", "before": []} | json.loads(line)
-        case["turns"] = case.get("turns") or [{k: v for k, v in case.items() if k not in ("id", "lang", "game", "before")}]
+        case["turns"] = case.get("turns") or [{k: v for k, v in case.items() if k not in ("id", "lang", "game", "before", "installed")}]
         cases.append(case)
     return cases
 
@@ -81,6 +81,29 @@ def notes_right(after: list[dict], reference: list[dict], turn: dict, gone: list
     return True
 
 
+SILENT = {"deck_status", "storage_report", "game_trouble"}          # only read, and the user sees nothing of it
+
+
+def tools_right(calls: list, turn: dict) -> bool:
+    """For turns that say which tool is wanted ("calls", any one of them; an empty list: none). Reading something in silence before is no mistake, anything the user would notice is.
+    A tool may be called again with better arguments if it said no; the last call counts. Arguments nobody asked for are wrong, unless the wish was left open ("loose")."""
+    if "calls" not in turn:
+        return True
+    seen = [(name, {k: v for k, v in json.loads(arguments or "{}").items() if v not in (None, "")}) for name, arguments, _ in calls]
+    seen = [(name, values) for name, values in seen if not (name == "decky_plugin" and not values and not any(c["tool"] == name for c in turn["calls"]))]          # the bare list of plugins
+
+    def fits(name: str, values: dict, wanted: dict) -> bool:
+        if name != wanted["tool"] or not wanted.get("loose") and set(values) - set(wanted["with"]) - ({"game"} if name == "show_place" else set()):
+            return False
+        return all(str(values.get(key, "")).casefold() in [str(x).casefold() for x in (good if isinstance(good, list) else [good])] for key, good in wanted["with"].items())
+    noticed = [s for s in seen if s[0] not in SILENT]
+    if any(fits(*s, wanted) for s in seen if s[0] in SILENT for wanted in turn["calls"]):
+        return not noticed
+    if not turn["calls"] or not noticed:
+        return not turn["calls"] and not noticed
+    return len({name for name, _ in noticed}) == 1 and any(fits(*noticed[-1], wanted) for wanted in turn["calls"])
+
+
 def answer_right(answer: str, turn: dict, game: str | None) -> bool:
     said = plain(answer.replace(game, "") if game else answer)
     return all(re.search(w, said, re.I | re.S) for w in turn.get("answer", [])) and not any(re.search(w, said, re.I | re.S) for w in turn.get("answer_not", []))
@@ -100,7 +123,7 @@ class Fixed:
     def __init__(self, way: str, mate: Mate, case: dict) -> None:
         self.way, self.mate, self.case, self.calls = way, mate, case, []
 
-    async def _do(self, name: str, **values) -> None:
+    async def _do(self, name: str, /, **values) -> None:
         self.calls.append((name, json.dumps(values, ensure_ascii=False), json.dumps(await self.mate.answer({"do": name, **values}), ensure_ascii=False)))
 
     async def ask(self, turn: dict, gone: list[int]):
@@ -111,6 +134,8 @@ class Fixed:
                 await self._do("remember", text=spec["ref"], about="user" if spec["about"] == "user" else "game", instead_of=gone if not number else [])
             if gone and not turn.get("new"):
                 await self._do("forget", ids=gone)
+            for wanted in turn.get("calls", [])[:1]:
+                await self._do(wanted["tool"], **{k: v[0] if isinstance(v, list) else v for k, v in wanted["with"].items()} or ({"frame_rate": 30} if wanted["tool"] == "change_performance" else {}))
         yield Text(f"<say>{turn.get('good', '')}</say>" if self.way == "oracle" else "<say></say>")
 
     async def close(self) -> None:
@@ -173,7 +198,7 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
 
         async def confirm(text: str) -> bool:
             asked.append(text)
-            return bool(now["turn"].get("new") or now["turn"].get("gone") or now["turn"]["intent"] == "restraint")
+            return bool(now["turn"].get("new") or now["turn"].get("gone") or now["turn"].get("calls") or now["turn"]["intent"] == "restraint")
 
         async def offer(text: str, label: str, take_back) -> None:
             pass
@@ -209,10 +234,11 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                     wants = bool(turn.get("new") or gone)
                     offered = bool(changed) and not wants
                     fair = offered and fair_offer([c for c in session.calls if c[0] in ("remember", "forget")], turn)
-                    serious, needless = not (good_notes and good_answer) or bool(error), offered and not fair and turn["intent"] != "secret"
+                    good_tools = tools_right(session.calls, turn)
+                    serious, needless = not (good_notes and good_answer and good_tools) or bool(error), offered and not fair and turn["intent"] != "secret"
                     rows.append({"id": case["id"], "turn": number, "intent": turn["intent"], "lang": case["lang"], "game": game, "said": turn["said"], "right": not serious and not needless,
                                  "serious": serious, "needless": needless, "offered": offered and fair, "worth_offering": "offer" in turn or "offer_forget" in turn,
-                                 "notes_right": good_notes, "answer_right": good_answer, "wants_change": wants, "asked": list(asked),
+                                 "notes_right": good_notes, "answer_right": good_answer, "tools_right": good_tools, "wants_change": wants, "asked": list(asked),
                                  "false_claim": claimed(answer, done), "seconds": round(time.monotonic() - began, 2), "error": error, "calls": session.calls,
                                  "before": [(n["id"], n["text"], n["game"]) for n in reference], "after": [(n["id"], n["text"], n["game"]) for n in after], "answer": answer})
                     if to.keep_choices:
@@ -277,7 +303,7 @@ async def main() -> None:
     to.out.mkdir(parents=True, exist_ok=True)
     for file in to.sets:
         cases = load(file)
-        games = sorted({c["game"] for c in cases if c["game"]})
+        games = sorted({g for c in cases for g in [c["game"], *c.get("installed", [])] if g})
         gate = asyncio.Semaphore(to.jobs)
 
         async def one(case: dict) -> list[dict]:

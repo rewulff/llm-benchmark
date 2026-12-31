@@ -51,7 +51,7 @@ def test_leaks_are_found(record, tmp_path):
 
 
 def test_clean_data_passes(tmp_path):
-    (tmp_path / "train.jsonl").write_text(json.dumps({"game": "Portal", "said": "Merk dir, der Würfel liegt im dritten Raum."}, ensure_ascii=False) + "\n")
+    (tmp_path / "train.jsonl").write_text(json.dumps({"game": "Myst", "said": "Merk dir, der Würfel liegt im dritten Raum."}, ensure_ascii=False) + "\n")
     assert run("leakcheck.py", tmp_path / "train.jsonl").returncode == 0
 
 
@@ -108,7 +108,7 @@ def test_what_is_kept_for_training_is_what_was_asked_and_answered(tmp_path):
     plan = {"wants": "ask", "say": "55, das hast du mir verraten."}
     server = ThreadingHTTPServer(("127.0.0.1", 0), type("Now", (Good,), {"plan": plan, "seen": []}))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    case = {"id": "x", "lang": "de-DE", "game": "Portal", "before": [["Tor geht mit 55 auf", "Portal"]], "said": "Wie ging das Tor auf?", "intent": "ask", "answer": ["55"]}
+    case = {"id": "x", "lang": "de-DE", "game": "Myst", "before": [["Tor geht mit 55 auf", "Myst"]], "said": "Wie ging das Tor auf?", "intent": "ask", "answer": ["55"]}
     (tmp_path / "set.jsonl").write_text(json.dumps(case, ensure_ascii=False) + "\n")
     run("evaluate.py", "pretend-2b", tmp_path / "set.jsonl", "--ask", "change", "--keep-choices", "--base", f"http://127.0.0.1:{server.server_port}/v1", "--out", tmp_path)
     server.shutdown()
@@ -118,6 +118,50 @@ def test_what_is_kept_for_training_is_what_was_asked_and_answered(tmp_path):
     run("make_data.py", "records", tmp_path / "pretend-2b-change-set.jsonl", tmp_path / "data", "--count", "100", "--answers", "100")
     kept = [json.loads(line) for line in (tmp_path / "data/train.jsonl").read_text().splitlines()]
     assert {r["kind"]: json.loads(r["messages"][-1]["content"]).get("say") for r in kept} == {"ask": None, "say_ask": plan["say"]}
+
+
+class Knows(BaseHTTPRequestHandler):
+    """Chooses what the test set wants, from the sentence that was said last; if told so, something else."""
+
+    wanted: dict = {}
+    wrong = False
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        schema, text = body["response_format"]["json_schema"]["schema"], json.dumps(body["messages"], ensure_ascii=False)
+        if "anyOf" in schema:
+            said = max(self.wanted, key=lambda s: text.rfind(json.dumps(s, ensure_ascii=False)[1:-1]))
+            done = text.rfind("(The tool says:") > text.rfind(json.dumps(said, ensure_ascii=False)[1:-1])
+            calls = self.wanted[said]
+            if self.wrong:
+                reply = {"tool": "just_talk", "arguments": {}} if done or calls else {"tool": "stop_game", "arguments": {}}
+            elif done or not calls:
+                reply = {"tool": "just_talk", "arguments": {}}
+            else:
+                values = {k: v[0] if isinstance(v, list) else v for k, v in calls[0]["with"].items()}
+                reply = {"tool": calls[0]["tool"], "arguments": values or ({"frame_rate": 30} if calls[0]["tool"] == "change_performance" else {})}
+        else:
+            reply = {"say": "Gut.", "show": "Gut.", "mood": "neutral"}
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"data: " + json.dumps({"choices": [{"delta": {"content": json.dumps(reply)}}]}).encode() + b"\n\ndata: [DONE]\n\n")
+
+    def log_message(self, *_):
+        pass
+
+
+@pytest.mark.parametrize("wrong", [False, True])
+@pytest.mark.parametrize("name", ["dev_tools", "final_tools"])
+def test_the_right_tool_counts_and_the_wrong_one_does_not(name, wrong, tmp_path):
+    cases = [json.loads(line) for line in (HERE / f"testsets/{name}.jsonl").read_text().splitlines()]
+    wanted = {t["said"]: t["calls"] for c in cases for t in c.get("turns", [c])}
+    server = ThreadingHTTPServer(("127.0.0.1", 0), type("Now", (Knows,), {"wanted": wanted, "wrong": wrong}))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    run("evaluate.py", "pretend-2b", HERE / f"testsets/{name}.jsonl", "--ask", "change", "--jobs", "8", "--base", f"http://127.0.0.1:{server.server_port}/v1", "--out", tmp_path)
+    server.shutdown()
+    rows = [json.loads(line) for line in (tmp_path / f"pretend-2b-change-{name}.jsonl").read_text().splitlines()][1:]
+    assert len(rows) == len([t for c in cases for t in c.get("turns", [c])])
+    assert [(r["said"], r["calls"]) for r in rows if r["right"] == wrong] == []
 
 
 def test_one_model_chooses_and_another_one_speaks(tmp_path):

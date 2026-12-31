@@ -8,6 +8,8 @@ The plan with its questions, rules and gates: `../plans/finetune-small-models.md
 |---|---|
 | `testsets/dev_*.jsonl` (50 requests, 6 talks with 30 turns) | choosing data and settings, as often as needed |
 | `testsets/final_*.jsonl` (100 requests, 12 talks with 60 turns) | **once per finished candidate.** Look at the totals, do not read the failures while anything is still being tuned |
+| `testsets/dev_tools.jsonl` (64 turns), `testsets/final_tools.jsonl` (90 turns) | every other function of Deck-o-Tron: which tool, with which values, and when none at all; the same rules as above |
+| `look.py` | a spot check of how much of a game picture a model understands |
 | `testsets/reserved.json` | games, wordings and intents that training data must not contain |
 | `evaluate.py` | runs a set through the real harness of Deck-o-Tron and judges the notes afterwards |
 | `speech.py` | how well formed the spoken answers are; `evaluate.py` does not see that |
