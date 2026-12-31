@@ -62,6 +62,10 @@ PPLE reads documents with Qwen3-VL-4B. Its review queue has columns for what the
 - which fields are corrected. A short, usual name of a correspondent is behaviour and promising; a digit misread is eyesight and probably is not,
 - whether the existing alias table already does the job more cheaply.
 
+**The harness comes before the training.** What helped Deck-o-Tron's small models most was to decide first and phrase afterwards, each step with a short
+instruction and a fixed answer form. For PPLE that could be: first the kind of document, then only the fields that belong to it. This is measured against
+the pipeline of today before anything is trained, on the same documents. If it is enough, there is no training.
+
 **Privacy:** documents, training data and the trained weights stay on our own machines. Weights can give back what they were trained on, so a model
 trained on real documents is treated as personal data and is never published or passed on to another customer. Whose documents may be used is rwu's
 decision, before anything is exported. Needs `mlx-vlm` (images), so the tool differs, the rules and the report do not.
@@ -70,4 +74,4 @@ decision, before anything is exported. Needs `mlx-vlm` (images), so the tool dif
 
 - Here: `finetune/` with recipe, data tools, test sets of Deck-o-Tron and the results per run; a finding in `README.md`.
 - `lib/local-llm/MODELLWAHL.md`: a short rule when to train, when to change the harness, when to take the next larger model.
-- Deck-o-Tron: only the chosen model and a pointer to here.
+- Deck-o-Tron: `docs/local-models.md`, for users: which model for which computer, how to set it and the server up, what it is bad at.
