@@ -13,10 +13,19 @@ Deck-o-Tron's checks, same harness and settings for all, 2 runs each, 2026-12-31
 | place of a switch | knowledge | 12/20 | 14/20 |
 | knows itself | knowledge of a closed field | 16/26 | 18/26 |
 | takes notes when asked | behaviour (decision) | 12/34 | 26/34 |
-| never claims what it did not do | behaviour (honesty) | 0/8 | 8/8 |
+| does with its notes what it is asked in a longer talk | behaviour (decision) | 0/8 | 8/8 |
 | fitting mood | behaviour (style) | 15/28 | 20/28 |
 
 Hypothesis: training repairs behaviour and does not repair knowledge. Both halves are to be measured, the second one too.
+
+**Read the failures before training on them (2026-12-31).** Half of what E2B did wrong with notes was ours: it noted our own line about the running game, because that stood in front of
+the user's sentence. Marking the sentence took it from 10 to 20 of 34 without any training, and Qwen3.5 2B went from 17 to 26 through the harness of the night. An earlier version of this
+plan called the last but one row "honesty"; the check counts jobs done, and false claims are held back by the harness anyway. New starting point with that harness:
+
+| | notes | in a longer talk | places | itself |
+|---|---|---|---|---|
+| Gemma 4 E2B | 20/34 | 0/8 | 12/20 | 12/26 |
+| Qwen3.5 2B | 25/34 | 2/8 | 8/20 | 6/26 |
 
 ## Questions, so that the answer carries over
 
@@ -47,7 +56,7 @@ Hypothesis: training repairs behaviour and does not repair knowledge. Both halve
    Google's own file.
 1. Test sets, then training data in the `chat`/`tools` form of `mlx_lm.lora`.
 2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
-   least 76 % (26/34) and honesty at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
+   least 76 % (26/34) and notes in a longer talk at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
    1,000 examples, we stop and write down why.
 3. The way to the device, then speed and frame rate on the Deck. Training does not cure the frame drop beside a game (60 to about 38 fps while writing).
 4. Qwen3.5-2B with the same recipe.
