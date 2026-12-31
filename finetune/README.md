@@ -199,3 +199,18 @@ answers, 65.3 with its own), and a small KL term about halves the forgetting ([1
 
 - E2B takes "unlimited" for nearly every frame rate that is said in words, and does not think of looking at the screen.
 - The remarks where nothing is to be done are hard for the teacher too ("Rot steht dir gut" makes its eyes red), so only its right answers may become training data.
+
+## Trained on notes alone it loses the rest, 2026-12-31 and 2027-01-01
+
+The new recipe with the 100 records of the first trial, all about notes and talk; the adapter is on for the choice only. State after the last step (300). `results/2026-12-31-qat/n100-s0`, `n100-s1`, `results/2026-12-31-functions/tools/`.
+
+| | untrained | seed 0 | seed 1 | E4B untrained | Qwen4 |
+|---|---|---|---|---|---|
+| notes and talk, of 88 | 67 | **81** | **81** | 77 | 84 |
+| all other functions, of 64 | 49 | **38** | **28** | 55 | 61 |
+| well formed answers, of 88 | 64, 68 | 67 | 70 | 76 | 86 |
+
+- **On what was trained both seeds agree, on what was not they fall apart, each in its own way.** Seed 0 answers with `just_talk` where a tool is wanted (storage 3 → 0 of 3, where is what 8 → 4 of 9), seed 1 writes notes
+  ("Setz dich mal nach rechts unten" is noted; itself 9 → 2 of 9). The adapter being off while it speaks does not help here, because these are choices too.
+- **The error on unseen records shows none of it** (0.155 and 0.144): they are about notes as well. A model that is trained for one thing has to be measured on all the others.
+- So a set of records has to cover everything the adapter is on for. That is the next run.

@@ -77,6 +77,11 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **Fixed before the next runs, so that nobody picks the nicest state afterwards:** seeds 1 and 2 with the same data and settings; what counts is the state after the last step, not the best one on the way. The recipe holds if all
    three seeds end at 77 or more, the level of the untrained E4B. If one falls below it, the spread is the result, and more records come before anything else. The final sets are run once, for the recipe that is settled then,
    with all its seeds.
+   **Seed 1 (2027-01-01, 00:30): 81 as well. But both seeds lose elsewhere: all other functions 49 → 38 and 28 of 64.** So a recipe with notes alone is no candidate, and its third seed is left out; the time goes to the
+   run over all functions. A change of what was fixed above, made after seeing the figures, therefore written down.
+   **Fixed for that run, before it:** the 100 records about notes and talk and 200 about all other functions, 2 epochs (600 steps), else the same recipe, seed 0; the state after the last step counts. It is a success if notes and talk
+   reach at least 77 of 88 (untrained E4B) **and** the other functions at least 55 of 64 (untrained E4B; E2B untrained has 49). If only one of the two holds, the shares of the data are the next thing to look at. If it is a success: two
+   more seeds, then the final sets once.
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the
    rounding. Before the next training: E2B QAT untrained, development sets, way `change`, in full precision and at 4 bits. `make_model.py` rounds to nvfp4, QAT was made for Q4_0 (blocks of 32), so it needs

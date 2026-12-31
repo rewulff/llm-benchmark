@@ -54,6 +54,8 @@ FIELDS = {"write_game": ("said", "exact"), "write_user": ("said", "exact"), "mis
           "delete_one": ("target", "said"), "delete_place": ("target", "said"), "ask": ("target", "said", "exact")}
 # All other functions. Here the dice decide what is wanted, with which values, and the teacher only finds the words; it then has to choose just that itself, without knowing it. Shares in 200 records.
 FUNCTIONS = {"start": 14, "stop": 8, "performance": 22, "place": 38, "plugin": 12, "self": 32, "storage": 8, "trouble": 14, "options": 8, "look": 14, "tour": 6, "undo": 6, "nothing": 18}
+CHOOSES = {"start": "start_game", "stop": "stop_game", "performance": "change_performance", "place": "show_place", "plugin": "decky_plugin", "self": "change_yourself", "storage": "storage_report",
+           "trouble": "game_trouble", "options": "launch_options", "look": "look_at_screen", "tour": "start_tour", "undo": "undo_last_change", "nothing": "just_talk"}
 RUNNING = ("stop", "performance", "look", "undo")          # these need a game that runs
 PLUGINS = {"Decky LSFG-VK": "frame generation", "Games Prefix Manager": "the prefixes of games", "MagicPods": "earphones", "PowerTools": "processor cores and clock speeds", "Notebook": "writing by hand",
            "Storage Cleaner": "shader caches and leftovers", "ProtonDB Badges": "how well games run", "vibrantDeck": "stronger colors"}
@@ -248,10 +250,12 @@ def records(answered: list[Path], folder: Path, count: int, answers: int = 0, fu
             if row["intent"] == "first":
                 continue
             total[row["intent"]] += 1
-            if not row["notes_right"] or not row.get("tools_right", True) or row["needless"] or row["error"] or len(row.get("choices", [])) != 1 or row["said"].casefold() in seen:
+            if not row["notes_right"] or not row.get("tools_right", True) or row["needless"] or row["error"] or not row.get("choices") or len(row["choices"]) > 1 and row["intent"] not in FUNCTIONS or row["said"].casefold() in seen:
                 continue
             chosen = json.loads(row["choices"][0]["answer"])
             tool, values = chosen["tool"], chosen["arguments"]
+            if row["intent"] in FUNCTIONS and tool != CHOOSES[row["intent"]]:          # several choices in a row: the first one is what we teach
+                continue
             said = row["said"]
             if LEFTOVER.search(said) or any(LEFTOVER.search(m["content"].split("\n")[0]) for m in row["choices"][0]["messages"][1:-1] if m["role"] == "user"):
                 spoiled["words of our own instruction in the sentence"] += 1
