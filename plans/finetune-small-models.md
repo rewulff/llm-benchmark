@@ -103,7 +103,7 @@ the merged value, partly the old guess of Paperless; the model's own value is `f
 
 **So PPLE is no case for training now.** The fields that are well defined have almost no room left, and the one with room has no valid labels: "tax relevant" mixes two
 questions, input tax of the business and deduction in the private income tax return (rwu, 2026-12-31; `ppl-enhancer#448`). Definition first, then labels, then measuring.
-What is worth doing: Qwen3-VL-4B (live) against Gemma 4 E4B on these 88 documents. The verdict "weak eyesight" for Gemma from April rests on one document.
+What is worth doing, in a session of its own (`ppl-enhancer#470`): Qwen3-VL-4B (live) against Gemma 4 E4B on these 88 documents. The verdict "weak eyesight" for Gemma from April rests on one document.
 
 ## Where the result goes
 
