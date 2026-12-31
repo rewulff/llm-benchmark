@@ -1,11 +1,14 @@
 #!/bin/zsh
 # Scenes, answers, records: make_data.zsh NAME SCENES COUNT [SEED]     writes ~/omlx-test-models/ft/data/NAME/{scenes,answered,train.jsonl,valid.jsonl}
-# Side effects: loads the teacher in omlx (needs nearly all of the memory; nothing else may be loaded) and unloads it at the end. About 3 s a scene and 2 s an answer on an M4 Pro.
-set -e; cd ${0:A:h}/.. ; export PYTHONDONTWRITEBYTECODE=1
-P=$HOME/orca/workspaces/deck-eyes/m1-voice-loop/.venv/bin/python; D=~/omlx-test-models/ft/data/$1; T=Qwen4-35B-A3B-oQ4e-mtp
+# The teacher is at BASE under the name TEACHER and has to run already (see teacher.zsh). ONLY="delete_one idiom" for scenes of these kinds only.
+# Goes on where it stopped: scenes that are there are not made again, parts that are answered are not answered again. FROM="t100 t100b": also take the answers of these into the records.
+set -e; cd ${0:A:h}/.. ; export PYTHONDONTWRITEBYTECODE=1 TEACHER=${TEACHER:-unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M} BASE=${BASE:-http://127.0.0.1:8010/v1}
+P=$HOME/orca/workspaces/deck-eyes/m1-voice-loop/.venv/bin/python; A=~/omlx-test-models/ft/data; D=$A/$1
 mkdir -p $D/scenes $D/answered
-$P make_data.py scenes $D/scenes.jsonl --each $2 --seed ${4:-1} 2> $D/dropped.txt
-split -l 40 $D/scenes.jsonl $D/scenes/part-                                  # each part brings its own list of installed games
-for f in $D/scenes/part-*; do mv $f $f.jsonl; $P evaluate.py "${T}:low" $f.jsonl --ask change --any-size --keep-choices --choices-only --key-file ~/.config/omlx/.env --out $D/answered 2>&1 | grep "right =" || true; done
-$P make_data.py records $D/answered/*.jsonl $D --count $3
-python3 -B tools/unload.py $T
+if [[ ! -s $D/scenes.jsonl ]]; then $P make_data.py scenes $D/scenes.jsonl --each $2 --seed ${4:-1} ${=ONLY:+--only $ONLY} 2> $D/dropped.txt; fi
+if [[ -z $(ls $D/scenes) ]]; then split -l 40 $D/scenes.jsonl $D/scenes/part-; for f in $D/scenes/part-*; do mv $f $f.jsonl; done; fi        # each part brings its own list of installed games
+for f in $D/scenes/part-*.jsonl; do
+  [[ -n $(ls $D/answered | grep -- "-${f:t:r}.jsonl") ]] || $P evaluate.py $TEACHER $f --ask change --any-size --keep-choices --choices-only --key-file ~/.config/omlx/.env --base $BASE --out $D/answered 2>&1 | grep "right =" || true
+done
+files=(); for n in $1 ${=FROM}; do files+=($A/$n/answered/*.jsonl); done
+$P make_data.py records $files $D --count $3

@@ -86,3 +86,18 @@ Counted by the definition of rwu (see `evaluate.py`), development sets, 88 turns
 - That better instructions help and a gap between small and large stays is **not new**: it is the triangle of size, instruction and thinking in rwu's article "Die drei Währungen der KI-Intelligenz" (wulffit.de, 2026-08-04).
 - E2B corrected 0 of 8 notes with the tools of today and 8 of 8 once there is an entry for it, untrained. The guess that the name `remember` is to blame was wrong: `names` changes next to nothing for E2B.
 - **Open, and the question of this topic:** once the instruction is settled, can training stand in for size, and what does it cost? With `change` for both, E2B has 57 and E4B 75.
+
+## Stack update and speed with our own work, 2026-12-31
+
+omlx 0.8.6rc1 → 0.8.9, Splash 1.8.0 → 1.9.3, llama.cpp 1.0.0 → 1.2.0. The old versions are still in the Homebrew cellar, settings and package lists in `~/omlx-test-models/ft/backup-2026-12-31-stack`.
+Checked afterwards: `lib/local-llm/run.sh smoke` passed (all 11), speech works, no setting lost. **All results above were measured with the old omlx** and are measured again before anything is compared with them.
+
+Qwen4-35B-A3B, 4 requests at once, answers in a fixed form, low reasoning (`tools/speed.py`, 12 answers each):
+
+| | omlx 0.8.9, oQ4e-mtp | Splash 1.9.3, UD-Q4_K_M, two runs |
+|---|---|---|
+| making up scenes (331 tokens in) | 90 tokens/s, 13 answers a minute | 144 and 126 tokens/s, 15 and 11 answers a minute |
+| choosing (3,200 tokens in) | 24 tokens/s, 10 answers a minute | 70 and 40 tokens/s, 41 and 37 answers a minute |
+
+Splash writes faster, but this build also thinks longer over the scenes, so that no more of them get done. For choosing it is about four times as fast. omlx switches MTP off for several requests with a fixed
+form of answer (its log says so, in 0.8.9 as well). omlx was measured once. As a teacher both are about equal: 81 of 88 through Splash, 84 through omlx (`change`, one run each).

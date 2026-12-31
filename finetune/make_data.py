@@ -4,7 +4,7 @@
 Usage: make_data.py scenes OUT.jsonl --each N [--seed 1]             the teacher writes N scenes in the shares of KINDS, in the form of our test sets
        make_data.py records ANSWERED.jsonl… OUT_FOLDER --count 100   from evaluate.py --keep-choices: right ones, clean ones, in the wanted shares; writes train.jsonl and valid.jsonl
 In between: evaluate.py TEACHER SCENES.jsonl --ask change --any-size --keep-choices --choices-only --out …
-Side effects: "scenes" asks the model at 127.0.0.1:1235 (key from ~/.config/omlx/.env), four questions at once; both write only the files that are named.
+Side effects: "scenes" asks TEACHER at BASE (environment; default omlx on this Mac, key from ~/.config/omlx/.env), four questions at once; both write only the files that are named.
 The teacher is Qwen4-35B-A3B (Apache 2.0), locally. No sentence in the data was written by Claude; the kinds, the subjects and the shares below were.
 """
 import argparse
@@ -12,6 +12,7 @@ import collections
 import concurrent.futures
 import hashlib
 import json
+import os
 import random
 import re
 import subprocess
@@ -19,7 +20,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-TEACHER = "Qwen4-35B-A3B-oQ4e-mtp:low"
+TEACHER = os.environ.get("TEACHER", "Qwen4-35B-A3B-oQ4e-mtp:low")
+BASE = os.environ.get("BASE", "http://127.0.0.1:1235/v1")          # omlx; Splash on 8010 chooses about four times as fast (2026-12-31)
 GAMES = ("Elden Ring, Cyberpunk 2077, The Witcher 3, Disco Elysium, RimWorld, Deep Rock Galactic, No Man's Sky, Skyrim, Fallout 4, Dead Cells, Ori and the Will of the Wisps, Inscryption, "
          "Valheim, Oxygen Not Included, Dorfromantik, A Short Hike, Against the Storm, Cocoon, Viewfinder, Myst, Riven, The Witness, The Talos Principle 2, Limbo, Little Nightmares II, "
          "Monster Hunter Wilds, Persona 5 Royal, Sifu, Cult of the Lamb, Spiritfarer, Raft, Grounded, Frostpunk 2, Timberborn, Firewatch, Grim Dawn, Rogue Legacy 2, Sea of Thieves").split(", ")
@@ -56,8 +58,11 @@ HEARD = ("Merkt ihr", "Merk die", "Merkt dir", "Merk dich")          # what spee
 SYSTEM = """You write scenes for testing a voice companion on a handheld game console. It keeps a short list of notes for one player: facts about games, and facts about the player.
 All texts of a scene are in {language}. The notes are short, like notes on paper. Invent the facts; they need not be true of the real game, but have to fit it. Never mention the companion's name.
 Every text is short: a note at most ten words, what the player says at most eighteen, each a complete sentence or phrase that ends properly. Avoid the obvious first idea; be specific. Answer with one line of JSON and nothing else.
-Fields: notes: the list before, each with text and about (game: a fact about the running game, user: about the player). said: what the player says now, as speech recognition writes it.
-exact: the one or two words or numbers, copied letter by letter, that carry the fact, never words such as Code or Reihenfolge; without them the new note, or the answer, would be useless. target: the position of the note that is meant, counted from 1."""
+Fields: notes: the list before, each with text and about (game: a fact about the running game, user: about the player). said: what the player says now, as speech recognition writes it.{more}"""
+MORE = {"exact": """
+exact: the one or two words or numbers, copied letter by letter, that carry the fact, never words such as Code or Reihenfolge; without them the new note, or the answer, would be useless.""",
+        "target": """
+target: the position of the note that is meant, counted from 1."""}          # only for scenes that have the field: else it was written into the sentence before, which then ran on
 LANGUAGES = {"de-DE": "German as spoken in Germany (de-DE), official spelling with ä, ö, ü and ß; the player says du to the companion", "en-US": "American English (en-US)"}
 
 
@@ -85,10 +90,10 @@ def scene(kind: str, number: int, seed: int) -> dict | None:
     subjects = [f"about the {who}: {dice.choice(THINGS if who == 'game' else TRAITS)}" for who in (dice.choice(("game", "game", "user") if game else ("user",)) for _ in range(count))]
     ask = f"The running game: {game or 'none, the player is in the menu'}. Notes on the list before: {'; '.join(subjects) or 'none'}.\n{wish}"
     body = {"model": TEACHER, "temperature": 0.8, "seed": dice.randint(1, 10**6), "max_tokens": 1500, "chat_template_kwargs": {"enable_thinking": False},
-            "messages": [{"role": "system", "content": SYSTEM.format(language=LANGUAGES[lang])}, {"role": "user", "content": ask}],
+            "messages": [{"role": "system", "content": SYSTEM.format(language=LANGUAGES[lang], more="".join(MORE.get(name, "") for name in fields))}, {"role": "user", "content": ask}],
             "response_format": {"type": "json_schema", "json_schema": {"name": "scene", "strict": True, "schema": closed(fields)}}}
     key = next(x.partition("=")[2].strip().strip("\"' ") for x in Path("~/.config/omlx/.env").expanduser().read_text().splitlines() if x.startswith("OMLX_API_KEY"))
-    request = urllib.request.Request("http://127.0.0.1:1235/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    request = urllib.request.Request(f"{BASE}/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
     try:
         with urllib.request.urlopen(request, timeout=120) as reply:
             answer = json.load(reply)
@@ -102,8 +107,10 @@ def scene(kind: str, number: int, seed: int) -> dict | None:
     if any(not t.strip() or len(t) > LONGEST - 5 or FOREIGN.search(t) or re.search(r"""["']\s*:""", t) for t in texts):
         return drop(kind, "cut off, or another script", texts)
     source = {"change": made.get("new_text", ""), "write_that": made.get("first", ""), "ask": made["notes"][target - 1]["text"] if target else ""}.get(kind, said)
-    if any(not re.search(rf"(?<!\w){re.escape(word)}(?!\w)", source, re.I) or len(word) < 3 and not word.isdigit() for word in exact):
-        return drop(kind, "exact is not in the source as a word", [exact, source])
+    named = [w.strip(" ,.;:") for w in exact]
+    exact = [w for w in named if (len(w) > 2 or w.isdigit()) and re.search(rf"(?<!\w){re.escape(w)}(?!\w)", source, re.I)]          # what is not in there nobody could copy
+    if named and not exact:
+        return drop(kind, "nothing of exact is in the source", [named, source])
     if kind == "misheard":
         if not said.startswith("Merk dir"):
             return drop(kind, "does not begin with Merk dir", said)
@@ -127,8 +134,8 @@ USED: list[int] = []
 DROPPED: collections.Counter = collections.Counter()
 
 
-def scenes(out: Path, each: int, seed: int) -> None:
-    jobs = [(kind, n) for kind, (share, *_) in KINDS.items() for n in range(max(1, round(share * each / 100 * EXTRA.get(kind, 1))))]
+def scenes(out: Path, each: int, seed: int, only: list[str]) -> None:
+    jobs = [(kind, n) for kind, (share, *_) in KINDS.items() if not only or kind in only for n in range(max(1, round(share * each / 100 * EXTRA.get(kind, 1))))]
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         made = [s for s in pool.map(lambda job: scene(*job, seed), jobs) if s]
     out.write_text("".join(json.dumps(s, ensure_ascii=False) + "\n" for s in made), encoding="utf-8")
@@ -188,9 +195,10 @@ if __name__ == "__main__":
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--each", type=int, default=2)
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--only", nargs="*", default=[], choices=list(KINDS), help="only scenes of these kinds")
     parser.add_argument("--count", type=int, default=100)
     to = parser.parse_args()
     if to.what == "scenes":
-        scenes(to.files[0], to.each, to.seed)
+        scenes(to.files[0], to.each, to.seed, to.only)
     else:
         records(to.files[:-1], to.files[-1], to.count)
