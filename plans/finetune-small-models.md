@@ -71,6 +71,10 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    How far it goes on (rwu, 2026-12-31): broadly, if a usable brain for Deck-o-Tron can come out of it, else only what the questions and the article need. Judged as "else": the small programme below.
    **The small programme:** QAT weights measured first (done, they are the base now); the 100 records again with the new recipe; 300 records; two more seeds of the best recipe; one run on E4B; the final sets once.
    If E4B gets 82 or more without losing elsewhere, the broad programme is talked about again.
+   **First result with the new recipe (2026-12-31, 22:00):** E2B QAT, the same 100 records, seed 0: 81 of 88 after 300 steps, 82 after 250; untrained 67, E4B untrained 77, teacher 84.
+   **Fixed before the next runs, so that nobody picks the nicest state afterwards:** seeds 1 and 2 with the same data and settings; what counts is the state after the last step, not the best one on the way. The recipe holds if all
+   three seeds end at 77 or more, the level of the untrained E4B. If one falls below it, the spread is the result, and more records come before anything else. The final sets are run once, for the recipe that is settled then,
+   with all its seeds.
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the
    rounding. Before the next training: E2B QAT untrained, development sets, way `change`, in full precision and at 4 bits. `make_model.py` rounds to nvfp4, QAT was made for Q4_0 (blocks of 32), so it needs
