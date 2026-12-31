@@ -55,7 +55,7 @@ KEYS = [f"self_attn.{k}_proj" for k in "qkvo"] + [f"mlp.{k}_proj" for k in ("gat
 config = {"model": str(to.base), "train": True, "data": str(to.data), "adapter_path": str(to.run / "adapter"), "fine_tune_type": "lora", "mask_prompt": True, "batch_size": 1,
           "grad_accumulation_steps": TOGETHER, "iters": steps, "learning_rate": to.rate, "num_layers": to.layers, "lora_parameters": {"keys": KEYS, "rank": to.rank, "scale": to.scale, "dropout": 0.0},
           "lr_schedule": {"name": "cosine_decay", "warmup": max(1, updates // 10), "arguments": [to.rate, updates - max(1, updates // 10), to.rate / 20]},
-          "max_seq_length": to.length, "grad_checkpoint": True, "val_batches": -1, "steps_per_eval": to.save, "steps_per_report": 10, "save_every": to.save, "seed": to.seed}
+          "max_seq_length": to.length, "grad_checkpoint": True, "val_batches": -1, "steps_per_eval": max(to.save, 100), "steps_per_report": 10, "save_every": to.save, "seed": to.seed}
 to.run.mkdir(parents=True)
 (to.run / "config.json").write_text(json.dumps(config, indent=1))          # JSON is YAML as well
 began = time.time()
