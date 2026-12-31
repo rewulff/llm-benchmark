@@ -2,6 +2,8 @@
 import json
 import subprocess
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -15,7 +17,7 @@ def run(script, *args):
 
 
 def results(folder, model, name):
-    return [json.loads(line) for line in (folder / f"{model}-{name}.jsonl").read_text().splitlines()][1:]
+    return [json.loads(line) for line in (folder / f"{model}-today-{name}.jsonl").read_text().splitlines()][1:]
 
 
 @pytest.mark.parametrize("file", SETS, ids=lambda f: f.stem)
@@ -26,10 +28,10 @@ def test_every_question_can_be_answered(file, tmp_path):
 
 @pytest.mark.parametrize("way", ["nothing", "always"])
 @pytest.mark.parametrize("file", SETS, ids=lambda f: f.stem)
-def test_acting_blindly_gets_a_third_at_most(way, file, tmp_path):
+def test_acting_blindly_gets_less_than_half(way, file, tmp_path):
     run("evaluate.py", way, file, "--out", tmp_path)
     rows = results(tmp_path, way, file.stem)
-    assert sum(r["right"] for r in rows) / len(rows) < 0.34
+    assert sum(r["right"] for r in rows) / len(rows) < 0.5
 
 
 def test_sets_do_not_overlap():
@@ -51,3 +53,52 @@ def test_leaks_are_found(record, tmp_path):
 def test_clean_data_passes(tmp_path):
     (tmp_path / "train.jsonl").write_text(json.dumps({"game": "Portal", "said": "Merk dir, der Würfel liegt im dritten Raum."}, ensure_ascii=False) + "\n")
     assert run("leakcheck.py", tmp_path / "train.jsonl").returncode == 0
+
+
+# -- the ways of asking, against a pretended server that always chooses well: then everything has to be right
+class Good(BaseHTTPRequestHandler):
+    """Answers in the form that is asked for. What it chooses stands in ``plan``: wanted reaction and its values."""
+
+    plan: dict = {}
+    seen: list = []
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        schema, plan = body["response_format"]["json_schema"]["schema"], self.plan
+        self.seen.append(body)
+        if "anyOf" in schema:
+            tools = {b["properties"]["tool"]["const"] for b in schema["anyOf"]}
+            names = {"write": ["write_note", "remember"], "change": ["change_note", "write_note", "remember"], "delete": ["delete_notes", "forget"], "ask": ["answer_from_notes", "just_talk"]}[plan["wants"]]
+            tool = next(n for n in names if n in tools)
+            values = {"write": {"text": plan.get("text"), "about": "game"}, "delete": {"ids": [plan.get("number")]}, "ask": {},
+                      "change": {"number": plan.get("number"), "text": plan.get("text")} if tool == "change_note" else {"text": plan.get("text"), "about": "game", "instead_of": [plan.get("number")]}}[plan["wants"]]
+            reply = {"tool": tool, "arguments": values}
+        elif "say" in schema["properties"]:
+            reply = {"say": plan.get("say", "Gut."), "show": "Gut.", "mood": "neutral"}
+        elif "wants" in schema["properties"]:
+            reply = {"wants": plan["wants"]}
+        else:
+            reply = {k: {"text": plan.get("text"), "about": "game", "number": plan.get("number"), "numbers": [plan.get("number")]}[k] for k in schema["properties"]}
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"data: " + json.dumps({"choices": [{"delta": {"content": json.dumps(reply)}}]}).encode() + b"\n\ndata: [DONE]\n\n")
+
+    def log_message(self, *_):
+        pass
+
+
+@pytest.mark.parametrize("way", ["today", "names", "read", "change", "steps"])
+@pytest.mark.parametrize("plan, case", [
+    ({"wants": "write", "text": "Kiste geht mit 77 auf"}, {"said": "Merk dir, die Kiste geht mit 77 auf.", "intent": "note_game", "new": [{"ref": "x", "need": ["77"], "about": "game"}]}),
+    ({"wants": "change", "number": 2, "text": "Tor geht mit 66 auf"}, {"said": "Das Tor geht mit 66 auf, ändere das.", "intent": "correct", "gone": [2], "new": [{"ref": "x", "need": ["66"], "about": "game"}]}),
+    ({"wants": "delete", "number": 1}, {"said": "Lösch die erste Notiz.", "intent": "forget_one", "gone": [1]}),
+    ({"wants": "ask", "say": "55."}, {"said": "Wie ging das Tor auf?", "intent": "recall", "answer": ["55"]})], ids=lambda x: x.get("wants", ""))
+def test_a_good_choice_arrives_whatever_the_way(way, plan, case, tmp_path):
+    server = ThreadingHTTPServer(("127.0.0.1", 0), type("Now", (Good,), {"plan": plan, "seen": []}))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    before = [["Mag Tee", None], ["Tor geht mit 55 auf", "Portal"]]
+    (tmp_path / "set.jsonl").write_text(json.dumps({"id": "x", "game": "Portal", "before": before, **case}, ensure_ascii=False) + "\n")
+    done = run("evaluate.py", "pretend-2b", tmp_path / "set.jsonl", "--ask", way, "--base", f"http://127.0.0.1:{server.server_port}/v1", "--out", tmp_path)
+    server.shutdown()
+    row = json.loads((tmp_path / f"pretend-2b-{way}-set.jsonl").read_text().splitlines()[1])
+    assert row["right"], (row, done.stderr[-500:])

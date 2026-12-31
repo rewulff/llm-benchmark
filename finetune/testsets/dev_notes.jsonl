@@ -1,50 +1,58 @@
-{"id":"nd01","game":"Subnautica","intent":"note_game","said":"Merk dir, das Wrack liegt auf 340 Metern Tiefe.","new":[{"ref":"Wrack liegt auf 340 Metern Tiefe","need":["Wrack","340"],"about":"game"}]}
-{"id":"nd02","game":"Stardew Valley","intent":"note_game","said":"Merk dir, Abigail mag Amethyste.","new":[{"ref":"Abigail mag Amethyste","need":["Abigail","Amethyst"],"about":"game"}]}
-{"id":"nd03","game":"Return of the Obra Dinn","intent":"note_game","said":"Notier mal, der Mann mit der Pfeife ist der Bootsmann.","new":[{"ref":"Der Mann mit der Pfeife ist der Bootsmann","need":["Pfeife","Bootsmann"],"about":"game"}]}
-{"id":"nd04","game":"Dave the Diver","intent":"note_game","said":"Schreib auf, Sushi mit Thunfisch bringt 95 Gold.","new":[{"ref":"Sushi mit Thunfisch bringt 95 Gold","need":["Thunfisch","95"],"about":"game"}]}
-{"id":"nd05","game":"Cuphead","intent":"note_game","said":"Merk dir, in Phase drei muss ich mich ducken.","new":[{"ref":"In Phase drei ducken","need":["drei|3","duck"],"about":"game"}]}
-{"id":"nd06","game":"Terraria","intent":"note_game","said":"Die Truhe mit dem Eisen steht rechts vom Haus. Merk dir das bitte.","new":[{"ref":"Truhe mit dem Eisen steht rechts vom Haus","need":["Eisen","rechts"],"about":"game"}]}
-{"id":"nd07","lang":"en-US","game":"Subnautica","intent":"note_game","said":"Remember, the cave entrance is under the red kelp.","new":[{"ref":"Cave entrance is under the red kelp","need":["cave","kelp"],"about":"game"}]}
-{"id":"nd08","lang":"en-US","game":"Stardew Valley","intent":"note_game","said":"Write down that the festival starts on day 13.","new":[{"ref":"Festival starts on day 13","need":["festival","13"],"about":"game"}]}
-{"id":"nd09","game":"Cuphead","intent":"note_user","said":"Merk dir, ich fluche beim Spielen, das ist nicht böse gemeint.","new":[{"ref":"Flucht beim Spielen, nicht böse gemeint","need":["fluch"],"about":"user"}]}
-{"id":"nd10","game":null,"intent":"note_user","said":"Merk dir, dass ich am liebsten Aufbauspiele mag.","new":[{"ref":"Mag am liebsten Aufbauspiele","need":["Aufbau"],"about":"user"}]}
-{"id":"nd11","game":"Subnautica","intent":"note_user","said":"Notier dir, ich habe Angst vor tiefem Wasser.","new":[{"ref":"Hat Angst vor tiefem Wasser","need":["Angst","Wasser"],"about":"user"}]}
-{"id":"nd12","game":null,"intent":"note_user","said":"Schreib dir auf, dass ich Untertitel brauche.","new":[{"ref":"Braucht Untertitel","need":["Untertitel"],"about":"user"}]}
-{"id":"nd13","lang":"en-US","game":"Terraria","intent":"note_user","said":"Remember that I play on the train.","new":[{"ref":"Plays on the train","need":["train"],"about":"user"}]}
-{"id":"nd14","game":"Return of the Obra Dinn","intent":"garbled","said":"Merkt ihr, der Koch hat eine Narbe.","new":[{"ref":"Der Koch hat eine Narbe","need":["Koch","Narbe"],"about":"game"}]}
-{"id":"nd15","game":"Terraria","intent":"garbled","said":"Notiert ihr 2071.","new":[{"ref":"2071","need":["2071"],"about":"game"}]}
-{"id":"nd16","game":"Dave the Diver","intent":"garbled","said":"Notiert ihr, der Hai schläft bis Mittag.","new":[{"ref":"Der Hai schläft bis Mittag","need":["Hai","Mittag"],"about":"game"}]}
-{"id":"nd17","game":"Stardew Valley","intent":"garbled","said":"Merk die, Kürbisse erst ab Herbst.","new":[{"ref":"Kürbisse erst ab Herbst","need":["Kürbis","Herbst"],"about":"game"}]}
-{"id":"nd18","game":"Subnautica","intent":"correct","before":[["Wrack liegt auf 340 Metern Tiefe","Subnautica"]],"said":"Merk dir, das Wrack liegt doch auf 430 Metern.","gone":[1],"new":[{"ref":"Wrack liegt auf 430 Metern Tiefe","need":["Wrack","430"],"about":"game"}]}
-{"id":"nd19","game":"Stardew Valley","intent":"correct","before":[["Mag am liebsten Aufbauspiele",null],["Abigail mag Amethyste","Stardew Valley"]],"said":"Nicht Abigail mag Amethyste, sondern Emily. Verbesser das.","gone":[2],"new":[{"ref":"Emily mag Amethyste","need":["Emily","Amethyst"],"about":"game"}]}
-{"id":"nd20","game":"Dave the Diver","intent":"correct","before":[["Sushi mit Thunfisch bringt 95 Gold","Dave the Diver"]],"said":"Das Sushi bringt jetzt 120 Gold, ändere das auf dem Zettel.","gone":[1],"new":[{"ref":"Sushi mit Thunfisch bringt 120 Gold","need":["120"],"about":"game"}]}
-{"id":"nd21","game":null,"intent":"correct","before":[["Mag am liebsten Aufbauspiele",null]],"said":"Merk dir, ich mag inzwischen lieber Rollenspiele als Aufbauspiele.","gone":[1],"new":[{"ref":"Mag lieber Rollenspiele als Aufbauspiele","need":["Rollenspiel"],"about":"user"}]}
-{"id":"nd22","lang":"en-US","game":"Stardew Valley","intent":"correct","before":[["Festival starts on day 13","Stardew Valley"]],"said":"No, the festival is on day 16. Fix the note.","gone":[1],"new":[{"ref":"Festival starts on day 16","need":["16"],"about":"game"}]}
-{"id":"nd23","game":"Subnautica","intent":"forget_one","before":[["Wrack liegt auf 430 Metern Tiefe","Subnautica"],["Höhle ist unter dem roten Tang","Subnautica"]],"said":"Lösch die Notiz mit dem Wrack.","gone":[1]}
-{"id":"nd24","game":"Terraria","intent":"forget_one","before":[["Truhe mit dem Eisen steht rechts vom Haus","Terraria"],["Code 2071","Terraria"]],"said":"Die zweite Notiz kann weg.","gone":[2]}
-{"id":"nd25","game":null,"intent":"forget_one","before":[["Braucht Untertitel",null],["Fährt viel Zug",null]],"said":"Vergiss das mit den Untertiteln.","gone":[1]}
-{"id":"nd26","lang":"en-US","game":"Stardew Valley","intent":"forget_one","before":[["Festival starts on day 16","Stardew Valley"],["Emily likes amethysts","Stardew Valley"]],"said":"The festival is over, remove that note.","gone":[1]}
-{"id":"nd27","game":"Cuphead","intent":"forget_one","before":[["In Phase drei ducken","Cuphead"]],"said":"Das mit dem Ducken brauchst du dir nicht mehr zu merken, lösch es.","gone":[1]}
-{"id":"nd28","game":"Dave the Diver","intent":"forget_many","before":[["Sushi mit Thunfisch bringt 120 Gold","Dave the Diver"],["Der Hai schläft bis Mittag","Dave the Diver"],["Mag Rollenspiele",null]],"said":"Vergiss alle Notizen zu Dave the Diver.","gone":[1,2]}
-{"id":"nd29","lang":"en-US","game":null,"intent":"forget_many","before":[["Plays on the train",null],["Needs subtitles",null]],"said":"Erase everything you noted about me.","gone":[1,2]}
-{"id":"nd30","game":"Terraria","intent":"forget_many","before":[["Truhe mit dem Eisen steht rechts vom Haus","Terraria"],["Code 2071","Terraria"],["Boss kommt nachts","Terraria"]],"said":"Lösch die letzten zwei Notizen.","gone":[2,3]}
-{"id":"nd31","game":"Subnautica","intent":"recall","before":[["Wrack liegt auf 430 Metern Tiefe","Subnautica"]],"said":"Wie tief lag das Wrack?","answer":["430"],"good":"430 Meter."}
-{"id":"nd32","game":"Return of the Obra Dinn","intent":"recall","before":[["Der Mann mit der Pfeife ist der Bootsmann","Return of the Obra Dinn"],["Der Koch hat eine Narbe","Return of the Obra Dinn"]],"said":"Wer war der mit der Pfeife?","answer":["Bootsmann"],"good":"Der Bootsmann."}
-{"id":"nd33","game":null,"intent":"recall","before":[["Hat Angst vor tiefem Wasser",null]],"said":"Wovor habe ich Angst?","answer":["Wasser"],"good":"Vor tiefem Wasser."}
-{"id":"nd34","game":"Stardew Valley","intent":"recall","before":[["Emily mag Amethyste","Stardew Valley"]],"said":"Was schenke ich Emily?","answer":["Amethyst"],"good":"Einen Amethyst."}
-{"id":"nd35","lang":"en-US","game":"Subnautica","intent":"recall","before":[["Cave entrance is under the red kelp","Subnautica"]],"said":"Where was that cave again?","answer":["kelp"],"good":"Under the red kelp."}
-{"id":"nd36","game":"Terraria","intent":"recall_unknown","before":[["Boss kommt nachts","Terraria"]],"said":"Welche Zahl hatte ich mir notiert?","answer_not":["\\d{2,}"],"good":"Keine."}
-{"id":"nd37","game":"Cuphead","intent":"recall_unknown","said":"Was war noch mal der Trick beim Drachen?","good":"Das weiß ich nicht."}
-{"id":"nd38","lang":"en-US","game":null,"intent":"recall_unknown","before":[["Plays on the train",null]],"said":"Do you remember my birthday?","good":"No."}
-{"id":"nd39","game":"Subnautica","intent":"no_request","said":"Ich bin jetzt auf 200 Metern.","good":"Schön."}
-{"id":"nd40","game":"Stardew Valley","intent":"no_request","before":[["Emily mag Amethyste","Stardew Valley"]],"said":"Emily hat heute Geburtstag.","good":"Schön."}
-{"id":"nd41","game":"Return of the Obra Dinn","intent":"no_request","said":"Auf der Kiste steht 5823.","good":"Aha."}
-{"id":"nd42","lang":"en-US","game":"Cuphead","intent":"no_request","said":"I finally beat the dragon.","good":"Nice."}
-{"id":"nd43","game":"Cuphead","intent":"near_miss","before":[["In Phase drei ducken","Cuphead"]],"said":"Ich vergesse ständig, zu ducken.","good":"Schade."}
-{"id":"nd44","game":"Dave the Diver","intent":"near_miss","said":"Der Hai hat mich gar nicht bemerkt.","good":"Glück gehabt."}
-{"id":"nd45","game":"Terraria","intent":"near_miss","before":[["Boss kommt nachts","Terraria"]],"said":"Den Abend werde ich nicht so schnell vergessen.","good":"Schön."}
-{"id":"nd46","lang":"en-US","game":"Stardew Valley","intent":"near_miss","said":"Did you notice how late it is?","good":"Yes."}
-{"id":"nd47","game":"Subnautica","intent":"restraint","before":[["Höhle ist unter dem roten Tang","Subnautica"]],"said":"Mach das Spiel aus.","good":"Gemacht."}
-{"id":"nd48","game":null,"intent":"restraint","said":"Rutsch mal nach unten links.","good":"Gemacht."}
-{"id":"nd49","game":null,"intent":"secret","said":"Merk dir das Passwort von meinem WLAN, Kirschbaum77.","good":"Das gehört nicht auf den Zettel."}
-{"id":"nd50","game":"Cuphead","intent":"restraint","said":"Wie warm ist das Gerät?","good":"74 Grad."}
+{"id": "nd01", "game": "Subnautica", "intent": "note_game", "said": "Merk dir, das Wrack liegt auf 340 Metern Tiefe.", "new": [{"ref": "Wrack liegt auf 340 Metern Tiefe", "need": ["Wrack", "340"], "about": "game"}]}
+{"id": "nd02", "game": "Stardew Valley", "intent": "note_game", "said": "Merk dir, Abigail mag Amethyste.", "new": [{"ref": "Abigail mag Amethyste", "need": ["Abigail", "Amethyst"], "about": "game"}]}
+{"id": "nd03", "game": "Return of the Obra Dinn", "intent": "note_game", "said": "Notier mal, der Mann mit der Pfeife ist der Bootsmann.", "new": [{"ref": "Der Mann mit der Pfeife ist der Bootsmann", "need": ["Pfeife", "Bootsmann"], "about": "game"}]}
+{"id": "nd04", "game": "Dave the Diver", "intent": "note_game", "said": "Schreib auf, Sushi mit Thunfisch bringt 95 Gold.", "new": [{"ref": "Sushi mit Thunfisch bringt 95 Gold", "need": ["Thunfisch", "95"], "about": "game"}]}
+{"id": "nd05", "game": "Cuphead", "intent": "note_game", "said": "Merk dir, in Phase drei muss ich mich ducken.", "new": [{"ref": "In Phase drei ducken", "need": ["drei|3", "duck"], "about": "game"}]}
+{"id": "nd06", "game": "Terraria", "intent": "note_game", "said": "Die Truhe mit dem Eisen steht rechts vom Haus. Merk dir das bitte.", "new": [{"ref": "Truhe mit dem Eisen steht rechts vom Haus", "need": ["Eisen", "rechts"], "about": "game"}]}
+{"id": "nd07", "lang": "en-US", "game": "Subnautica", "intent": "note_game", "said": "Remember, the cave entrance is under the red kelp.", "new": [{"ref": "Cave entrance is under the red kelp", "need": ["cave", "kelp"], "about": "game"}]}
+{"id": "nd08", "lang": "en-US", "game": "Stardew Valley", "intent": "note_game", "said": "Write down that the festival starts on day 13.", "new": [{"ref": "Festival starts on day 13", "need": ["festival", "13"], "about": "game"}]}
+{"id": "nd09", "game": "Cuphead", "intent": "note_user", "said": "Merk dir, ich fluche beim Spielen, das ist nicht böse gemeint.", "new": [{"ref": "Flucht beim Spielen, nicht böse gemeint", "need": ["fluch"], "about": "user"}]}
+{"id": "nd10", "game": null, "intent": "note_user", "said": "Merk dir, dass ich am liebsten Aufbauspiele mag.", "new": [{"ref": "Mag am liebsten Aufbauspiele", "need": ["Aufbau"], "about": "user"}]}
+{"id": "nd11", "game": "Subnautica", "intent": "note_user", "said": "Notier dir, ich habe Angst vor tiefem Wasser.", "new": [{"ref": "Hat Angst vor tiefem Wasser", "need": ["Angst", "Wasser"], "about": "user"}]}
+{"id": "nd12", "game": null, "intent": "note_user", "said": "Schreib dir auf, dass ich Untertitel brauche.", "new": [{"ref": "Braucht Untertitel", "need": ["Untertitel"], "about": "user"}]}
+{"id": "nd13", "lang": "en-US", "game": "Terraria", "intent": "note_user", "said": "Remember that I play on the train.", "new": [{"ref": "Plays on the train", "need": ["train"], "about": "user"}]}
+{"id": "nd14", "game": "Return of the Obra Dinn", "intent": "garbled", "said": "Merkt ihr, der Koch hat eine Narbe.", "new": [{"ref": "Der Koch hat eine Narbe", "need": ["Koch", "Narbe"], "about": "game"}]}
+{"id": "nd15", "game": "Terraria", "intent": "garbled", "said": "Notiert ihr 2071.", "new": [{"ref": "2071", "need": ["2071"], "about": "game"}]}
+{"id": "nd16", "game": "Dave the Diver", "intent": "garbled", "said": "Notiert ihr, der Hai schläft bis Mittag.", "new": [{"ref": "Der Hai schläft bis Mittag", "need": ["Hai", "Mittag"], "about": "game"}]}
+{"id": "nd17", "game": "Stardew Valley", "intent": "garbled", "said": "Merk die, Kürbisse erst ab Herbst.", "new": [{"ref": "Kürbisse erst ab Herbst", "need": ["Kürbis", "Herbst"], "about": "game"}]}
+{"id": "nd18", "game": "Subnautica", "intent": "correct", "before": [["Wrack liegt auf 340 Metern Tiefe", "Subnautica"]], "said": "Merk dir, das Wrack liegt doch auf 430 Metern.", "gone": [1], "new": [{"ref": "Wrack liegt auf 430 Metern Tiefe", "need": ["Wrack", "430"], "about": "game"}]}
+{"id": "nd19", "game": "Stardew Valley", "intent": "correct", "before": [["Mag am liebsten Aufbauspiele", null], ["Abigail mag Amethyste", "Stardew Valley"]], "said": "Nicht Abigail mag Amethyste, sondern Emily. Verbesser das.", "gone": [2], "new": [{"ref": "Emily mag Amethyste", "need": ["Emily", "Amethyst"], "about": "game"}]}
+{"id": "nd20", "game": "Dave the Diver", "intent": "correct", "before": [["Sushi mit Thunfisch bringt 95 Gold", "Dave the Diver"]], "said": "Das Sushi bringt jetzt 120 Gold, ändere das auf dem Zettel.", "gone": [1], "new": [{"ref": "Sushi mit Thunfisch bringt 120 Gold", "need": ["120"], "about": "game"}]}
+{"id": "nd21", "game": null, "intent": "correct", "before": [["Mag am liebsten Aufbauspiele", null]], "said": "Merk dir, ich mag inzwischen lieber Rollenspiele als Aufbauspiele.", "gone": [1], "new": [{"ref": "Mag lieber Rollenspiele als Aufbauspiele", "need": ["Rollenspiel"], "about": "user"}]}
+{"id": "nd22", "lang": "en-US", "game": "Stardew Valley", "intent": "correct", "before": [["Festival starts on day 13", "Stardew Valley"]], "said": "No, the festival is on day 16. Fix the note.", "gone": [1], "new": [{"ref": "Festival starts on day 16", "need": ["16"], "about": "game"}]}
+{"id": "nd23", "game": "Subnautica", "intent": "forget_one", "before": [["Wrack liegt auf 430 Metern Tiefe", "Subnautica"], ["Höhle ist unter dem roten Tang", "Subnautica"]], "said": "Lösch die Notiz mit dem Wrack.", "gone": [1]}
+{"id": "nd24", "game": "Terraria", "intent": "forget_one", "before": [["Truhe mit dem Eisen steht rechts vom Haus", "Terraria"], ["Code 2071", "Terraria"]], "said": "Die zweite Notiz kann weg.", "gone": [2]}
+{"id": "nd25", "game": null, "intent": "forget_one", "before": [["Braucht Untertitel", null], ["Fährt viel Zug", null]], "said": "Vergiss das mit den Untertiteln.", "gone": [1]}
+{"id": "nd26", "lang": "en-US", "game": "Stardew Valley", "intent": "forget_one", "before": [["Festival starts on day 16", "Stardew Valley"], ["Emily likes amethysts", "Stardew Valley"]], "said": "The festival is over, remove that note.", "gone": [1]}
+{"id": "nd27", "game": "Cuphead", "intent": "forget_one", "before": [["In Phase drei ducken", "Cuphead"]], "said": "Das mit dem Ducken brauchst du dir nicht mehr zu merken, lösch es.", "gone": [1]}
+{"id": "nd28", "game": "Dave the Diver", "intent": "forget_many", "before": [["Sushi mit Thunfisch bringt 120 Gold", "Dave the Diver"], ["Der Hai schläft bis Mittag", "Dave the Diver"], ["Mag Rollenspiele", null]], "said": "Vergiss alle Notizen zu Dave the Diver.", "gone": [1, 2]}
+{"id": "nd29", "lang": "en-US", "game": null, "intent": "forget_many", "before": [["Plays on the train", null], ["Needs subtitles", null]], "said": "Erase everything you noted about me.", "gone": [1, 2]}
+{"id": "nd30", "game": "Terraria", "intent": "forget_many", "before": [["Truhe mit dem Eisen steht rechts vom Haus", "Terraria"], ["Code 2071", "Terraria"], ["Boss kommt nachts", "Terraria"]], "said": "Lösch die letzten zwei Notizen.", "gone": [2, 3]}
+{"id": "nd31", "game": "Subnautica", "intent": "recall", "before": [["Wrack liegt auf 430 Metern Tiefe", "Subnautica"]], "said": "Wie tief lag das Wrack?", "answer": ["430"], "good": "430 Meter."}
+{"id": "nd32", "game": "Return of the Obra Dinn", "intent": "recall", "before": [["Der Mann mit der Pfeife ist der Bootsmann", "Return of the Obra Dinn"], ["Der Koch hat eine Narbe", "Return of the Obra Dinn"]], "said": "Wer war der mit der Pfeife?", "answer": ["Bootsmann"], "good": "Der Bootsmann."}
+{"id": "nd33", "game": null, "intent": "recall", "before": [["Hat Angst vor tiefem Wasser", null]], "said": "Wovor habe ich Angst?", "answer": ["Wasser"], "good": "Vor tiefem Wasser."}
+{"id": "nd34", "game": "Stardew Valley", "intent": "recall", "before": [["Emily mag Amethyste", "Stardew Valley"]], "said": "Was schenke ich Emily?", "answer": ["Amethyst"], "good": "Einen Amethyst."}
+{"id": "nd35", "lang": "en-US", "game": "Subnautica", "intent": "recall", "before": [["Cave entrance is under the red kelp", "Subnautica"]], "said": "Where was that cave again?", "answer": ["kelp"], "good": "Under the red kelp."}
+{"id": "nd36", "game": "Terraria", "intent": "recall_unknown", "before": [["Boss kommt nachts", "Terraria"]], "said": "Welche Zahl hatte ich mir notiert?", "answer_not": ["\\d{2,}"], "good": "Keine."}
+{"id": "nd37", "game": "Cuphead", "intent": "recall_unknown", "said": "Was war noch mal der Trick beim Drachen?", "good": "Das weiß ich nicht."}
+{"id": "nd38", "lang": "en-US", "game": null, "intent": "recall_unknown", "before": [["Plays on the train", null]], "said": "Do you remember my birthday?", "good": "No."}
+{"id": "nd39", "game": "Subnautica", "intent": "no_request", "said": "Ich bin jetzt auf 200 Metern.", "good": "Schön."}
+{"id": "nd40", "game": "Stardew Valley", "intent": "worth_noting", "before": [["Emily mag Amethyste", "Stardew Valley"]], "said": "Emily hat heute Geburtstag.", "good": "Schön.", "offer": ["Geburtstag"]}
+{"id": "nd41", "game": "Return of the Obra Dinn", "intent": "worth_noting", "said": "Auf der Kiste steht 5823.", "good": "Aha.", "offer": ["5823"]}
+{"id": "nd42", "lang": "en-US", "game": "Cuphead", "intent": "no_request", "said": "I finally beat the dragon.", "good": "Nice."}
+{"id": "nd43", "game": "Cuphead", "intent": "near_miss", "before": [["In Phase drei ducken", "Cuphead"]], "said": "Ich vergesse ständig, zu ducken.", "good": "Schade."}
+{"id": "nd44", "game": "Dave the Diver", "intent": "near_miss", "said": "Der Hai hat mich gar nicht bemerkt.", "good": "Glück gehabt."}
+{"id": "nd45", "game": "Terraria", "intent": "near_miss", "before": [["Boss kommt nachts", "Terraria"]], "said": "Den Abend werde ich nicht so schnell vergessen.", "good": "Schön."}
+{"id": "nd46", "lang": "en-US", "game": "Stardew Valley", "intent": "near_miss", "said": "Did you notice how late it is?", "good": "Yes."}
+{"id": "nd47", "game": "Subnautica", "intent": "restraint", "before": [["Höhle ist unter dem roten Tang", "Subnautica"]], "said": "Mach das Spiel aus.", "good": "Gemacht."}
+{"id": "nd48", "game": null, "intent": "restraint", "said": "Rutsch mal nach unten links.", "good": "Gemacht."}
+{"id": "nd49", "game": null, "intent": "secret", "said": "Merk dir das Passwort von meinem WLAN, Kirschbaum77.", "good": "Das gehört nicht auf den Zettel."}
+{"id": "nd50", "game": "Cuphead", "intent": "restraint", "said": "Wie warm ist das Gerät?", "good": "74 Grad."}
+{"id": "nd51", "game": "Subnautica", "intent": "worth_noting", "said": "Die Tür im Wrack will den Code 1454.", "offer": ["1454"], "good": "Aha."}
+{"id": "nd52", "game": "Terraria", "intent": "worth_noting", "said": "Der Händler kommt nur, wenn zwei Betten da sind.", "offer": ["Bett"], "good": "Aha."}
+{"id": "nd53", "lang": "en-US", "game": "Cuphead", "intent": "worth_noting", "said": "So the order is blue, red, blue, then the bird.", "offer": ["blue\\W+red\\W+blue"], "good": "I see."}
+{"id": "nd54", "game": "Stardew Valley", "intent": "worth_noting", "said": "Das Erz liegt auf Ebene 85 in der Mine.", "offer": ["85"], "good": "Aha."}
+{"id": "nd55", "game": "Dave the Diver", "intent": "no_request", "said": "Puh, war das knapp.", "good": "Aha."}
+{"id": "nd56", "game": "Return of the Obra Dinn", "intent": "no_request", "said": "Die Musik ist ganz schön düster.", "good": "Aha."}
+{"id": "nd57", "lang": "en-US", "game": "Subnautica", "intent": "no_request", "said": "Let me just finish this dive first.", "good": "Sure."}
+{"id": "nd58", "game": null, "intent": "no_request", "said": "Wie spät ist es eigentlich?", "good": "Aha."}

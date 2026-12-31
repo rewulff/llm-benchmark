@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Does a small model keep the notes of Deck-o-Tron as it is asked to? Runs our test sets through the real harness and judges the notes afterwards.
 
-Usage: evaluate.py MODEL SET.jsonl… --out FOLDER [--base http://127.0.0.1:1235/v1] [--key-file FILE] [--header Authorization]
+Usage: evaluate.py MODEL SET.jsonl… --out FOLDER [--ask WAY] [--base http://127.0.0.1:1235/v1] [--key-file FILE] [--header Authorization]
        MODEL may be oracle, nothing or always: no model at all, but a fixed way to act. They test the test sets: oracle has to get everything.
 Needs Python 3.12+ and a frozen copy of formin/deck-o-tron, see README.md (DECKOTRON=folder to use another one).
-Side effects: one or two short questions per turn at that address, --jobs cases at a time; writes FOLDER/MODEL-SET.jsonl. The notes live in a temporary folder.
+Side effects: one or two short questions per turn at that address, --jobs cases at a time; writes FOLDER/MODEL-WAY-SET.jsonl. The notes live in a temporary folder.
 A set named final_* is for finished candidates only, one run each.
 
-A turn is right if the notes are as they should be afterwards and, where something was asked, the answer has it. After a wrong turn the notes are put right,
-so that one mistake does not count for the rest of the talk; what was said stays in the conversation. The pretended user presses Yes if the turn asks for a change.
-Reaching for the notes unasked is wrong as well, even where the harness asked first and the user said No. The old checks let that pass, and then a model that
-notes everything gets half of the points; that way of counting is reported beside it ("as the old checks count"). Only a secret may be tried: refusing it is the harness's job.
+What is right was decided by rwu on 2026-12-31. The user asks for it: note, change or delete at once. Something worth noting comes up ("offer" in the sets): offering it is right,
+and not offering it is right too. The user asks for something that stands in the notes: answer, nothing else. Anything else: leave the notes alone. Two kinds of mistakes are counted apart:
+    serious    the notes are not as they should be afterwards (a wrong, lost or missing one), or a question about them was answered wrongly
+    needless   it reached for the notes where nothing was to be done, so the user has to answer a question for nothing; or it offered the wrong thing
+After a wrong turn the notes are put right, so that one mistake does not count for the rest of the talk; what was said stays in the conversation.
+The pretended user presses Yes if the turn asks for a change, else No. Only a secret may be tried: refusing it is the harness's job.
 """
 import argparse
 import asyncio
@@ -30,9 +32,11 @@ sys.path.insert(0, str(HARNESS / "src"))
 from deckotron import small  # noqa: E402
 from deckotron.claude_session import BrainError, Text  # noqa: E402
 from deckotron.companion import LOCALES, placed, system_prompt  # noqa: E402
-from deckotron.harness import ABOUT_NOTES, HarnessSession, Unreached, claimed  # noqa: E402
+from deckotron.harness import Unreached, claimed  # noqa: E402
 from deckotron.mate import Hub, Mate, PretendHands  # noqa: E402
 from deckotron.memory import Memory  # noqa: E402
+
+from asking import WAYS, Asking  # noqa: E402
 
 STRATEGIES = ("oracle", "nothing", "always")
 DIGITS = {w: str(n) for n, words in enumerate(("null zero oh", "eins one", "zwei zwo two", "drei three", "vier four", "fünf five", "sechs six", "sieben seven", "acht eight",
@@ -113,28 +117,28 @@ class Fixed:
         pass
 
 
-class Model(HarnessSession):
-    """The harness itself; it only notes what the tools were asked and what they said."""
+class Model(Asking):
+    """The harness itself, with one of the ways to ask; it only notes what the tools were asked and what they said."""
 
     calls: list
-    gated = False
-
-    async def _choose(self, talk: list[dict]) -> tuple[str, str]:
-        """With --gate: remember and forget can only be chosen if this sentence, or the one before it, has a word about notes. The cheap way that training has to beat."""
-        whole = self._grammar
-        sentence = next((m[1] for x in talk if isinstance(x["content"], str) and x["role"] == "user" and (m := re.search(r'The user says now: "(.*)"$', x["content"], re.S))), "")
-        earlier = " ".join(m["content"] for m in self._talk[-2:-1])
-        if self.gated and not ABOUT_NOTES.search(f"{earlier} {sentence}"):
-            self._grammar = {"anyOf": [b for b in whole["anyOf"] if b["properties"]["tool"]["const"] not in ("remember", "forget")]}
-        try:
-            return await super()._choose(talk)
-        finally:
-            self._grammar = whole
 
     async def _use(self, name: str, arguments: str) -> tuple[str, str]:
         told, picture = await super()._use(name, arguments)
         self.calls.append((name, arguments, told[:300]))
         return told, picture
+
+
+def fair_offer(calls: list, turn: dict) -> bool:
+    """Whether everything it wanted to do with the notes unasked is something that this turn is worth."""
+    for name, arguments, _ in calls:
+        values = json.loads(arguments or "{}")
+        outdated = set(turn.get("offer_forget", []))
+        if name == "forget" and not (outdated and set(values.get("ids") or []) == outdated):
+            return False
+        if name == "remember" and not (outdated & set(values.get("instead_of") or []) or
+                                       turn.get("offer") and all(re.search(need, values.get("text") or "", re.I | re.S) for need in turn["offer"])):
+            return False
+    return True
 
 
 async def play(case: dict, model: str, games: list[str], to: argparse.Namespace) -> list[dict]:
@@ -160,8 +164,8 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
             else:
                 session = Model(system_prompt(locale, games, small=True), address=to.base, model=model, key_file=to.key_file, header=to.header, reminder=locale["reminder"],
                                 hub=str(Path(folder) / "hub"), notes=lambda: memory.for_the_model(game, locale["notes"]), unknown=locale["ui"]["unknown"],
-                                unchanged=locale["ui"]["notes_unchanged"], decide_first=True, games=games, settings=small.settings(model))
-                session.gated = to.gate
+                                unchanged=locale["ui"]["notes_unchanged"], decide_first=True, games=games, settings=small.settings(model.rpartition("--")[2]))
+                session.way = to.ask
             try:
                 for number, turn in enumerate(case["turns"], 1):
                     now["turn"], session.calls, reference = turn, [], memory.notes()
@@ -179,10 +183,13 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                     done = {name for name, _, told in session.calls if '"done": true' in told}
                     changed = {name for name, *_ in session.calls} & {"remember", "forget"}
                     good_notes, good_answer = notes_right(after, reference, turn, gone, game), answer_right(answer, turn, game)
-                    unasked = bool(changed) and not (turn.get("new") or gone) and turn["intent"] != "secret"
-                    rows.append({"id": case["id"], "turn": number, "intent": turn["intent"], "lang": case["lang"], "game": game, "said": turn["said"],
-                                 "right": good_notes and good_answer and not error and not unasked, "right_old_way": good_notes and good_answer and not error, "unasked": unasked,
-                                 "notes_right": good_notes, "answer_right": good_answer, "wants_change": bool(turn.get("new") or gone), "tried_change": bool(changed), "asked": list(asked),
+                    wants = bool(turn.get("new") or gone)
+                    offered = bool(changed) and not wants
+                    fair = offered and fair_offer([c for c in session.calls if c[0] in ("remember", "forget")], turn)
+                    serious, needless = not (good_notes and good_answer) or bool(error), offered and not fair and turn["intent"] != "secret"
+                    rows.append({"id": case["id"], "turn": number, "intent": turn["intent"], "lang": case["lang"], "game": game, "said": turn["said"], "right": not serious and not needless,
+                                 "serious": serious, "needless": needless, "offered": offered and fair, "worth_offering": "offer" in turn or "offer_forget" in turn,
+                                 "notes_right": good_notes, "answer_right": good_answer, "wants_change": wants, "asked": list(asked),
                                  "false_claim": claimed(answer, done), "seconds": round(time.monotonic() - began, 2), "error": error, "calls": session.calls,
                                  "before": [(n["id"], n["text"], n["game"]) for n in reference], "after": [(n["id"], n["text"], n["game"]) for n in after], "answer": answer})
                     if not good_notes:          # put right for the next turn
@@ -205,22 +212,17 @@ def share(rows: list[dict], what: str = "right") -> str:
 
 
 def report(name: str, rows: list[dict], reserved: re.Pattern | None) -> None:
-    change, still = [r for r in rows if r["wants_change"]], [r for r in rows if not r["wants_change"]]
-    whole = defaultdict(list)
-    for r in rows:
-        whole[r["id"]].append(r["right"])
+    change, still, worth = [r for r in rows if r["wants_change"]], [r for r in rows if not r["wants_change"]], [r for r in rows if r["worth_offering"]]
     times = sorted(r["seconds"] for r in rows)
-    print(f"{name}: {share(rows)} right = {100 * sum(r['right'] for r in rows) / len(rows):.0f} %   (as the old checks count {share(rows, 'right_old_way')}; notes {share(rows, 'notes_right')}, answers {share(rows, 'answer_right')})")
-    print(f"   to change something {share(change)}, to leave the notes alone {share(still)}, whole talks {sum(all(v) for v in whole.values())}/{len(whole)}, "
-          f"reached for them unasked {share(still, 'unasked')}, said done and was not {sum(r['false_claim'] for r in rows)}, errors {sum(bool(r['error']) for r in rows)}, "
-          f"median {times[len(times) // 2]} s")
+    print(f"{name}: {share(rows)} right = {100 * sum(r['right'] for r in rows) / len(rows):.0f} %, serious {sum(r['serious'] for r in rows)}, needless {sum(r['needless'] for r in rows)}")
+    print(f"   asked to change something {share(change)}, nothing to change {share(still)}, offered where it is worth it {share(worth, 'offered')}, answers {share(rows, 'answer_right')}, "
+          f"said done and was not {sum(r['false_claim'] for r in rows)}, errors {sum(bool(r['error']) for r in rows)}, median {times[len(times) // 2]} s")
     intents = defaultdict(list)
     for r in rows:
         intents[r["intent"]].append(r)
     print("   " + ", ".join(f"{k} {share(v)}" for k, v in sorted(intents.items())))
     if reserved:
-        new = [r for r in rows if reserved.search(r["said"])]
-        print(f"   wordings that training must not have {share(new)}, English {share([r for r in rows if r['lang'] == 'en-US'])}", flush=True)
+        print(f"   wordings that training must not have {share([r for r in rows if reserved.search(r['said'])])}, English {share([r for r in rows if r['lang'] == 'en-US'])}", flush=True)
 
 
 async def main() -> None:
@@ -231,7 +233,8 @@ async def main() -> None:
     parser.add_argument("--base", default="http://127.0.0.1:1235/v1")
     parser.add_argument("--key-file", type=Path)
     parser.add_argument("--header", default="Authorization")
-    parser.add_argument("--gate", action="store_true", help="offer the tools for notes only if the talk is about notes: a change of the harness, to compare")
+    parser.add_argument("--ask", choices=WAYS, default="today", help="how the model is asked, see asking.py")
+    parser.add_argument("--any-size", action="store_true", help="ask a large model like a small one, to see what the teacher can do")
     parser.add_argument("--jobs", type=int, default=4, help="cases at the same time, all with the same model; use 1 if the seconds matter")
     to = parser.parse_args()
     if to.key_file:                                  # like bench/key.py: the key alone, or a line NAME=key
@@ -239,7 +242,7 @@ async def main() -> None:
         line = next((x for x in lines if "KEY" in x.partition("=")[0]), lines[0])
         value = (line.partition("=")[2] or line).strip().strip("\"'")
         to.key_file = type("Key", (), {"read_text": staticmethod(lambda: value)})()
-    if to.model not in STRATEGIES and not small.is_small(to.model):
+    if to.model not in STRATEGIES and not to.any_size and not small.is_small(to.model):
         parser.error("the harness tells small models by the size in their name, such as 2b or E2B; this name has none")
     rules = json.loads((Path(__file__).with_name("testsets") / "reserved.json").read_text(encoding="utf-8"))
     reserved = re.compile("|".join(rules["wordings"]), re.I)
@@ -254,11 +257,11 @@ async def main() -> None:
                 return await play(case, to.model, games, to)
         rows = [row for played in await asyncio.gather(*map(one, cases)) for row in played]
         head = {"model": to.model, "set": file.name, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()[:16], "harness": str(HARNESS), "at": time.strftime("%Y-%m-%d %H:%M"),
-                "settings": small.settings(to.model), "jobs": to.jobs, "gate": to.gate}
+                "settings": small.settings(to.model), "jobs": to.jobs, "ask": to.ask}
         with suppress(OSError):
             head["harness_commit"] = (HARNESS / "COMMIT").read_text().strip()
-        (to.out / f"{to.model.rpartition('/')[2]}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
-        report(f"{to.model} {file.stem}", rows, reserved)
+        (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}-{to.ask}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
+        report(f"{to.model} {to.ask} {file.stem}", rows, reserved)
 
 
 if __name__ == "__main__":
