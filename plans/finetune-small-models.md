@@ -1,6 +1,6 @@
 # Can fine-tuning lift a very small model over the bar of a real product?
 
-State 2026-12-31: agreed with rwu, step 0 done on the Mac. First case is Deck-o-Tron (voice companion, `formin/deck-o-tron`), second case is PPLE.
+State 2026-12-31: agreed with rwu, step 0 done on the Mac, step 1: test sets and baseline done (`finetune/README.md`). First case is Deck-o-Tron (voice companion, `formin/deck-o-tron`), second case is PPLE.
 The point is not one tuned model, it is knowledge that carries over: **what training repairs, what it does not, and what it costs.**
 
 ## Why it might work
@@ -55,6 +55,11 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **Done on 2026-12-31 on the Mac:** `finetune/to_litertlm.py`, 5 minutes, 2.86 GB, answers properly in German on the Mac's graphics. Open: speed on the Deck beside
    Google's own file.
 1. Test sets, then training data in the `chat`/`tools` form of `mlx_lm.lora`.
+   **Test sets and baseline done on 2026-12-31**, see `finetune/README.md`. Two consequences, both **proposed, to be decided by rwu**:
+   - *The gate of step 2 has to be read on the new sets.* 76 % and 88 % were Bolt's rates on the old checks. On the new final sets, counted the old way, Bolt gets 88 % and 78 %: the old gate would be
+     too low for requests and too high for talks. Proposal: at least as good as Bolt on the same questions, that is requests 63/100 (old way 88) and talks 32/60 (old way 47).
+   - *The harness comes first once more.* Offering the tools for notes only when the talk is about notes takes E2B from 23 to 32 of 50 without training. Proposal: train and compare on top
+     of that, so that the training is spent on what the harness cannot do: correcting and deleting. All models are then measured again with it, Bolt too, and the gate moves along.
 2. LoRA on E2B (`mlx-lm`, MIT; `gemma4` is supported), with prompt masking. **Gate on the new final set:** the rates of the bar, that is notes at
    least 76 % (26/34) and notes in a longer talk at least 88 % (7/8), and no other check worse than the spread between untrained runs. If the gate is missed with
    1,000 examples, we stop and write down why.
