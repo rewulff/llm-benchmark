@@ -94,7 +94,7 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **Results (2027-01-01, 06:00), details in `finetune/README.md`:** the run over all functions ends at 76 of 88 and 55 of 64. **Not a success by the rule above, one question short on notes.** Nothing is pushed out any more.
    `numbers`: the guess was right, it was the grammar. `few`: +8 of 152 for the untrained model, nothing for the trained one. `renamed`: the trained model loses 4, the untrained one 14, so it learned rules and not names,
    and the run with changing names is not needed.
-   **Fixed for the next run, before it:** the shares, as said above. 200 records about notes and talk (184 right ones of the teacher are left over, so nothing new has to be made) and the same 200 about the other functions, 2 epochs
+   **Fixed for the next run, before it:** the shares, as said above. 200 records about notes and talk (176 can be had from the scenes there are; the teacher makes more of the four kinds that are short, among them sentences that only sound like a request) and the same 200 about the other functions, 2 epochs
    (800 steps, about 3.2 hours), seed 0, the same two thresholds. If it holds: two more seeds, then the final sets once. **If it misses again, E2B ends here**, as "trained it reaches the untrained E4B", and the one run on E4B is next.
    No third try on E2B: every further one would fit the recipe to the development sets.
    PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
