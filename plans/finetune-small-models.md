@@ -82,6 +82,16 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **Fixed for that run, before it:** the 100 records about notes and talk and 200 about all other functions, 2 epochs (600 steps), else the same recipe, seed 0; the state after the last step counts. It is a success if notes and talk
    reach at least 77 of 88 (untrained E4B) **and** the other functions at least 55 of 64 (untrained E4B; E2B untrained has 49). If only one of the two holds, the shares of the data are the next thing to look at. If it is a success: two
    more seeds, then the final sets once.
+   **Three measurements behind that run, without any training, written down before their figures (2027-01-01, 04:45).** rwu asked whether a more abstract training would carry over better, and what the good practice is for
+   turning a phrase into a tool call. Errors of the untrained E2B QAT on the 152 development questions: 19 of 36 have the right function and wrong details, 6 act unasked, 5 talk instead, 5 take another function, 1 is none of these.
+   Six of the 19 note something about the game as being about the user; five turn a number for frames or watts into "unlimited" or "off".
+   - `numbers`: the grammar takes a number without quotation marks or the word with them; everywhere else in the prompt numbers stand in quotation marks. Guess: the mark comes out of habit and then only the word is left. If the numbers
+     arrive once they are allowed in quotation marks too, it was the grammar, and Deck-o-Tron gets that as a proposal. If not, the guess was wrong.
+   - `few`: only five tools, chosen by a sorter (sentence embedding `multilingual-e5-small` and a logistic regression, trained on the teacher's 791 sentences; the right tool is among its first five for 142 of 146 sentences), and three
+     that are always there. Worth going on with if the untrained model gains at least 5 of 152 and loses in neither set.
+   - `renamed`: all tools under made-up names. If the trained model loses clearly more than the untrained one, it has learned names and not rules. Then, and only then, one run with the same 300 records, half of them with changing names and
+     descriptions.
+   PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the
    rounding. Before the next training: E2B QAT untrained, development sets, way `change`, in full precision and at 4 bits. `make_model.py` rounds to nvfp4, QAT was made for Q4_0 (blocks of 32), so it needs
