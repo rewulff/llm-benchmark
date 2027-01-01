@@ -101,6 +101,9 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    282 of the 300 records of the run before are in it again. Nothing of it is near a sentence of the tests (`leakcheck.py`). One new filter in `make_data.py`, found while reading the records: a note that is a question is left out.
    **Result (2027-01-01, 13:19): 80 of 88 and 58 of 64, a success by the rule above, with seed 0.** Seeds 1 and 2 follow with the same data. The recipe holds if all three seeds end at 77 and 55 or more; if one falls below, the spread is the
    result. Either way the final sets are run once then, with all three seeds and with the untrained E2B, E4B and Qwen4 beside them.
+   **A gap in the comparison, found on 2027-01-01 at 15:20, before seeds 1 and 2:** "E4B untrained" (77 and 55) is the ordinary 4-bit E4B, while our E2B stands on Google's QAT weights, which alone gave E2B 12 questions. So "better than the
+   untrained E4B" is not shown yet. E4B with the QAT weights in the same form is measured next, on the development sets; it is the base of the run on E4B anyway. The thresholds (77 and 55) stay as they were fixed. The final sets are run with
+   both E4B.
    PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the

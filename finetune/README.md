@@ -251,6 +251,7 @@ The data was checked by rules (`leakcheck.py`, no doubles, no note that is a que
 - Nothing is done unasked any more in the sets about functions (`nothing` 6 → 8 of 8), and sentences that only sound like a request go from 3 to 6 of 6.
 - What is left, 14 questions: a correction is written down as a new note instead of changing the old one (2), plugins (3 of 4 wrong, the list does not stand in the prompt), frames and watts (2 of 9), and single ones.
 - The loss on unseen records fell to 0.072 (0.096 in the run before).
+- **Not yet a fair comparison:** "E4B untrained" is the ordinary 4-bit E4B in all tables up to here, our E2B has the QAT weights. E4B QAT comes next.
 
 ## One thing about the question changed, no training, 2027-01-01
 
