@@ -56,6 +56,18 @@ def test_clean_data_passes(tmp_path):
     assert run("leakcheck.py", tmp_path / "train.jsonl").returncode == 0
 
 
+def test_a_question_is_no_note_to_learn_from(tmp_path):
+    def row(number, said, text):
+        return {"id": f"write_game-{number}", "intent": "write_game", "said": said, "game": "Myst", "lang": "de-DE", "notes_right": True, "needless": False, "error": None,
+                "choices": [{"messages": [{"role": "user", "content": said}], "answer": json.dumps({"tool": "write_note", "arguments": {"text": text, "about": "game"}})}]}
+    asked = "Kannst du dir merken, wo der Schraubenschlüssel rostet?"
+    rows = [{"model": "teacher"}, row(1, asked, asked), row(2, "Merk dir, die Seilbahn quietscht im Nebel.", "Die Seilbahn quietscht im Nebel.")]
+    (tmp_path / "answered.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    assert run("make_data.py", "records", tmp_path / "answered.jsonl", tmp_path / "out", "--count", "10").returncode == 0
+    kept = [json.loads(line) for name in ("train", "valid") for line in (tmp_path / "out" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [r["id"] for r in kept] == ["write_game-2"]
+
+
 # -- the ways of asking, against a pretended server that always chooses well: then everything has to be right
 class Good(BaseHTTPRequestHandler):
     """Answers in the form that is asked for. What it chooses stands in ``plan``: wanted reaction and its values."""

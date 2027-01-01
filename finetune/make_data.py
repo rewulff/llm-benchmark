@@ -263,6 +263,9 @@ def records(answered: list[Path], folder: Path, count: int, answers: int = 0, fu
             if row["intent"] == "write_that" and not REQUEST.search(said):
                 spoiled["said again, but asked for nothing"] += 1          # else it learns to note what nobody asked for
                 continue
+            if "?" in values.get("text", ""):          # "Can you note where the map is?" says nothing that could be noted
+                spoiled["the note is a question"] += 1
+                continue
             if "text" in values:          # it copies the head and the date of our list into the note now and then
                 heads = ["Über den Menschen", "About the human", *([row["game"]] if row["game"] else [])]
                 values["text"] = re.sub(rf"^({'|'.join(map(re.escape, heads))})\s*:\s*|\s*\(20\d\d-\d\d-\d\d[^)]*\)$", "", values["text"])
