@@ -1,5 +1,6 @@
 """What the test sets and the tools around them promise. Usage: pytest test_tools.py (needs the frozen harness, no model)."""
 import json
+import re
 import subprocess
 import sys
 import threading
@@ -102,6 +103,68 @@ def test_a_good_choice_arrives_whatever_the_way(way, plan, case, tmp_path):
     server.shutdown()
     row = json.loads((tmp_path / f"pretend-2b-{way}-set.jsonl").read_text().splitlines()[1])
     assert row["right"], (row, done.stderr[-500:])
+
+
+class Reads(BaseHTTPRequestHandler):
+    """Finds the tool it wants by its description, and gives a number in quotation marks wherever the grammar allows that."""
+
+    wants = "Change frame rate"
+    seen: list = []
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        schema = body["response_format"]["json_schema"]["schema"]
+        reply = {"say": "Gut.", "show": "Gut.", "mood": "neutral"}
+        if "anyOf" in schema:
+            self.seen.append(body)
+            lines = [line for line in body["messages"][0]["content"].splitlines() if line.startswith("- ")]
+            of = {what: next(line for line in lines if what in line).split(":")[0][2:] for what in (self.wants, "Nothing to do")}
+            tools = {b["properties"]["tool"]["const"]: b["properties"]["arguments"] for b in schema["anyOf"]}
+            done = "(The tool says:" in str(body["messages"][-1]["content"])
+            fields = tools[of[self.wants]]["properties"]
+            values = {"frame_rate": "40" if any("40" in f.get("enum", []) for f in fields["frame_rate"]["anyOf"]) else 40} if "frame_rate" in fields else {"name": "Myst"}
+            reply = {"tool": of["Nothing to do"], "arguments": {}} if done else {"tool": of[self.wants], "arguments": values}
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"data: " + json.dumps({"choices": [{"delta": {"content": json.dumps(reply)}}]}).encode() + b"\n\ndata: [DONE]\n\n")
+
+    def log_message(self, *_):
+        pass
+
+
+def asked_with(folder, *twist, wants="Change frame rate", call={"tool": "change_performance", "with": {"frame_rate": 40}}):
+    """What the model was asked, when it does what was wanted; that has to count as right."""
+    server = ThreadingHTTPServer(("127.0.0.1", 0), type("Now", (Reads,), {"seen": [], "wants": wants}))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    case = {"id": "x", "lang": "de-DE", "game": "Myst", "before": [["Tor geht mit 55 auf", "Myst"]], "said": "Bitte mach das.", "intent": "x", "calls": [call]}
+    (folder / "set.jsonl").write_text(json.dumps(case, ensure_ascii=False) + "\n")
+    (folder / "best.json").write_text(json.dumps({case["said"]: ["change_performance", "game_trouble", "write_note", "stop_game", "start_game", "start_tour"]}))
+    done = run("evaluate.py", "pretend-2b", folder / "set.jsonl", "--ask", "change", *(["--twist", *twist] if twist else []), "--shortlist", folder / "best.json", "--base", f"http://127.0.0.1:{server.server_port}/v1", "--out", folder)
+    server.shutdown()
+    row = json.loads((folder / f"pretend-2b-{'+'.join(['change', *twist])}-set.jsonl").read_text().splitlines()[1])
+    assert row["right"], (row, done.stderr[-500:])
+    return server.RequestHandlerClass.seen
+
+
+def offered(body):
+    return {b["properties"]["tool"]["const"] for b in body["response_format"]["json_schema"]["schema"]["anyOf"]}
+
+
+def test_a_number_in_quotation_marks_counts_and_the_prompt_stays_the_same(tmp_path):
+    texts = [[m["content"].split("(2")[0] for m in asked_with(tmp_path, *twist)[0]["messages"]] for twist in ((), ("numbers",))]
+    assert texts[0] == texts[1]
+
+
+def test_with_few_tools_only_the_best_are_offered_until_one_has_answered(tmp_path):
+    first, second = asked_with(tmp_path, "few", wants="Why an installed game", call={"tool": "game_trouble", "with": {"name": "Myst"}})[:2]
+    assert offered(first) == {"just_talk", "answer_from_notes", "deck_status", "change_performance", "game_trouble", "write_note", "stop_game", "start_game"}
+    assert "start_tour" not in first["messages"][0]["content"] and "start_tour" in offered(second)
+
+
+def test_with_made_up_names_no_real_name_is_left(tmp_path):
+    real = offered(asked_with(tmp_path)[0])
+    for body in asked_with(tmp_path, "renamed"):
+        assert not [name for name in real if re.search(rf"\b{name}\b", json.dumps(body, ensure_ascii=False))]          # game_launch_options is a page, not the tool
 
 
 def test_what_is_kept_for_training_is_what_was_asked_and_answered(tmp_path):

@@ -6,6 +6,12 @@
     change   read, and an entry change_note with the number of the note; which numbers there are is part of the grammar
     steps    two short questions instead of one long: what is wanted, then only the fields that belong to it; no list of 16 for talk about notes
 
+With names, read and change (not today, and not the two questions of steps) something may be twisted on top, to find out why a model answers as it does; what the prompt says stays the same unless said so:
+
+    numbers  where the grammar takes a number or one word ("unlimited"), it also takes the number in quotation marks. The prompt does not change.
+    few      only the tools that --shortlist names for this sentence, and ALWAYS; after the first tool has answered, all of them again
+    renamed  every tool has a made-up name, everywhere in the prompt: who chooses well now reads the descriptions
+
 Whatever is chosen is turned back into the harness's own tools, so everything after the choice is the same for all ways.
 """
 import json
@@ -15,6 +21,9 @@ from deckotron.claude_session import BrainError
 from deckotron.harness import CHOOSE, KNOWN, RUNS_ON, HarnessSession
 
 WAYS = ("today", "names", "read", "change", "steps")
+TWISTS = ("numbers", "few", "renamed")
+ALWAYS = ("just_talk", "answer_from_notes", "deck_status")
+MADE_UP = ("bavoni", "dilemur", "fosketa", "gurbilo", "hestrap", "jolvine", "kramudo", "lintosa", "mevraki", "nopelli", "ostrude", "pavinko", "quellom", "rastivo", "selbruk", "tormega", "uvestin", "wolpani", "yandoro")
 ABOUT = {"type": "string", "enum": ["game", "user"]}
 WRITE, DELETE = KNOWN["remember"][0], KNOWN["forget"][0]
 WRITE_ONLY = WRITE.replace(" If it corrects a note, give the number of the old one in instead_of.", "")
@@ -43,8 +52,19 @@ def closed(properties: dict) -> dict:
     return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
 
 
+def quoted_too(schema: dict) -> dict:
+    """The same arguments, but a number that stands beside a word may come in quotation marks as well."""
+    def wider(field: dict) -> dict:
+        numbers = [f for f in field.get("anyOf", []) if f.get("type") == "integer"]
+        return {**field, "anyOf": [*field["anyOf"], {"enum": [str(n) for f in numbers for n in range(f["minimum"], f["maximum"] + 1)]}]} if numbers else field
+    return {**schema, "properties": {k: wider(v) for k, v in schema.get("properties", {}).items()}}
+
+
 class Asking(HarnessSession):
     way = "today"
+    twist: tuple = ()
+    shortlist: list | None = None          # the tools for the sentence that was said now, the best first
+    few = 5
     choices: list = []          # what was asked and answered, word for word: this is what training data is made of
 
     def _listed(self) -> dict[int, str]:
@@ -83,12 +103,23 @@ class Asking(HarnessSession):
                           "delete": {"numbers": {"type": "array", "items": number, "minItems": 1}}}[wants]
                 return self._back({"write": "write_note", "change": "change_note", "delete": "delete_notes"}[wants], await self._json(FIELDS[wants], plain, closed(fields)), listed)
         entries = self._entries(listed)
-        grammar = {"anyOf": [{"type": "object", "properties": {"tool": {"const": name}, "arguments": schema}, "required": ["tool", "arguments"], "additionalProperties": False}
+        if "few" in self.twist and not done:
+            best = [name for name in self.shortlist if name in entries and name not in ALWAYS][:self.few]
+            entries = {name: entry for name, entry in entries.items() if name in best or name in ALWAYS}
+        said = dict(zip(entries, MADE_UP, strict=False)) if "renamed" in self.twist else {name: name for name in entries}
+        assert len(said) == len(entries)
+        grammar = {"anyOf": [{"type": "object", "properties": {"tool": {"const": said[name]}, "arguments": quoted_too(schema) if "numbers" in self.twist else schema},
+                              "required": ["tool", "arguments"], "additionalProperties": False}
                              for name, (_, schema) in entries.items()]}
         system = (self._choose_from + "\nAnswer with one line of JSON, {\"tool\": name, \"arguments\": {…}}, with only those arguments that the user asked for. The tools:\n"
                   + "\n".join(f"- {name}: {what} Arguments: {json.dumps(schema.get('properties', {}), ensure_ascii=False)}" for name, (what, schema) in entries.items()))
+        if "renamed" in self.twist:          # what was called before stands in the talk under the harness's own names
+            known = {**said, **{old: said[new] for old, new in (("remember", "write_note"), ("forget", "delete_notes")) if new in said}}
+            swap = lambda text: re.sub(r'(?<="tool": ")(remember|forget)(?=")|\b\w+_\w+\b', lambda m: known.get(m[0], m[0]), text)          # noqa: E731
+            grammar, system, plain = json.loads(swap(json.dumps(grammar, ensure_ascii=False))), swap(system), [m | {"content": swap(m["content"])} if isinstance(m["content"], str) else m for m in plain]
         chosen = await self._json(system, plain, grammar)
-        return self._back(chosen["tool"], chosen.get("arguments") or {}, listed)
+        values = {k: int(v) if "numbers" in self.twist and k in ("frame_rate", "tdp_watts") and str(v).isdigit() else v for k, v in (chosen.get("arguments") or {}).items()}
+        return self._back({v: k for k, v in said.items()}[chosen["tool"]], values, listed)
 
     def _entries(self, listed: dict[int, str]) -> dict[str, tuple[str, dict]]:
         """The tools to choose from: name, description, arguments."""

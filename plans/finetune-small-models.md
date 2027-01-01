@@ -91,6 +91,12 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
      that are always there. Worth going on with if the untrained model gains at least 5 of 152 and loses in neither set.
    - `renamed`: all tools under made-up names. If the trained model loses clearly more than the untrained one, it has learned names and not rules. Then, and only then, one run with the same 300 records, half of them with changing names and
      descriptions.
+   **Results (2027-01-01, 06:00), details in `finetune/README.md`:** the run over all functions ends at 76 of 88 and 55 of 64. **Not a success by the rule above, one question short on notes.** Nothing is pushed out any more.
+   `numbers`: the guess was right, it was the grammar. `few`: +8 of 152 for the untrained model, nothing for the trained one. `renamed`: the trained model loses 4, the untrained one 14, so it learned rules and not names,
+   and the run with changing names is not needed.
+   **Fixed for the next run, before it:** the shares, as said above. 200 records about notes and talk (184 right ones of the teacher are left over, so nothing new has to be made) and the same 200 about the other functions, 2 epochs
+   (800 steps, about 3.2 hours), seed 0, the same two thresholds. If it holds: two more seeds, then the final sets once. **If it misses again, E2B ends here**, as "trained it reaches the untrained E4B", and the one run on E4B is next.
+   No third try on E2B: every further one would fit the recipe to the development sets.
    PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the

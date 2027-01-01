@@ -13,7 +13,8 @@ The plan with its questions, rules and gates: `../plans/finetune-small-models.md
 | `testsets/reserved.json` | games, wordings and intents that training data must not contain |
 | `evaluate.py` | runs a set through the real harness of Deck-o-Tron and judges the notes afterwards |
 | `speech.py` | how well formed the spoken answers are; `evaluate.py` does not see that |
-| `asking.py` | the ways to ask |
+| `asking.py` | the ways to ask, and the twists that change one thing about the question |
+| `sorter.py` | which tool a sentence means, by a sentence embedding on the CPU; makes the shortlist for `--twist few` |
 | `make_data.py`, `train.py`, `make_model.py`, `rounding.py` | data from the teacher, training, a model for omlx, its 4 bits |
 | `tools/train_and_measure.zsh` | a training and the measuring of every kept step |
 | `leakcheck.py` | training data against the tests; run it before every training |
@@ -214,3 +215,40 @@ The new recipe with the 100 records of the first trial, all about notes and talk
   ("Setz dich mal nach rechts unten" is noted; itself 9 → 2 of 9). The adapter being off while it speaks does not help here, because these are choices too.
 - **The error on unseen records shows none of it** (0.155 and 0.144): they are about notes as well. A model that is trained for one thing has to be measured on all the others.
 - So a set of records has to cover everything the adapter is on for. That is the next run.
+
+## Trained on all functions, 2027-01-01
+
+100 records about notes and talk (the same as before) and 200 about all other functions, 2 epochs (600 steps, 142 minutes), else the same recipe, seed 0. The teacher wrote 454 scenes, 363 of them it answered as they were meant when it
+saw only the sentence, 200 were taken by fixed shares. All 200 were read before the training; none equals a sentence of the test sets. `results/2027-01-01-all300`.
+
+| | untrained | step 200 | step 400 | **step 600** | notes only, seeds 0 and 1 | E4B untrained | Qwen4 |
+|---|---|---|---|---|---|---|---|
+| notes and talk, of 88 | 67 | 74 | 72 | **76** | 81, 81 | 77 | 84 |
+| all other functions, of 64 | 49 | 56 | 51 | **55** | 38, 28 | 55 | 61 |
+| together, of 152 | 116 | 130 | 123 | **131** | 119, 109 | 132 | 145 |
+| well formed answers, of 88 | 64, 68 | 70 | 69 | 70 | 67, 70 | 76 | 86 |
+
+- **By the rule that was fixed before, no success: 77 of 88 and 55 of 64 were asked for, it is 76 and 55.** One question short, which is less than the spread between two steps of the same run (72 to 76), but a rule that bends is none.
+- Against the untrained model it won 20 questions and lost 5 (p = 0.004). **Nothing is pushed out any more**: no function is worse than before by more than one question. Frames and watts 4 → 7 of 9, deleting a note 5 → 9 of 11, garbled
+  requests 2 → 5 of 5.
+- It is as good as the untrained E4B, a model of twice the size, and half way to the teacher.
+- What is left: it still notes what nobody asked it to note (4), and the names of plugins (1 of 4). The list of plugins does not stand in the prompt, so no training can teach them.
+
+## One thing about the question changed, no training, 2027-01-01
+
+`evaluate.py --twist`, see `asking.py`. What each result would mean was written into the plan before. `results/2027-01-01-twists`. Notes and talk, of 88 / all other functions, of 64:
+
+| | untrained | trained on all functions |
+|---|---|---|
+| as it was | 67 / 49 | 76 / 55 |
+| `numbers`: a number may also stand in quotation marks | 67 / 52 | 76 / 55 |
+| `few`: five tools from the sorter and three that are always there | **71 / 53** | 76 / 54 |
+| `numbers` and `few` | 70 / 54 | |
+| `renamed`: made-up names for all tools | **57 / 45** | **75 / 52** |
+
+- **The grammar was a trap.** It took a frame rate as a bare number or the word "unlimited" in quotation marks. All five numbers that had become "unlimited" or "off" arrive as numbers once they are allowed in quotation marks too, four of the
+  five requests are then right; frames and watts go from 4 to 8 of 9. The prompt is the same. A grammar that offers a word and a number has to take the number as text as well, or the quotation mark decides.
+- **Fewer tools help the untrained model**: 10 won, 2 lost (p = 0.04). The sorter alone is worse than the language model (112 of 146 against 122), but the right tool is among its first five for 142. The trained model gains nothing from it.
+  Whether it saves time is open: the long prompt is the same every time and can be cached, a short one that changes cannot.
+- **The training taught rules, not names.** Under made-up names the untrained model falls by 14 of 152, the trained one by 4. So no run with changing names is needed. Not tested: new descriptions, and tools that did not exist in training.
+- The cheap things together (124) come near the training (131); 16 won, 9 lost between `few` and the trained model, which is no proof of a difference (p = 0.23).

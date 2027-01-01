@@ -36,7 +36,7 @@ from deckotron.harness import FORM, IN_FORM, Unreached, claimed  # noqa: E402
 from deckotron.mate import Hub, Mate, PretendHands  # noqa: E402
 from deckotron.memory import Memory  # noqa: E402
 
-from asking import WAYS, Asking  # noqa: E402
+from asking import TWISTS, WAYS, Asking  # noqa: E402
 
 STRATEGIES = ("oracle", "nothing", "always")
 DIGITS = {w: str(n) for n, words in enumerate(("null zero oh", "eins one", "zwei zwo two", "drei three", "vier four", "fünf five", "sechs six", "sieben seven", "acht eight",
@@ -214,11 +214,12 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                 session = Model(system_prompt(locale, games, small=True), address=to.base, model=model, key_file=to.key_file, header=to.header, reminder=locale["reminder"],
                                 hub=str(Path(folder) / "hub"), notes=lambda: memory.for_the_model(game, locale["notes"]), unknown=locale["ui"]["unknown"],
                                 unchanged=locale["ui"]["notes_unchanged"], decide_first=True, games=games, settings=small.settings(model.rpartition("--")[2]))
-                session.way, session.speaker = to.ask, to.speaker
+                session.way, session.speaker, session.twist = to.ask, to.speaker, tuple(to.twist)
             try:
                 for number, turn in enumerate(case["turns"], 1):
                     now["turn"], session.calls, session.choices, session.spoken, reference = turn, [], [], [], memory.notes()
                     asked.clear()
+                    session.shortlist = to.shortlist.get(turn["said"])
                     session.silent = to.choices_only and number == len(case["turns"])
                     gone = [names.get(g, g) for g in turn.get("gone", [])]
                     began, error, answer = time.monotonic(), "", ""
@@ -289,6 +290,8 @@ async def main() -> None:
     parser.add_argument("--key-file", type=Path)
     parser.add_argument("--header", default="Authorization")
     parser.add_argument("--ask", choices=WAYS, default="today", help="how the model is asked, see asking.py")
+    parser.add_argument("--twist", choices=TWISTS, nargs="*", default=[], help="change one thing about the question, see asking.py (not with --ask today or steps); it becomes part of the file name")
+    parser.add_argument("--shortlist", type=Path, help="for --twist few: a JSON file, for every sentence the names of the tools, the best first")
     parser.add_argument("--any-size", action="store_true", help="ask a large model like a small one, to see what the teacher can do")
     parser.add_argument("--speaker", default="", help="this model speaks, MODEL only chooses; the result file is called MODEL+speaker")
     parser.add_argument("--keep-choices", action="store_true", help="keep every prompt and its answer word for word, of the choices and of what is said, for training data (not with --ask today)")
@@ -302,6 +305,11 @@ async def main() -> None:
         to.key_file = type("Key", (), {"read_text": staticmethod(lambda: value)})()
     if to.model not in STRATEGIES and not to.any_size and not small.is_small(to.model):
         parser.error("the harness tells small models by the size in their name, such as 2b or E2B; this name has none")
+    if to.twist and to.ask in ("today", "steps"):
+        parser.error("--twist needs --ask names, read or change")
+    to.shortlist = json.loads(to.shortlist.read_text(encoding="utf-8")) if to.shortlist else {}
+    if "few" in to.twist and (without := [t["said"] for f in to.sets for c in load(f) for t in c["turns"] if t["said"] not in to.shortlist]):
+        parser.error(f"the shortlist lacks {len(without)} sentences, first: {without[0]}")
     rules = json.loads((Path(__file__).with_name("testsets") / "reserved.json").read_text(encoding="utf-8"))
     reserved = re.compile("|".join(rules["wordings"]), re.I)
     to.out.mkdir(parents=True, exist_ok=True)
@@ -315,11 +323,11 @@ async def main() -> None:
                 return await play(case, to.model, games, to)
         rows = [row for played in await asyncio.gather(*map(one, cases)) for row in played]
         head = {"model": to.model, "set": file.name, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()[:16], "harness": str(HARNESS), "at": time.strftime("%Y-%m-%d %H:%M"),
-                "settings": small.settings(to.model), "jobs": to.jobs, "ask": to.ask, "speaker": to.speaker}
+                "settings": small.settings(to.model), "jobs": to.jobs, "ask": to.ask, "twist": to.twist, "speaker": to.speaker}
         with suppress(OSError):
             head["harness_commit"] = (HARNESS / "COMMIT").read_text().strip()
-        (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}{'+speaker' * bool(to.speaker)}-{to.ask}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
-        report(f"{to.model} {to.ask} {file.stem}", rows, reserved)
+        (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}{'+speaker' * bool(to.speaker)}-{'+'.join([to.ask, *to.twist])}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
+        report(f"{to.model} {'+'.join([to.ask, *to.twist])} {file.stem}", rows, reserved)
         if broken := sum(bool(r["error"]) for r in rows):
             sys.exit(f"NOT VALID: {broken} of {len(rows)} turns ended with an error, first: {next(r['error'] for r in rows if r['error'])}")
 
