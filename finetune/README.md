@@ -252,7 +252,7 @@ The data was checked by rules (`leakcheck.py`, no doubles, no note that is a que
 - What is left, 14 questions with seed 0: a correction is written down as a new note instead of changing the old one (2), plugins (3 of 4 wrong, the list does not stand in the prompt), frames and watts (2 of 9), and single ones.
 - The loss on unseen records fell to 0.072 and 0.056 (0.096 in the run before); the seed with the lower one has the lower score.
 - **Against the untrained E4B it is no worse, but not shown to be better.** The E4B in the tables above is the ordinary one, so E4B with the QAT weights was measured too (`results/2027-01-01-e4b-qat`, 4.7 GB): 77 and 55 as well, with other
-  answers (10 questions changed in one direction, 8 in the other). Against it the trained E2B won 15 and lost 9 (p = 0.31), and won 15 and lost 12 (p = 0.70). What QAT does for E4B is the speech: 86 well formed answers of 88, as many as Qwen4.
+  answers (8 questions changed in each direction). Against it the trained E2B won 15 and lost 9 (p = 0.31), and won 15 and lost 12 (p = 0.70). What QAT does for E4B is the speech: 86 well formed answers of 88, as many as Qwen4.
   E4B is better at correcting notes (8 of 8), E2B trained at garbled requests (5 of 5 against 2) and at leaving things alone.
 
 ## One thing about the question changed, no training, 2027-01-01
