@@ -99,6 +99,8 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    No third try on E2B: every further one would fit the recipe to the development sets.
    **The data for it (2027-01-01, 08:50, before the run):** `all400`, 200 + 200 records to train, 25 to validate, sha256 of `train.jsonl` d2a566a27c53097b. The teacher made 82 more scenes (`t100c`, `t100d`) of the four short kinds.
    282 of the 300 records of the run before are in it again. Nothing of it is near a sentence of the tests (`leakcheck.py`). One new filter in `make_data.py`, found while reading the records: a note that is a question is left out.
+   **Result (2027-01-01, 13:19): 80 of 88 and 58 of 64, a success by the rule above, with seed 0.** Seeds 1 and 2 follow with the same data. The recipe holds if all three seeds end at 77 and 55 or more; if one falls below, the spread is the
+   result. Either way the final sets are run once then, with all three seeds and with the untrained E2B, E4B and Qwen4 beside them.
    PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the

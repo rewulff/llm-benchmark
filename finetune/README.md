@@ -234,6 +234,24 @@ saw only the sentence, 200 were taken by fixed shares. All 200 were read before 
 - It is as good as the untrained E4B, a model of twice the size, and half way to the teacher.
 - What is left: it still notes what nobody asked it to note (4), and the names of plugins (1 of 4). The list of plugins does not stand in the prompt, so no training can teach them.
 
+### Twice the records about notes, the same about functions, 2027-01-01
+
+200 records about notes and talk and the same 200 about all other functions, 2 epochs (800 steps, 208 minutes), else the same recipe, seed 0. What would count as a success, and that there is no third try, was written into the plan before.
+The data was checked by rules (`leakcheck.py`, no doubles, no note that is a question); of the new scenes only the first 20 were read. `results/2027-01-01-all400`.
+
+| | untrained | step 200 | step 400 | step 600 | **step 800** | 100 + 200 records | E4B untrained | Qwen4 |
+|---|---|---|---|---|---|---|---|---|
+| notes and talk, of 88 | 67 | 70 | 79 | 80 | **80** | 76 | 77 | 84 |
+| all other functions, of 64 | 49 | 48 | 52 | 57 | **58** | 55 | 55 | 61 |
+| together, of 152 | 116 | 118 | 131 | 137 | **138** | 131 | 132 | 145 |
+| well formed answers, of 88 | 64, 68 | 69 | 71 | 68 | 67 | 70 | 76 | 86 |
+
+- **A success by the rule that was fixed before** (77 of 88 and 55 of 64), with one seed. Two more seeds have to show whether it holds, then the final sets are run once.
+- Against the untrained model 26 questions won, 4 lost (p < 0.001). Against the run with 100 + 200 records 9 won, 2 lost (p = 0.07), which alone is no proof that more records help.
+- Nothing is done unasked any more in the sets about functions (`nothing` 6 → 8 of 8), and sentences that only sound like a request go from 3 to 6 of 6.
+- What is left, 14 questions: a correction is written down as a new note instead of changing the old one (2), plugins (3 of 4 wrong, the list does not stand in the prompt), frames and watts (2 of 9), and single ones.
+- The loss on unseen records fell to 0.072 (0.096 in the run before).
+
 ## One thing about the question changed, no training, 2027-01-01
 
 `evaluate.py --twist`, see `asking.py`. What each result would mean was written into the plan before. `results/2027-01-01-twists`. Notes and talk, of 88 / all other functions, of 64:
