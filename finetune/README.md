@@ -236,22 +236,24 @@ saw only the sentence, 200 were taken by fixed shares. All 200 were read before 
 
 ### Twice the records about notes, the same about functions, 2027-01-01
 
-200 records about notes and talk and the same 200 about all other functions, 2 epochs (800 steps, 208 minutes), else the same recipe, seed 0. What would count as a success, and that there is no third try, was written into the plan before.
+200 records about notes and talk and the same 200 about all other functions, 2 epochs (800 steps, 208 minutes), else the same recipe, seeds 0 and 1 (seed 2 follows). What would count as a success, and that there is no third try, was written into the plan before.
 The data was checked by rules (`leakcheck.py`, no doubles, no note that is a question); of the new scenes only the first 20 were read. `results/2027-01-01-all400`.
 
-| | untrained | step 200 | step 400 | step 600 | **step 800** | 100 + 200 records | E4B untrained | Qwen4 |
-|---|---|---|---|---|---|---|---|---|
-| notes and talk, of 88 | 67 | 70 | 79 | 80 | **80** | 76 | 77 | 84 |
-| all other functions, of 64 | 49 | 48 | 52 | 57 | **58** | 55 | 55 | 61 |
-| together, of 152 | 116 | 118 | 131 | 137 | **138** | 131 | 132 | 145 |
-| well formed answers, of 88 | 64, 68 | 69 | 71 | 68 | 67 | 70 | 76 | 86 |
+| | untrained | seed 0, steps 200, 400, 600 | **seed 0, step 800** | seed 1, steps 200, 400, 600 | **seed 1, step 800** | 100 + 200 records | E4B untrained | E4B QAT untrained | Qwen4 |
+|---|---|---|---|---|---|---|---|---|---|
+| notes and talk, of 88 | 67 | 70, 79, 80 | **80** | 77, 80, 80 | **78** | 76 | 77 | 77 | 84 |
+| all other functions, of 64 | 49 | 48, 52, 57 | **58** | 51, 55, 57 | **57** | 55 | 55 | 55 | 61 |
+| together, of 152 | 116 | 118, 131, 137 | **138** | 128, 135, 137 | **135** | 131 | 132 | 132 | 145 |
+| well formed answers, of 88 | 64, 68 | 69, 71, 68 | 67 | | 69 | 70 | 76 | **86** | 86 |
 
-- **A success by the rule that was fixed before** (77 of 88 and 55 of 64), with one seed. Two more seeds have to show whether it holds, then the final sets are run once.
-- Against the untrained model 26 questions won, 4 lost (p < 0.001). Against the run with 100 + 200 records 9 won, 2 lost (p = 0.07), which alone is no proof that more records help.
-- Nothing is done unasked any more in the sets about functions (`nothing` 6 → 8 of 8), and sentences that only sound like a request go from 3 to 6 of 6.
-- What is left, 14 questions: a correction is written down as a new note instead of changing the old one (2), plugins (3 of 4 wrong, the list does not stand in the prompt), frames and watts (2 of 9), and single ones.
-- The loss on unseen records fell to 0.072 (0.096 in the run before).
-- **Not yet a fair comparison:** "E4B untrained" is the ordinary 4-bit E4B in all tables up to here, our E2B has the QAT weights. E4B QAT comes next.
+- **A success by the rule that was fixed before** (77 of 88 and 55 of 64), with both seeds so far. The third one follows, then the final sets are run once.
+- Against the untrained model 26 and 23 questions won, 4 and 4 lost (p < 0.001). Against the run with 100 + 200 records 9 won, 2 lost (p = 0.07) and 9 won, 5 lost (p = 0.42), which is no proof that more records help.
+- Sentences that only sound like a request go from 3 to 6 of 6 with both seeds, garbled requests from 2 to 5 of 5.
+- What is left, 14 questions with seed 0: a correction is written down as a new note instead of changing the old one (2), plugins (3 of 4 wrong, the list does not stand in the prompt), frames and watts (2 of 9), and single ones.
+- The loss on unseen records fell to 0.072 and 0.056 (0.096 in the run before); the seed with the lower one has the lower score.
+- **Against the untrained E4B it is no worse, but not shown to be better.** The E4B in the tables above is the ordinary one, so E4B with the QAT weights was measured too (`results/2027-01-01-e4b-qat`, 4.7 GB): 77 and 55 as well, with other
+  answers (10 questions changed in one direction, 8 in the other). Against it the trained E2B won 15 and lost 9 (p = 0.31), and won 15 and lost 12 (p = 0.70). What QAT does for E4B is the speech: 86 well formed answers of 88, as many as Qwen4.
+  E4B is better at correcting notes (8 of 8), E2B trained at garbled requests (5 of 5 against 2) and at leaving things alone.
 
 ## One thing about the question changed, no training, 2027-01-01
 
