@@ -355,3 +355,35 @@ print(json.dumps([rows, *back]))
             assert near[start:start + 32] == pytest.approx(by_step[wrong[1] < wrong[0]], abs=1e-6)
             took_seven += wrong[1] < wrong[0]
     assert took_seven
+
+
+def test_the_adapter_is_on_for_the_choice_and_off_for_what_is_said(tmp_path):
+    handler = type("Now", (Good,), {"plan": {"wants": "ask", "say": "55."}, "seen": []})
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    case = {"id": "x", "game": "Portal", "before": [["Tor geht mit 55 auf", "Portal"]], "said": "Wie ging das Tor auf?", "intent": "recall", "answer": ["55"]}
+    (tmp_path / "set.jsonl").write_text(json.dumps(case, ensure_ascii=False) + "\n")
+    for more in ([], ["--adapter"]):
+        run("evaluate.py", "pretend-2b", tmp_path / "set.jsonl", "--ask", "change", *more, "--base", f"http://127.0.0.1:{server.server_port}/v1", "--out", tmp_path)
+    server.shutdown()
+    assert [b.get("lora") for b in handler.seen] == [None, None, [{"id": 0, "scale": 1.0}], [{"id": 0, "scale": 0.0}]]
+    assert len(list(tmp_path.glob("pretend-2b+adapter-change-set.jsonl"))) == 1
+
+
+def test_a_converted_adapter_adds_the_same(tmp_path):
+    gguf, np = pytest.importorskip("gguf"), pytest.importorskip("numpy")
+    save = pytest.importorskip("safetensors.numpy").save_file
+    rng, rank, scale = np.random.default_rng(0), 4, 2.0
+    a, b, x = rng.normal(size=(6, rank)).astype("f4"), rng.normal(size=(rank, 8)).astype("f4"), rng.normal(size=6).astype("f4")
+    save({"language_model.model.layers.0.mlp.up_proj.lora_a": a, "language_model.model.layers.0.mlp.up_proj.lora_b": b}, tmp_path / "adapters.safetensors")
+    (tmp_path / "adapter_config.json").write_text(json.dumps({"lora_parameters": {"rank": rank, "scale": scale}}))
+    for name, shape in (("good", (8, 6)), ("other", (8, 5))):
+        base = gguf.GGUFWriter(tmp_path / f"{name}.gguf", "gemma4")
+        base.add_tensor("blk.0.ffn_up.weight", np.zeros(shape, "f4"))
+        base.write_header_to_file(), base.write_kv_data_to_file(), base.write_tensors_to_file(), base.close()
+    assert run("to_gguf_adapter.py", tmp_path, tmp_path / "other.gguf", tmp_path / "no.gguf").returncode != 0 and not (tmp_path / "no.gguf").exists()
+    assert run("to_gguf_adapter.py", tmp_path, tmp_path / "good.gguf", tmp_path / "out.gguf").returncode == 0
+    made = gguf.GGUFReader(tmp_path / "out.gguf")
+    down, up = (next(t.data for t in made.tensors if t.name == f"blk.0.ffn_up.weight.lora_{s}") for s in "ab")
+    alpha = float(made.fields["adapter.lora.alpha"].parts[-1][0])
+    assert np.allclose(alpha / down.shape[0] * (up @ (down @ x)), scale * (x @ a) @ b, atol=1e-4)

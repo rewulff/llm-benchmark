@@ -294,6 +294,29 @@ E4B QAT (4.7 GB), the same 400 records and settings, seed 0 only: 357 minutes (o
 - The other functions are where both stay behind Qwen4 (1 won, 11 lost for E4B, p = 0.006).
 - One seed, so this is a first sign. The threshold for talking about a broad programme again (82 of 88 without losses) is met exactly.
 
+### On the way to other people's computers: llama.cpp, 2027-01-02
+
+Goal (rwu): a recommendation for small graphics cards and for a model beside a game on a gaming PC. Google's own GGUF files (QAT, Q4_0), `llama-server` 1.2.0, our adapters converted by `to_gguf_adapter.py`; `evaluate.py --adapter` switches the
+adapter on for the choice and off for what is said, in every request. Development sets, one run. `results/2027-01-02-llama-cpp`.
+
+| | E2B trained, seed 0 | E4B trained, seed 0 | 12B untrained |
+|---|---|---|---|
+| notes and talk, of 88 | 79 (omlx 80) | 83 (omlx 82) | 82 |
+| all other functions, of 64 | 57 (58) | 60 (59) | 59 |
+| together, of 152 | **136** (138) | **143** (141) | **141** |
+| well formed answers, of 88 | 71 | 84 | **88** |
+| graphics memory for one user, 16,384 tokens | **1.7 GB** | **3.4 GB** | 7.9 GB |
+| normal memory | 2.3 GB | 2.9 GB | 0.9 GB |
+| time for all questions, four at once, on the Mac | 176 s | 302 s | 997 s |
+
+- **The training survives the way.** Against omlx 0 won and 2 lost, 3 won and 1 lost.
+- **One model in memory is enough**, llama-server switches the adapter per request. Ollama takes no adapters any more since 0.34.1 (ollama/ollama#14969; the message stands in the installed 0.40.25 as well).
+- **E4B fits**: somebody reported that an adapter over all layers fails for E4B, because layers 24 to 41 share keys and values. Ours has none for these layers, all 516 matrices found their place.
+- **The trained E4B is level with the untrained 12B** (7 won, 5 lost, p = 0.77), with less than half of the graphics memory and about a third of the time.
+- The memory is added up from what llama-server reports on the Mac (Metal). E2B and E4B keep their large word tables in normal memory. On a card of NVIDIA or AMD it should be about the same, **not measured**.
+- Times on the Mac only compare the models with each other, and the Mac was hot.
+- For the quality of an untrained model omlx is enough and faster (rwu); llama.cpp is for the question whether a converted one still does the same.
+
 ## One thing about the question changed, no training, 2027-01-01
 
 `evaluate.py --twist`, see `asking.py`. What each result would mean was written into the plan before. `results/2027-01-01-twists`. Notes and talk, of 88 / all other functions, of 64:

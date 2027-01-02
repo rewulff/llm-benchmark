@@ -150,6 +150,7 @@ class Model(Asking):
     calls: list
     spoken: list          # every request for a spoken answer and what came back, word for word
     silent = False
+    adapter = False          # the address is llama-server with --lora: on for the choice, off for what is said
     speaker = ""          # another model that says it, once the choice is made: an adapter that is only switched on for the choice
 
     async def _stream(self, messages: list[dict], last: bool, force: bool = False, more: tuple = (), schema: dict | None = None):
@@ -160,6 +161,8 @@ class Model(Asking):
         text, chooser = "", self._model
         if schema is FORM and self.speaker:
             self._model = self.speaker
+        if self.adapter:          # in every request, or the server would keep what it was started with
+            self._settings = {**self._settings, "lora": [{"id": 0, "scale": 0.0 if schema is FORM else 1.0}]}
         try:
             async for delta in super()._stream(messages, last, force, more, schema):
                 text += delta.get("content") or ""
@@ -214,7 +217,7 @@ async def play(case: dict, model: str, games: list[str], to: argparse.Namespace)
                 session = Model(system_prompt(locale, games, small=True), address=to.base, model=model, key_file=to.key_file, header=to.header, reminder=locale["reminder"],
                                 hub=str(Path(folder) / "hub"), notes=lambda: memory.for_the_model(game, locale["notes"]), unknown=locale["ui"]["unknown"],
                                 unchanged=locale["ui"]["notes_unchanged"], decide_first=True, games=games, settings=small.settings(model.rpartition("--")[2]))
-                session.way, session.speaker, session.twist = to.ask, to.speaker, tuple(to.twist)
+                session.way, session.speaker, session.twist, session.adapter = to.ask, to.speaker, tuple(to.twist), to.adapter
             try:
                 for number, turn in enumerate(case["turns"], 1):
                     now["turn"], session.calls, session.choices, session.spoken, reference = turn, [], [], [], memory.notes()
@@ -294,6 +297,7 @@ async def main() -> None:
     parser.add_argument("--shortlist", type=Path, help="for --twist few: a JSON file, for every sentence the names of the tools, the best first")
     parser.add_argument("--any-size", action="store_true", help="ask a large model like a small one, to see what the teacher can do")
     parser.add_argument("--speaker", default="", help="this model speaks, MODEL only chooses; the result file is called MODEL+speaker")
+    parser.add_argument("--adapter", action="store_true", help="the address is llama-server, started with --lora: its adapter is on for the choice and off for what is said; the result file is called MODEL+adapter")
     parser.add_argument("--keep-choices", action="store_true", help="keep every prompt and its answer word for word, of the choices and of what is said, for training data (not with --ask today)")
     parser.add_argument("--choices-only", action="store_true", help="do not have it say anything after the last choice; answers are not judged then")
     parser.add_argument("--jobs", type=int, default=4, help="cases at the same time, all with the same model; use 1 if the seconds matter")
@@ -324,10 +328,10 @@ async def main() -> None:
         games = sorted({g for c in cases for g in [c["game"], *c.get("installed", [])] if g})
         rows = [row for played in await asyncio.gather(*(one(case, games) for case in cases)) for row in played]
         head = {"model": to.model, "set": file.name, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()[:16], "harness": str(HARNESS), "at": time.strftime("%Y-%m-%d %H:%M"),
-                "settings": small.settings(to.model), "jobs": to.jobs, "ask": to.ask, "twist": to.twist, "speaker": to.speaker}
+                "settings": small.settings(to.model), "jobs": to.jobs, "ask": to.ask, "twist": to.twist, "speaker": to.speaker, "adapter": to.adapter}
         with suppress(OSError):
             head["harness_commit"] = (HARNESS / "COMMIT").read_text().strip()
-        (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}{'+speaker' * bool(to.speaker)}-{'+'.join([to.ask, *to.twist])}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
+        (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}{'+speaker' * bool(to.speaker)}{'+adapter' * to.adapter}-{'+'.join([to.ask, *to.twist])}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
         report(f"{to.model} {'+'.join([to.ask, *to.twist])} {file.stem}", rows, reserved)
         if errors := [r["error"] for r in rows if r["error"]]:
             broken.append(f"NOT VALID: {len(errors)} of {len(rows)} turns ended with an error, first: {errors[0]}")
