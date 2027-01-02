@@ -1,0 +1,60 @@
+{
+ "base": "/Users/rwu/omlx-test-models/gemma-4-e2b-qat-aligned",
+ "base_sha256_of_config": "4cdc7dd029c42a91",
+ "data": "/Users/rwu/omlx-test-models/ft/data/all400",
+ "data_sha256": {
+  "train": "d2a566a27c53097b8c06ac3ce72142f2ea8dae3087217690e66a8f4efe7a0337",
+  "valid": "93a2c68845f1ffd1da79015ad8d7c0cf412889b8736235d2a1a9e83d85af74f9"
+ },
+ "records": 400,
+ "minutes": 158.0,
+ "versions": {
+  "mlx": "0.33.0",
+  "mlx-lm": "0.32.2",
+  "transformers": "5.27.1"
+ },
+ "config": {
+  "model": "/Users/rwu/omlx-test-models/gemma-4-e2b-qat-aligned",
+  "train": true,
+  "data": "/Users/rwu/omlx-test-models/ft/data/all400",
+  "adapter_path": "/Users/rwu/omlx-test-models/ft/trained/e2b-qat-all400-s2/adapter",
+  "fine_tune_type": "lora",
+  "mask_prompt": true,
+  "batch_size": 1,
+  "grad_accumulation_steps": 4,
+  "iters": 800,
+  "learning_rate": 0.0001,
+  "num_layers": -1,
+  "lora_parameters": {
+   "keys": [
+    "self_attn.q_proj",
+    "self_attn.k_proj",
+    "self_attn.v_proj",
+    "self_attn.o_proj",
+    "mlp.gate_proj",
+    "mlp.up_proj",
+    "mlp.down_proj"
+   ],
+   "rank": 16,
+   "scale": 2.0,
+   "dropout": 0.0
+  },
+  "lr_schedule": {
+   "name": "cosine_decay",
+   "warmup": 20,
+   "arguments": [
+    0.0001,
+    180,
+    5e-06
+   ]
+  },
+  "max_seq_length": 4096,
+  "grad_checkpoint": true,
+  "val_batches": -1,
+  "steps_per_eval": 200,
+  "steps_per_report": 10,
+  "save_every": 200,
+  "seed": 2
+ },
+ "exit": 0
+}

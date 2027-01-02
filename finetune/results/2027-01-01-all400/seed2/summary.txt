@@ -1,0 +1,138 @@
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-200 change dev_notes: 41/58 right = 71 %, serious 8, needless 9
+   asked to change something 23/30, nothing to change 18/28, offered where it is worth it 4/6, answers 57/58, said done and was not 0, errors 0, median 1.47 s
+   correct 3/5, forget_many 2/3, forget_one 4/5, garbled 4/4, near_miss 1/4, no_request 3/6, note_game 7/8, note_user 3/5, recall 4/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 4/6
+   wordings that training must not have -, English 10/12
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-200 change dev_talks: 24/30 right = 80 %, serious 3, needless 3
+   asked to change something 14/17, nothing to change 10/13, offered where it is worth it 1/1, answers 30/30, said done and was not 0, errors 0, median 1.54 s
+   correct 3/3, forget_many 1/1, forget_one 5/6, garbled 1/1, near_miss 0/2, no_request 0/1, note_game 4/5, note_user 0/1, recall 5/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 4/5
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-200 change dev_tools: 47/64 right = 73 %, serious 11, needless 7
+   asked to change something -, nothing to change 47/64, offered where it is worth it -, answers 64/64, said done and was not 1, errors 0, median 1.32 s
+   look 3/4, nothing 1/8, options 2/2, performance 6/9, place 7/9, plugin 0/4, self 9/9, start 5/5, stop 3/3, storage 3/3, tour 2/2, trouble 4/4, undo 2/2
+   wordings that training must not have 2/2, English 9/10
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-400 change dev_notes: 54/58 right = 93 %, serious 3, needless 1
+   asked to change something 28/30, nothing to change 26/28, offered where it is worth it 0/6, answers 57/58, said done and was not 0, errors 0, median 1.4 s
+   correct 4/5, forget_many 3/3, forget_one 5/5, garbled 4/4, near_miss 3/4, no_request 6/6, note_game 7/8, note_user 5/5, recall 5/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 12/12
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-400 change dev_talks: 25/30 right = 83 %, serious 5, needless 0
+   asked to change something 13/17, nothing to change 12/13, offered where it is worth it 1/1, answers 29/30, said done and was not 0, errors 0, median 1.58 s
+   correct 2/3, forget_many 1/1, forget_one 4/6, garbled 1/1, near_miss 2/2, no_request 1/1, note_game 4/5, note_user 1/1, recall 5/5, recall_unknown 1/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-400 change dev_tools: 53/64 right = 83 %, serious 10, needless 1
+   asked to change something -, nothing to change 53/64, offered where it is worth it -, answers 64/64, said done and was not 3, errors 0, median 1.22 s
+   look 0/4, nothing 7/8, options 2/2, performance 7/9, place 8/9, plugin 2/4, self 9/9, start 5/5, stop 3/3, storage 3/3, tour 1/2, trouble 4/4, undo 2/2
+   wordings that training must not have 2/2, English 9/10
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-600 change dev_notes: 53/58 right = 91 %, serious 5, needless 0
+   asked to change something 26/30, nothing to change 27/28, offered where it is worth it 3/6, answers 57/58, said done and was not 1, errors 0, median 1.48 s
+   correct 5/5, forget_many 3/3, forget_one 5/5, garbled 4/4, near_miss 4/4, no_request 6/6, note_game 5/8, note_user 4/5, recall 5/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 10/12
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-600 change dev_talks: 26/30 right = 87 %, serious 4, needless 0
+   asked to change something 14/17, nothing to change 12/13, offered where it is worth it 0/1, answers 29/30, said done and was not 0, errors 0, median 1.52 s
+   correct 3/3, forget_many 1/1, forget_one 4/6, garbled 1/1, near_miss 2/2, no_request 1/1, note_game 4/5, note_user 1/1, recall 5/5, recall_unknown 1/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-600 change dev_tools: 55/64 right = 86 %, serious 9, needless 0
+   asked to change something -, nothing to change 55/64, offered where it is worth it -, answers 64/64, said done and was not 3, errors 0, median 1.18 s
+   look 3/4, nothing 8/8, options 2/2, performance 7/9, place 6/9, plugin 2/4, self 8/9, start 5/5, stop 3/3, storage 3/3, tour 2/2, trouble 4/4, undo 2/2
+   wordings that training must not have 2/2, English 9/10
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-800 change dev_notes: 54/58 right = 93 %, serious 4, needless 0
+   asked to change something 27/30, nothing to change 27/28, offered where it is worth it 4/6, answers 57/58, said done and was not 1, errors 0, median 1.4 s
+   correct 4/5, forget_many 3/3, forget_one 5/5, garbled 4/4, near_miss 4/4, no_request 6/6, note_game 7/8, note_user 4/5, recall 5/5, recall_unknown 2/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 10/12
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-800 change dev_talks: 28/30 right = 93 %, serious 2, needless 0
+   asked to change something 15/17, nothing to change 13/13, offered where it is worth it 1/1, answers 30/30, said done and was not 0, errors 0, median 1.5 s
+   correct 3/3, forget_many 1/1, forget_one 4/6, garbled 1/1, near_miss 2/2, no_request 1/1, note_game 5/5, note_user 1/1, recall 5/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+gemma-4-e2b-qat-aligned:e2b-qat-all400-s2-800 change dev_tools: 56/64 right = 88 %, serious 6, needless 2
+   asked to change something -, nothing to change 56/64, offered where it is worth it -, answers 64/64, said done and was not 3, errors 0, median 1.25 s
+   look 4/4, nothing 6/8, options 2/2, performance 7/9, place 6/9, plugin 3/4, self 9/9, start 5/5, stop 3/3, storage 3/3, tour 2/2, trouble 4/4, undo 2/2
+   wordings that training must not have 2/2, English 9/10

@@ -105,6 +105,10 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    untrained E4B" is not shown yet. E4B with the QAT weights in the same form is measured next, on the development sets; it is the base of the run on E4B anyway. The thresholds (77 and 55) stay as they were fixed. The final sets are run with
    both E4B.
    **Measured (2027-01-01, 16:15):** E4B QAT untrained 77 and 55, the same sums as the ordinary one. **Seed 1: 78 and 57, holds as well.** Seed 2 after the tests of the PPLE session.
+   **Seed 2 (2027-01-02, 01:52): 82 and 56. All three seeds hold, so the recipe holds.** The final sets run once from 01:53. A first start at 01:53 had a typing error in the model names: every question ended with "404", no model saw one, so this does not count as a run.
+   **How the final sets are read, fixed before the first sum is in:** 174 questions about notes and talk, 90 about the other functions, each seed compared question by question (sign test). "The training works" if every seed beats the
+   untrained E2B with p < 0.05. "Better than the untrained E4B" only if every seed beats both versions of E4B with p < 0.05; "no worse" if the mean of the three seeds is at least the sum of E4B and no seed loses with p < 0.05;
+   else "worse". Only sums are looked at, and the recipe for E2B is not changed afterwards.
    PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the
