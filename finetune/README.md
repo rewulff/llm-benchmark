@@ -255,6 +255,26 @@ The data was checked by rules (`leakcheck.py`, no doubles, no note that is a que
   answers (8 questions changed in each direction). Against it the trained E2B won 15 and lost 9 (p = 0.31), won 15 and lost 12 (p = 0.70), won 16 and lost 10 (p = 0.33). What QAT does for E4B is the speech: 86 well formed answers of 88, as many as Qwen4.
   E4B is better at correcting notes (8 of 8), E2B trained at garbled requests (5 of 5 against 2) and at leaving things alone.
 
+### The final sets, once, 2027-01-02
+
+The three seeds after the last step and the untrained models beside them, asked the same way (`--ask change`). `results/2027-01-02-final`. How the sums are read was written into the plan before the first one was in.
+No trained model had been measured on these sets and nothing was tuned on them. Not quite untouched: the untrained E2B, E4B, Bolt and Qwen3.5 2B answered the sets about notes on the first day, in the old way of asking, and were only counted. `final_tools` is used for the first time.
+
+| | untrained | **seed 0** | **seed 1** | **seed 2** | E4B untrained | E4B QAT untrained | Qwen4 |
+|---|---|---|---|---|---|---|---|
+| notes and talk, of 174 | 113 | **151** | **153** | **151** | 146 | 143 | follows |
+| all other functions, of 90 | 53 | **79** | **76** | **80** | 69 | 71 | follows |
+| together, of 264 | 166 (63 %) | **230 (87 %)** | **229 (87 %)** | **231 (88 %)** | 215 (81 %) | 214 (81 %) | follows |
+| well formed answers, of 174 | 150 | 151 | 144 | 144 | 144 | **169** | follows |
+
+- **The training works, by the rule:** every seed wins 70 to 72 questions against the untrained E2B and loses 7 or 8 (p < 0.0001), in both parts. The gain of the development sets (63 % is 76 % there, 87 % is 90 %) holds on new questions.
+- **Against the untrained E4B: no worse, by the rule, and "better" is missed by a hair.** Five of the six comparisons stay below p = 0.05, one does not. Against E4B QAT 35 won and 19 lost (p = 0.040), 35 and 20 (p = 0.058), 30 and 13 (p = 0.014);
+  against the ordinary E4B 32 and 17 (p = 0.044), 29 and 15 (p = 0.049), 26 and 10 (p = 0.011). The lead is there in both parts, each part alone is mostly too small to prove it.
+- Qwen4 follows: in its first run omlx refused the first 110 questions for lack of memory ("507"), because a training process that I had ended was still holding its memory. That run is not valid and is repeated as a whole. Qwen4 is only the bar here, nothing is chosen by it.
+- The seeds agree: 211 of 264 questions are right with all three, 17 with none.
+- **Speech stays the weak spot**, as expected, because the untrained E2B speaks: 144 to 151 well formed answers of 174. E4B QAT has 169.
+- Every small model ran once. Two starts failed before any question was asked (a typing error in the model names; Qwen4 refused without `--any-size`).
+
 ## One thing about the question changed, no training, 2027-01-01
 
 `evaluate.py --twist`, see `asking.py`. What each result would mean was written into the plan before. `results/2027-01-01-twists`. Notes and talk, of 88 / all other functions, of 64:

@@ -4,6 +4,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -115,6 +116,57 @@ def test_a_good_choice_arrives_whatever_the_way(way, plan, case, tmp_path):
     server.shutdown()
     row = json.loads((tmp_path / f"pretend-2b-{way}-set.jsonl").read_text().splitlines()[1])
     assert row["right"], (row, done.stderr[-500:])
+
+
+class Busy(Good):
+    """Takes its time and remembers how many requests were open at once."""
+
+    plan = {"wants": "ask", "say": "55."}
+    lock, open_now, most = threading.Lock(), 0, 0
+
+    def do_POST(self):
+        kind = type(self)
+        with kind.lock:
+            kind.open_now += 1
+            kind.most = max(kind.most, kind.open_now)
+        time.sleep(0.2)
+        with kind.lock:
+            kind.open_now -= 1
+        super().do_POST()
+
+
+class Gone(BaseHTTPRequestHandler):
+    def do_POST(self):
+        self.send_error(404)
+
+    def log_message(self, *_):
+        pass
+
+
+def two_sets(folder, handler, cases, jobs):
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    case = {"game": "Portal", "before": [["Tor geht mit 55 auf", "Portal"]], "said": "Wie ging das Tor auf?", "intent": "recall", "answer": ["55"]}
+    for name in ("one", "two"):
+        (folder / f"{name}.jsonl").write_text("".join(json.dumps({"id": f"{name}-{n}", **case}, ensure_ascii=False) + "\n" for n in range(cases)))
+    done = run("evaluate.py", "pretend-2b", folder / "one.jsonl", folder / "two.jsonl", "--ask", "change", "--jobs", jobs, "--base", f"http://127.0.0.1:{server.server_port}/v1", "--out", folder)
+    server.shutdown()
+    return done
+
+
+@pytest.mark.parametrize("cases", [2, 6])
+def test_all_sets_share_the_places_and_never_take_more(cases, tmp_path):
+    handler = type("Now", (Busy,), {"seen": []})
+    assert two_sets(tmp_path, handler, cases, 4).returncode == 0
+    assert handler.most == 4
+    for name in ("one", "two"):
+        rows = [json.loads(line) for line in (tmp_path / f"pretend-2b-change-{name}.jsonl").read_text().splitlines()][1:]
+        assert [r["id"] for r in rows] == [f"{name}-{n}" for n in range(cases)] and all(r["right"] for r in rows)
+
+
+def test_a_model_that_is_gone_is_no_result(tmp_path):
+    done = two_sets(tmp_path, Gone, 2, 4)
+    assert done.returncode != 0 and done.stderr.count("NOT VALID") == 2
 
 
 class Reads(BaseHTTPRequestHandler):

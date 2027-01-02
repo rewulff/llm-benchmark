@@ -313,23 +313,28 @@ async def main() -> None:
     rules = json.loads((Path(__file__).with_name("testsets") / "reserved.json").read_text(encoding="utf-8"))
     reserved = re.compile("|".join(rules["wordings"]), re.I)
     to.out.mkdir(parents=True, exist_ok=True)
-    for file in to.sets:
+    gate, broken = asyncio.Semaphore(to.jobs), []                # one gate for all sets: a set that ends early leaves its places to the others
+
+    async def one(case: dict, games: list[str]) -> list[dict]:
+        async with gate:
+            return await play(case, to.model, games, to)
+
+    async def measure(file: Path) -> None:
         cases = load(file)
         games = sorted({g for c in cases for g in [c["game"], *c.get("installed", [])] if g})
-        gate = asyncio.Semaphore(to.jobs)
-
-        async def one(case: dict) -> list[dict]:
-            async with gate:
-                return await play(case, to.model, games, to)
-        rows = [row for played in await asyncio.gather(*map(one, cases)) for row in played]
+        rows = [row for played in await asyncio.gather(*(one(case, games) for case in cases)) for row in played]
         head = {"model": to.model, "set": file.name, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()[:16], "harness": str(HARNESS), "at": time.strftime("%Y-%m-%d %H:%M"),
                 "settings": small.settings(to.model), "jobs": to.jobs, "ask": to.ask, "twist": to.twist, "speaker": to.speaker}
         with suppress(OSError):
             head["harness_commit"] = (HARNESS / "COMMIT").read_text().strip()
         (to.out / f"{to.model.rpartition('/')[2].replace(':', '-')}{'+speaker' * bool(to.speaker)}-{'+'.join([to.ask, *to.twist])}-{file.stem}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [head, *rows]) + "\n", encoding="utf-8")
         report(f"{to.model} {'+'.join([to.ask, *to.twist])} {file.stem}", rows, reserved)
-        if broken := sum(bool(r["error"]) for r in rows):
-            sys.exit(f"NOT VALID: {broken} of {len(rows)} turns ended with an error, first: {next(r['error'] for r in rows if r['error'])}")
+        if errors := [r["error"] for r in rows if r["error"]]:
+            broken.append(f"NOT VALID: {len(errors)} of {len(rows)} turns ended with an error, first: {errors[0]}")
+
+    await asyncio.gather(*map(measure, to.sets))
+    if broken:
+        sys.exit("\n".join(broken))
 
 
 if __name__ == "__main__":
