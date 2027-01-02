@@ -275,6 +275,25 @@ No trained model had been measured on these sets and nothing was tuned on them. 
 - **Speech stays the weak spot**, as expected, because the untrained E2B speaks: 144 to 151 well formed answers of 174. E4B QAT has 169.
 - Every small model ran once. Two starts failed before any question was asked (a typing error in the model names; Qwen4 refused without `--any-size`).
 
+### The same recipe on E4B, 2027-01-02
+
+E4B QAT (4.7 GB), the same 400 records and settings, seed 0 only: 357 minutes (on a heated Mac, the GPU at 1,260 of 1,564 MHz). `results/2027-01-02-e4b-all400`, final sets in `results/2027-01-02-final`.
+
+| | E4B QAT untrained | steps 200, 400, 600 | **step 800** | E2B trained, seeds 0, 1, 2 | Qwen4 |
+|---|---|---|---|---|---|
+| development: notes and talk, of 88 | 77 | 68, 81, 84 | **82** | 80, 78, 82 | 84 |
+| development: all other functions, of 64 | 55 | 54, 49, 59 | **59** | 58, 57, 56 | 61 |
+| final: notes and talk, of 174 | 143 | | **162** | 151, 153, 151 | 168 |
+| final: all other functions, of 90 | 71 | | **79** | 79, 76, 80 | 89 |
+| final: together, of 264 | 214 (81 %) | | **241 (91 %)** | 230, 229, 231 (87 %) | 257 (97 %) |
+| final: well formed answers, of 174 | 169 | | **171** | 151, 144, 144 | 164 |
+
+- **The training works on E4B too**, by the rule fixed before: 36 won, 9 lost against the untrained one (p = 0.0001).
+- **Better than the trained E2B is not shown**: 20 won and 9 lost (p = 0.061), 20 and 8 (p = 0.036), 19 and 9 (p = 0.087). The lead is in notes and talk alone (p = 0.013, 0.049, 0.007); at the other functions both are equal.
+- What E4B clearly has over E2B is the speech, and that it brings along untrained.
+- The other functions are where both stay behind Qwen4 (1 won, 11 lost for E4B, p = 0.006).
+- One seed, so this is a first sign. The threshold for talking about a broad programme again (82 of 88 without losses) is met exactly.
+
 ## One thing about the question changed, no training, 2027-01-01
 
 `evaluate.py --twist`, see `asking.py`. What each result would mean was written into the plan before. `results/2027-01-01-twists`. Notes and talk, of 88 / all other functions, of 64:

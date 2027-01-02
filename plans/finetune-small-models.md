@@ -117,6 +117,8 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    Against the untrained E4B 16 won, 7 lost (p = 0.09); against the seeds of E2B 8 to 11 won, 5 to 7 lost (p = 0.21 to 0.63). The step before it (600) had 84 and 59; what counts is the last step, as always.
    **The final sets once for this candidate, fixed before the run:** "the training works on E4B" if it beats the untrained E4B QAT with p < 0.05; "better than the trained E2B" if it beats all three seeds with p < 0.05. It is one seed, so either
    is a first sign and not yet a result.
+   **Result (2027-01-02, 10:44): 241 of 264.** The training works on E4B (36 won, 9 lost, p = 0.0001). "Better than the trained E2B" is not shown (p = 0.061, 0.036, 0.087). Speech 171 of 174. **The small programme is complete**, and the broad
+   one is to be talked about with rwu.
    PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the
