@@ -8,6 +8,7 @@ The first trial (results/2026-12-31-trial-100) had every linear layer and a cons
 Runs in the environment ~/omlx-test-models/ft/train (mlx-lm 0.32.2). Side effects: writes RUN_FOLDER (adapter, log, run.json) and refuses if it is there; the GPU is busy.
 E2B with prompts of 3,400 tokens on an M4 Pro (2026-12-31): 12 s a step in 13 GB; the last 16 layers only, without gradient checkpointing: 6 s in 34 GB; all layers without it: 62 GB, not possible here.
 Working out the loss for the answer only was tried and saves no time.
+To end it: kill the process train.py (not with -9). To pause it: kill -STOP and later kill -CONT the process mlx_lm.lora, which does the work; its memory stays taken.
 Stops before the training if the leak check finds anything, or if a record is longer than --length: mlx-lm would cut its end off, and that is where the answer stands.
 """
 import argparse
@@ -15,6 +16,7 @@ import hashlib
 import importlib.metadata as versions
 import json
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -61,6 +63,7 @@ to.run.mkdir(parents=True)
 began = time.time()
 with (to.run / "log.txt").open("w") as log:
     done = subprocess.Popen([str(Path(sys.executable).with_name("mlx_lm.lora")), "-c", str(to.run / "config.json")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    signal.signal(signal.SIGTERM, lambda *_: done.terminate())          # the work is done by the child; without this it goes on and keeps its memory
     for line in done.stdout:
         log.write(line)
         log.flush()
