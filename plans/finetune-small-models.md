@@ -120,7 +120,7 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **Result (2027-01-02, 10:44): 241 of 264.** The training works on E4B (36 won, 9 lost, p = 0.0001). "Better than the trained E2B" is not shown (p = 0.061, 0.036, 0.087). Speech 171 of 174. **The small programme is complete**, and the broad
    one is to be talked about with rwu.
    **rwu, 2027-01-02:** the article first (online since the same day), then a solution and a recommendation for **small graphics cards and for a model beside a game on a gaming PC**. Step 1, done: both trained models keep their level in
-   llama.cpp, and the untrained 12B is no better than the trained E4B on the development sets. Step 2: the 12B on the final sets, once, as a further bar (fixed before: "level" if neither side wins with p < 0.05). Step 3, only with a yes
+   llama.cpp, and the untrained 12B is no better than the trained E4B on the development sets. Step 2: the 12B on the final sets, once, as a further bar (fixed before: "level" if neither side wins with p < 0.05). **Result: level, 241 of 264 both, 15 won and 15 lost.** Step 3, only with a yes
    from rwu: a real gaming PC, speed and frames beside a game.
    PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both

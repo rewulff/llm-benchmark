@@ -312,7 +312,8 @@ adapter on for the choice and off for what is said, in every request. Developmen
 - **The training survives the way.** Against omlx 0 won and 2 lost, 3 won and 1 lost.
 - **One model in memory is enough**, llama-server switches the adapter per request. Ollama takes no adapters any more since 0.34.1 (ollama/ollama#14969; the message stands in the installed 0.40.25 as well).
 - **E4B fits**: somebody reported that an adapter over all layers fails for E4B, because layers 24 to 41 share keys and values. Ours has none for these layers, all 516 matrices found their place.
-- **The trained E4B is level with the untrained 12B** (7 won, 5 lost, p = 0.77), with less than half of the graphics memory and about a third of the time.
+- **The trained E4B is level with the untrained 12B** (7 won, 5 lost, p = 0.77), with less than half of the graphics memory and about a third of the time. **On the final sets as well: both get 241 of 264 (91 %)**, 15 won and 15 lost; notes and
+  talk 162 and 163 of 174, all other functions 79 and 78 of 90, well formed answers 171 and 169 of 174. The 12B ran there once, in llama.cpp, the E4B in omlx.
 - The memory is added up from what llama-server reports on the Mac (Metal). E2B and E4B keep their large word tables in normal memory. On a card of NVIDIA or AMD it should be about the same, **not measured**.
 - Times on the Mac only compare the models with each other, and the Mac was hot.
 - For the quality of an untrained model omlx is enough and faster (rwu); llama.cpp is for the question whether a converted one still does the same.
