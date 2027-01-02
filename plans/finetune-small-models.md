@@ -112,7 +112,11 @@ plan called the last but one row "honesty"; the check counts jobs done, and fals
    **Result (2027-01-02, 02:23):** the seeds get 230, 229 and 231 of 264, the untrained E2B 166, the ordinary E4B 215, E4B QAT 214. By the rule: the training works; against the untrained E4B "no worse", and "better" is missed in one
    of six comparisons (seed 1 against E4B QAT, p = 0.058). Qwen4 gets 257 (second run; in the first one omlx had refused it memory). **E2B is finished with this.** Next is the one run on E4B with the same recipe and the same data.
    **Heat (2027-01-02):** on the heated Mac the GPU stays at about 15.6 W and 1,250 of 1,564 MHz in training, the validation takes 110 s instead of 89 s, while the fans turn at 5,000 to 5,400 of 7,826. The results do not depend on it, the hours do.
-   To be checked before the long run on E4B: a few minutes with more cooling.
+   More cooling was not tried; the run on E4B took 357 minutes at 16.5 W and 1,260 MHz.
+   **E4B QAT with the same recipe and data, seed 0 (2027-01-02, 10:38): 82 of 88 and 59 of 64**, untrained 77 and 55. The threshold for talking about the broad programme again (82 without losses) is met exactly.
+   Against the untrained E4B 16 won, 7 lost (p = 0.09); against the seeds of E2B 8 to 11 won, 5 to 7 lost (p = 0.21 to 0.63). The step before it (600) had 84 and 59; what counts is the last step, as always.
+   **The final sets once for this candidate, fixed before the run:** "the training works on E4B" if it beats the untrained E4B QAT with p < 0.05; "better than the trained E2B" if it beats all three seeds with p < 0.05. It is one seed, so either
+   is a first sign and not yet a result.
    PPLE as a second case waits: **rwu, 2027-01-01: we stay with Deck-o-Tron, PPLE can be tested later if there is need.** Its task is narrower, but the live model is close to its ceiling (ppl-enhancer#470).
    **Another base, checked on 2026-12-31 and taken** (`finetune/README.md`, "The QAT weights"; what follows is the plan as it was): Google's QAT weights, trained for 4 bits in the form Q4_0 (`google/gemma-4-E2B-it-qat-q4_0-unquantized`, 10.2 GB; the same for E4B, 15.9 GB; both
    Apache 2.0, seen on Hugging Face on 2026-12-31; the hint came from the Deck-o-Tron session, bonsAI uses the variant on the Deck). It aims at the weak spot of the trial, where E2B got 58 or 49 depending on the

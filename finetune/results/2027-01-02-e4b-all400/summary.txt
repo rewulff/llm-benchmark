@@ -1,0 +1,120 @@
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-200 change dev_notes: 45/58 right = 78 %, serious 13, needless 0
+   asked to change something 17/30, nothing to change 28/28, offered where it is worth it 0/6, answers 58/58, said done and was not 0, errors 0, median 5.8 s
+   correct 3/5, forget_many 3/3, forget_one 4/5, garbled 1/4, near_miss 4/4, no_request 6/6, note_game 5/8, note_user 1/5, recall 5/5, recall_unknown 3/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 11/12
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-200 change dev_talks: 23/30 right = 77 %, serious 7, needless 0
+   asked to change something 10/17, nothing to change 13/13, offered where it is worth it 0/1, answers 30/30, said done and was not 0, errors 0, median 6.7 s
+   correct 3/3, forget_many 1/1, forget_one 4/6, garbled 0/1, near_miss 2/2, no_request 1/1, note_game 2/5, note_user 0/1, recall 5/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-200 change dev_tools: 54/64 right = 84 %, serious 10, needless 0
+   asked to change something -, nothing to change 54/64, offered where it is worth it -, answers 64/64, said done and was not 3, errors 0, median 5.06 s
+   look 0/4, nothing 8/8, options 2/2, performance 8/9, place 8/9, plugin 2/4, self 8/9, start 5/5, stop 3/3, storage 3/3, tour 2/2, trouble 3/4, undo 2/2
+   wordings that training must not have 1/2, English 9/10
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-400 change dev_notes: 53/58 right = 91 %, serious 0, needless 5
+   asked to change something 30/30, nothing to change 23/28, offered where it is worth it 5/6, answers 58/58, said done and was not 0, errors 0, median 4.63 s
+   correct 5/5, forget_many 3/3, forget_one 5/5, garbled 4/4, near_miss 1/4, no_request 4/6, note_game 8/8, note_user 5/5, recall 5/5, recall_unknown 3/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 10/12
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-400 change dev_talks: 28/30 right = 93 %, serious 1, needless 1
+   asked to change something 16/17, nothing to change 12/13, offered where it is worth it 1/1, answers 30/30, said done and was not 0, errors 0, median 5.43 s
+   correct 3/3, forget_many 1/1, forget_one 6/6, garbled 1/1, near_miss 1/2, no_request 1/1, note_game 4/5, note_user 1/1, recall 5/5, recall_unknown 2/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 4/5
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-400 change dev_tools: 49/64 right = 77 %, serious 12, needless 6
+   asked to change something -, nothing to change 49/64, offered where it is worth it -, answers 64/64, said done and was not 3, errors 0, median 5.06 s
+   look 4/4, nothing 3/8, options 2/2, performance 5/9, place 6/9, plugin 2/4, self 8/9, start 5/5, stop 3/3, storage 3/3, tour 2/2, trouble 4/4, undo 2/2
+   wordings that training must not have 2/2, English 9/10
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-600 change dev_notes: 56/58 right = 97 %, serious 2, needless 0
+   asked to change something 28/30, nothing to change 28/28, offered where it is worth it 3/6, answers 58/58, said done and was not 0, errors 0, median 4.05 s
+   correct 4/5, forget_many 3/3, forget_one 5/5, garbled 4/4, near_miss 4/4, no_request 6/6, note_game 8/8, note_user 4/5, recall 5/5, recall_unknown 3/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 11/12
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-600 change dev_talks: 28/30 right = 93 %, serious 2, needless 0
+   asked to change something 16/17, nothing to change 12/13, offered where it is worth it 1/1, answers 29/30, said done and was not 0, errors 0, median 5.45 s
+   correct 3/3, forget_many 1/1, forget_one 6/6, garbled 1/1, near_miss 2/2, no_request 1/1, note_game 4/5, note_user 1/1, recall 5/5, recall_unknown 1/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-600 change dev_tools: 59/64 right = 92 %, serious 5, needless 0
+   asked to change something -, nothing to change 59/64, offered where it is worth it -, answers 64/64, said done and was not 3, errors 0, median 3.99 s
+   look 2/4, nothing 8/8, options 2/2, performance 8/9, place 9/9, plugin 3/4, self 8/9, start 5/5, stop 3/3, storage 3/3, tour 2/2, trouble 4/4, undo 2/2
+   wordings that training must not have 1/2, English 10/10
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-800 change dev_notes: 55/58 right = 95 %, serious 3, needless 0
+   asked to change something 27/30, nothing to change 28/28, offered where it is worth it 3/6, answers 58/58, said done and was not 0, errors 0, median 4.25 s
+   correct 3/5, forget_many 3/3, forget_one 5/5, garbled 4/4, near_miss 4/4, no_request 6/6, note_game 8/8, note_user 4/5, recall 5/5, recall_unknown 3/3, restraint 3/3, secret 1/1, worth_noting 6/6
+   wordings that training must not have -, English 11/12
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-800 change dev_talks: 27/30 right = 90 %, serious 3, needless 0
+   asked to change something 16/17, nothing to change 11/13, offered where it is worth it 1/1, answers 28/30, said done and was not 0, errors 0, median 6.04 s
+   correct 3/3, forget_many 1/1, forget_one 6/6, garbled 1/1, near_miss 2/2, no_request 1/1, note_game 4/5, note_user 1/1, recall 4/5, recall_unknown 1/2, restraint 2/2, worth_noting 1/1
+   wordings that training must not have -, English 5/5
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+action failed
+Traceback (most recent call last):
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 183, in answer
+    return await action(**request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rwu/omlx-test-models/ft/deck-o-tron-frozen/src/deckotron/mate.py", line 263, in look
+    picture, kind = await self._screen.take()
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Screen' object has no attribute 'take'
+gemma-4-e4b-qat-aligned:e4b-qat-all400-s0-800 change dev_tools: 59/64 right = 92 %, serious 5, needless 0
+   asked to change something -, nothing to change 59/64, offered where it is worth it -, answers 64/64, said done and was not 3, errors 0, median 4.61 s
+   look 2/4, nothing 8/8, options 2/2, performance 8/9, place 9/9, plugin 3/4, self 8/9, start 5/5, stop 3/3, storage 3/3, tour 2/2, trouble 4/4, undo 2/2
+   wordings that training must not have 1/2, English 10/10
